@@ -1,1 +1,1 @@
-# nutrix
+# nutrition-assistant

@@ -1,0 +1,51 @@
+@import "global.css";
+
+.auth-section {
+    background-color: var(--color-dark-grey);
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card-wrapper {
+    display: grid;
+    grid-template-columns: 574px 574px;
+    height: 510px;
+    width: 1148px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.left-banner-container {
+    background-color: var(--color-green-main);
+    border-radius: 20px 0 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logoOnLoginPage{
+    font-size: 64px;
+    font-family: var(--font-logo), sans-serif;
+    color: var(--color-cream);
+    text-decoration: none;
+}
+
+.right-auth-section {
+    background-color: var(--color-cream);
+    border-radius: 0 20px 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.login-form-container{
+    min-width: 315px;
+}
+
+{
+
+}

@@ -1,0 +1,36 @@
+<div class="register-step2-container">
+    <div class="step-header">
+        <h2 data-i18n="registerStep2Title">Ваши данные</h2>
+        <a href="#" id="skipStep" class="skip-link" data-i18n="skipBtn">Пропустить</a>
+    </div>
+    <form id="registerStep2Form">
+        <div class="input-field gender-group">
+            <label data-i18n="genderLabel">Пол</label>
+            <div class="options-row">
+                <button type="button" class="option-btn" data-value="man" data-i18n="genderMan">Мужчина</button>
+                <button type="button" class="option-btn" data-value="woman" data-i18n="genderWoman">Женщина</button>
+            </div>
+        </div>
+
+        <div class="inputs-row">
+            <div class="input-field">
+                <input type="number" data-i18n-placeholder="heightPlaceholder" placeholder="Рост (см)">
+            </div>
+            <div class="input-field">
+                <input type="number" data-i18n-placeholder="weightPlaceholder" placeholder="Вес (кг)">
+            </div>
+        </div>
+
+        <div class="input-field allergens-group">
+            <label data-i18n="allergensTitle">Выберите аллергены</label>
+            <div class="allergens-grid" id="allergensContainer">
+
+            </div>
+        </div>
+
+        <button type="submit" class="btn-outline" data-i18n="registerFinalBtn">Зарегистрироваться</button>
+        <button type="button" class="btn-fill" data-i18n="clearDataBtn">Очистить</button>
+
+        <a href="#" id="toLoginLink" class="login-link" data-i18n="loginLink">Есть аккаунт? Войти</a>
+    </form>
+</div>

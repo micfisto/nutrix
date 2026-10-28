@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nutrix - умный помощник питания</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..800;1,300..800&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="src/styles/global.css">
+</head>
+<body>
+<header class="header">
+    <div class="header-section">
+        <nav class="navbar-left">
+            <a href="#calculator" data-i18n="headerNavbarLeftItem1">ПОДБОР РАЦИОНА</a>
+            <a href="#recipes" data-i18n="headerNavbarLeftItem2">РЕЦЕПТЫ</a>
+            <a href="#about" data-i18n="headerNavbarLeftItem3">О ПРОЕКТЕ</a>
+        </nav>
+
+        <a href="#" class="logo">NUTRIX</a>
+
+        <nav class="navbar-right">
+            <a href="#cabinet" class="nav-link" id="cabinetLink" style="display: none"
+               data-i18n="headerNavbarRightItem1">ЛИЧНЫЙ КАБИНЕТ</a>
+            <button class="btn-outline" id="authBtn" data-i18n="headerAuthBtn">ВОЙТИ</button>
+        </nav>
+    </div>
+</header>
+
+<main id="app">
+
+</main>
+
+<footer class="footer">
+    <div class="footer-section">
+        <p>Development by Alesya Terlikova, 2026</p>
+        <div id="langDropdownContainer"></div>
+    </div>
+</footer>
+
+<script type="module" src="./src/scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+@import "global.css";
+
+.top-banners {
+    color: var(--color-cream);
+}
+
+.hero-banner {
+    width: 100%;
+    height: 319px;
+    background-color: var(--color-green-main);
+}
+
+.container-accordion-grid {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    max-width: 1148px;
+    height: 263px;
+    margin: 42px auto;
+}
+
+h3 {
+    font-size: 16px;
+}
+
+p {
+    font-size: 14px;
+}
+
+.accordion-card {
+    background-color: var(--color-red);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    width: 272px;
+
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.accordion-card.active {
+    width: 564px;
+}
+
+.accordion-card-icon {
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    transition: transform 0.4s ease;
+}
+
+
+

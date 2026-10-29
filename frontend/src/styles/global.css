@@ -24,6 +24,11 @@ html {
     font-size: 16px;
 }
 
+html, body{
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
 
 body {
     font-family: var(--font-main), serif;
@@ -35,13 +40,22 @@ body {
     flex-direction: column;
 }
 
+#target-content {
+    flex: 1 0 auto;
+    margin-top: 100px;
+}
+
 .header {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
     background-color: var(--color-green-main);
     height: 100px;
     width: 100%;
     display: flex;
     justify-content: center;
 }
+
 
 .header-section {
     max-width: 1149px;
@@ -93,23 +107,31 @@ body {
     opacity: 0.8;
 }
 
-button, .btn-outline {
+button {
+    padding: 11px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-family: var(--font-main), serif;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+}
+
+.btn-login-logout {
     height: 38px;
     width: 126px;
     background: transparent;
     border: 1px solid var(--color-cream);
     color: var(--color-cream);
-    padding: 11px 39px;
-    border-radius: 100px;
-    font-family: var(--font-main), serif;
-    font-size: 12px;
-    cursor: pointer;
-    transition: all var(--transition-speed) ease;
 }
 
-.btn-outline:hover {
+.btn-login-logout:hover {
     background-color: var(--color-cream);
     color: var(--color-green-main);
+}
+
+.btn-fill {
+    background-color: var(--color-dark-grey);
+    color: var(--color-cream);
 }
 
 .footer {
@@ -118,6 +140,8 @@ button, .btn-outline {
     background-color: var(--color-dark-grey);
     margin-top: auto;
     justify-content: center;
+    display: flex;
+    flex-shrink: 0;
 }
 
 .footer-section {
@@ -137,9 +161,5 @@ button, .btn-outline {
 
     .header {
         padding: 1.5rem 2rem;
-    }
-
-    .hero-banner h1 {
-        font-size: 3rem;
     }
 }

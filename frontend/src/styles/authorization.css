@@ -26,7 +26,7 @@
     justify-content: center;
 }
 
-.logoOnLoginPage{
+.logoOnLoginPage {
     font-size: 64px;
     font-family: var(--font-logo), sans-serif;
     color: var(--color-cream);
@@ -42,10 +42,21 @@
     padding: 40px;
 }
 
-.login-form-container{
+.login-form-container {
     min-width: 315px;
+    justify-content: center;
+    display: flex;
+    flex-direction: row;
 }
 
-{
+.h2 {
+    font-family: var(--font-main), serif;
+    font-size: 24px;
+    color: var(--color-dark-grey);
+    margin-bottom: 25px;
+    flex: 1;
+}
 
+.input-field {
+    flex: 2;
 }

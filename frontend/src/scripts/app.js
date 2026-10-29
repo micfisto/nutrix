@@ -41,33 +41,54 @@ function updateHeaderUI() {
 
     if (cabinetLink && authBtn && authState.isAuthenticated) {
         cabinetLink.style.display = 'inline-block';
-        authBtn.textContent ='headerAuthBtn';
+        authBtn.textContent = __('headerAuthBtn');
     }
 }
 
-document.addEventListener('DOMContentLoaded', async () =>{
-    const savedLang = localStorage.getItem('nutrix_lang') || 'ru';
-    setLanguage(savedLang);
+async function handleRouting() {
+    const mainContainer = document.getElementById('target-content');
 
+    if (!mainContainer) return;
+
+    const hash = window.location.hash || '#main';
+    let filePath = '';
+
+    switch (hash) {
+        case '#main':
+        case '#calculator':
+            filePath = './src/pages/main.html';
+            break;
+        case '#about':
+            filePath = './src/pages/about.html';
+            break;
+        case '#recepies':
+            filePath = './src/recepies/.html';
+            break;
+        case '#profile':
+            filePath = './src/profile/.html';
+            break;
+        default:
+            filePath = './src/pages/main.html';
+    }
+
+    mainContainer.innerHTML = await loadHtml(filePath);
+    updateUi();
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const saveLang = localStorage.getItem('nutrix_lang') || 'ru';
+    setLanguage(saveLang);
+    initLangDropdown();
     updateHeaderUI();
+
+    await handleRouting();
+
+    window.addEventListener('hashchange', handleRouting);
 
     const authBtn = document.getElementById('authBtn');
     if (authBtn) {
         authBtn.addEventListener('click', () => {
-            window.location.href='./src/pages/auth.html';
+            window.location.href = './src/pages/auth.html';
         });
-    }
-
-    const langDropdown = document.getElementById('langDropdownContainer');
-    if (langDropdown) {
-        try {
-            const response = await fetch('./components/lang-dropdown.html');
-            if (response.ok) {
-                langDropdown.innerHTML = await response.text();
-                initLangDropdown();
-            }
-        }catch(err) {
-            console.error("Ошибка загрузки селектора языка",err);
-        }
     }
 });

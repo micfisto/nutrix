@@ -1,72 +1,66 @@
-@import "global.css";
-
 .lang-dropdown-container {
-    position: relative;
+    position: relative; /* Обязательно для позиционирования меню */
     display: inline-block;
     font-family: 'Montserrat', sans-serif;
 }
 
-/* Кнопка-триггер */
+/* Кнопка-триггер (как на скрине: с планеткой/глобусом и стрелочкой вверх) */
 .lang-drop-btn {
     background: transparent;
-    border: 1px solid rgba(253, 246, 226, 0.4);
-    border-radius: 20px;
-    padding: 6px 12px;
+    border: none; /* Или аккуратная рамка если нужно */
+    padding: 8px 12px;
     display: flex;
     align-items: center;
     gap: 8px;
     color: #FDF6E2;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     cursor: pointer;
-    transition: border-color 0.2s ease;
 }
 
 .lang-drop-btn:hover {
-    border-color: #FDF6E2;
+    opacity: 0.8;
 }
 
-.globe-icon {
-    stroke: #FDF6E2;
-}
-
-.arrow {
-    font-size: 0.7rem;
-}
-
+/* Выпадающее меню, которое растет ВВЕРХ */
 .lang-menu {
     position: absolute;
-    top: 100%;
+    bottom: 100%; /* Прижимаем нижний край меню к верхнему краю кнопки */
     right: 0;
-    margin-top: 6px;
-    background-color: #2A2A2A;
-    border: 1px solid #444;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    min-width: 130px;
-    display: none; /* Скрыто */
-    z-index: 100;
-    overflow: hidden;
+    margin-bottom: 8px; /* Небольшой отступ от кнопки */
+
+    background-color: #ffffff; /* Белый фон карточки, как на примере */
+    color: #1e1e1e;            /* Темный текст внутри */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); /* Красивая мягкая тень */
+    min-width: 180px;
+    max-height: 280px;         /* Ограничиваем высоту */
+    overflow-y: auto;          /* Появляется скролл, если языков много */
+
+    display: none;             /* Скрыто по умолчанию */
+    z-index: 1100;
+    padding: 8px 0;
 }
 
-/* Класс для отображения меню через JS */
+/* Класс для показа меню (переключается в JS) */
 .lang-menu.show {
     display: block;
 }
 
 /* Элементы списка языков */
 .lang-menu-item {
-    padding: 10px 14px;
-    font-size: 0.85rem;
-    color: #FDF6E2;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    color: #333333;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.15s ease;
 }
 
 .lang-menu-item:hover {
-    background-color: #3A3A3A;
+    background-color: #f0f0f0; /* Легкая подсветка при наведении */
 }
 
+/* Выбранный язык (синяя или зеленая плашка с белым текстом) */
 .lang-menu-item.selected {
-    background-color: #4C7C3B; /* Фирменный зеленый цвет Nutrix для выбранного языка */
+    background-color: #005cc5; /* Фирменный синий (как у Adobe) или твой зеленый */
     color: #FFFFFF;
 }

@@ -1,101 +1,185 @@
-const translations = {
-    ru: {
-        headerNavbarLeftItem1: "ПОДБОР РАЦИОНА",
-        headerNavbarLeftItem2: "РЕЦЕПТЫ",
-        headerNavbarLeftItem3: "О ПРОЕКТЕ",
-        headerNavbarRightItem1: "ПРОФИЛЬ",
-        headerAuthBtn: "ВОЙТИ",
-        loginTitle: "Войти",
-        loginButton: "Войти",
-        forgotPassword: "Забыли пароль?",
-        registerLink: "Нет аккаунта? Зарегистрироваться",
-        registerStep2Title: "Ваши данные",
-        skipBtn: "Пропустить",
-        genderLabel: "Пол",
-        genderMan: "Мужчина",
-        genderWoman: "Женщина",
-        allergensTitle: "Выберите аллергены",
-        registerFinalBtn: "Зарегистрироваться",
-        clearBtn: "Очистить данные",
-        emailPlaceholder: "Адрес электронной почты",
-        namePlaceholder: "Имя",
-        passwordPlaceholder: "Пароль",
-        repeatPasswordPlaceholder: "Повторите пароль",
-        errorTitle: "Ой, что-то пошло не так",
-        errorMessage: "Не удалось загрузить запрашиваемый контент",
-        reloadBtn: "Обновить страницу",
-        registerStep1Title: "Регистрация",
-        registerStepContinueBtn: "Далее",
-        loginLink: "Есть аккаунт? Войти",
-
-        accordion1Title: "Персональный рацион",
-        accordion1Text: "Индивидуальный подбор питания под твои цели и параметры",
-        accordion2Title: "Быстрый расчет",
-        accordion2Text: "Точные формулы калорийности и баланса БЖУ за пару секунд",
-        accordion3Title: "Цели и результаты",
-        accordion3Text: "Похудение, набор массы или поддержание формы без стресса",
-
-        FailedToLoad: (filepath) => `Не удалось загрузить файл: ${filepath}`,
+export const translations = {
+    // --- Шапка и Навигация ---
+    headerNavbarLeftItem1: {
+        ru: "ПОДБОР РАЦИОНА",
+        en: "RATION SELECTION"
     },
-    en: {
-        headerNavbarLeftItem1: "RATION SELECTION",
-        headerNavbarLeftItem2: "RECIPES",
-        headerNavbarLeftItem3: "ABOUT",
-        headerNavbarRightItem1: "ACCOUNT",
-        headerAuthBtn: "SIGN IN",
-        loginTitle: "Sign In",
-        loginButton: "Sign In",
-        forgotPassword: "Forgot password?",
-        registerLink: "Don't have an account? Sign up",
-        registerStep2Title: "Your data",
-        skipBtn: "Skip",
-        genderLabel: "Gender",
-        genderMan: "Man",
-        genderWoman: "Woman",
-        allergensTitle: "Select allergens",
-        registerFinalBtn: "Register",
-        clearBtn: "Clear data",
-        emailPlaceholder: "Email",
-        namePlaceholder: "Username",
-        passwordPlaceholder: "Password",
-        repeatPasswordPlaceholder: "Repeat password",
-        errorTitle: "Oops, something went wrong",
-        errorMessage: "Failed to load the requested content",
-        reloadBtn: "Refresh page",
-        registerStep1Title: "Registration",
-        registerStepContinueBtn: "Next",
-        loginLink: "Already have an account? Sign in",
+    headerNavbarLeftItem2: {
+        ru: "РЕЦЕПТЫ",
+        en: "RECIPES"
+    },
+    headerNavbarLeftItem3: {
+        ru: "О ПРОЕКТЕ",
+        en: "ABOUT"
+    },
+    headerNavbarRightItem1: {
+        ru: "ПРОФИЛЬ",
+        en: "ACCOUNT"
+    },
+    headerAuthBtn: {
+        ru: "ВОЙТИ",
+        en: "SIGN IN"
+    },
 
-        accordion1Title: "Personalized Diet Plan",
-        accordion1Text: "Individualized nutrition tailored to your goals and parameters",
-        accordion2Title: "Quick Calculation",
-        accordion2Text: "Accurate calorie and macronutrient balance formulas in a couple of seconds",
-        accordion3Title: "Goals and Results",
-        accordion3Text: "Losing weight, gaining mass, or maintaining your shape without stress",
+    // --- Авторизация и Регистрация ---
+    loginTitle: {
+        ru: "Войти",
+        en: "Sign In"
+    },
+    loginButton: {
+        ru: "Войти",
+        en: "Sign In"
+    },
+    forgotPassword: {
+        ru: "Забыли пароль?",
+        en: "Forgot password?"
+    },
+    loginLink: {
+        ru: "Есть аккаунт? Войти",
+        en: "Already have an account? Sign in"
+    },
+    registerLink: {
+        ru: "Нет аккаунта? Зарегистрироваться",
+        en: "Don't have an account? Sign up"
+    },
 
-        FailedToLoad: (filepath) => `Failed to load path: ${filepath}`,
+    registerStep1Title: {
+        ru: "Регистрация",
+        en: "Registration"
+    },
+    registerStepContinueBtn: {
+        ru: "Далее",
+        en: "Next"
+    },
+    registerStep2Title: {
+        ru: "Ваши данные",
+        en: "Your data"
+    },
+    skipBtn: {
+        ru: "Пропустить",
+        en: "Skip"
+    },
+    genderLabel: {
+        ru: "Пол",
+        en: "Gender"
+    },
+    genderMan: {
+        ru: "Мужчина",
+        en: "Man"
+    },
+    genderWoman: {
+        ru: "Женщина",
+        en: "Woman"
+    },
+    allergensTitle: {
+        ru: "Выберите аллергены",
+        en: "Select allergens"
+    },
+    registerFinalBtn: {
+        ru: "Зарегистрироваться",
+        en: "Register"
+    },
+    clearBtn: {
+        ru: "Очистить данные",
+        en: "Clear data"
+    },
+
+    // --- Плейсхолдеры форм ---
+    emailPlaceholder: {
+        ru: "Адрес электронной почты",
+        en: "Email"
+    },
+    namePlaceholder: {
+        ru: "Имя",
+        en: "Username"
+    },
+    passwordPlaceholder: {
+        ru: "Пароль",
+        en: "Password"
+    },
+    repeatPasswordPlaceholder: {
+        ru: "Повторите пароль",
+        en: "Repeat password"
+    },
+
+    // --- Главная страница (Аккордеон и Секции) ---
+    accordion1Title: {
+        ru: "Персональный рацион",
+        en: "Personalized Diet Plan"
+    },
+    accordion1Text: {
+        ru: "Индивидуальный подбор питания под твои цели и параметры",
+        en: "Individualized nutrition tailored to your goals and parameters"
+    },
+    accordion2Title: {
+        ru: "Быстрый расчет",
+        en: "Quick Calculation"
+    },
+    accordion2Text: {
+        ru: "Точные формулы калорийности и баланса БЖУ за пару секунд",
+        en: "Accurate calorie and macronutrient balance formulas in a couple of seconds"
+    },
+    accordion3Title: {
+        ru: "Цели и результаты",
+        en: "Goals and Results"
+    },
+    accordion3Text: {
+        ru: "Похудение, набор массы или поддержание формы без стресса",
+        en: "Losing weight, gaining mass, or maintaining your shape without stress"
+    },
+
+    calculatorTitle: {
+        ru: "УЗНАЙ СВОЮ НОРМУ КАЛОРИЙ",
+        en: "FIND OUT YOUR CALORIE NEED"
+    },
+    goalBannerTitle: {
+        ru: "ВЫБЕРИ ЦЕЛЬ",
+        en: "CHOOSE A GOAL"
+    },
+    rationSelectionTitle: {
+        ru: "СОБЕРИ РАЦИОН",
+        en: "COLLECT THE RATION"
+    },
+
+    // --- Ошибки и Системное ---
+    errorTitle: {
+        ru: "Ой, что-то пошло не так",
+        en: "Oops, something went wrong"
+    },
+    errorMessage: {
+        ru: "Не удалось загрузить запрашиваемый контент",
+        en: "Failed to load the requested content"
+    },
+    reloadBtn: {
+        ru: "Обновить страницу",
+        en: "Refresh page"
     }
 };
 
-let currentLanguage = 'ru';
 
 export function setLanguage(language) {
-    if (translations[language]) {
-        currentLanguage = language;
+    if (language === 'ru' || language === 'en') {
+        localStorage.setItem('appLang', language);
         updateUi();
     }
 }
 
 export const __ = (key, param) => {
-    const translationTable = translations[currentLanguage] || translations['en'];
-    const translationFn = translationTable[key] || key;
-    return typeof translationFn === 'function' ? translationFn(param) : translationFn;
+    const currentLanguage = localStorage.getItem('appLang') || 'ru';
+
+    const item = translations[key];
+    if(!item) return key;
+
+    const translationText = item[currentLanguage] || item['en'] || key;
+    return typeof translationText === 'function' ? translationText(param) : translationText;
 }
 
 export function updateUi() {
+    const lang = localStorage.getItem('appLang') || 'ru';
     document.querySelectorAll('[data-i18n]').forEach(element => {
         const key = element.getAttribute('data-i18n');
-        element.textContent = __(key);
+        if (translations[key] && translations[key][lang])
+            element.textContent = __(key);
     });
 
     document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {

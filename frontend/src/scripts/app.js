@@ -2,6 +2,7 @@ import {GeneralError} from "../errors/GeneralErrors.js";
 import {authState} from "./siteConfig.js";
 import {setLanguage, updateUi} from "./i18n.js";
 import {initLangDropdown} from "./components/lang-dropdown.js";
+import {initAccordion} from "./main";
 
 export async function loadHtml(filepath) {
     try {
@@ -52,11 +53,15 @@ async function handleRouting() {
 
     const hash = window.location.hash || '#main';
     let filePath = '';
+    let initCallback = null;
 
     switch (hash) {
         case '#main':
         case '#calculator':
             filePath = './src/pages/main.html';
+            initCallback = () => {
+                initAccordion();
+            }
             break;
         case '#about':
             filePath = './src/pages/about.html';
@@ -69,14 +74,26 @@ async function handleRouting() {
             break;
         default:
             filePath = './src/pages/main.html';
+            initCallback = () => {
+                initAccordion();
+            }
+    }
+    try {
+        mainContainer.innerHTML = await loadHtml(filePath);
+        updateHeaderUI();
+        updateUi();
+        if (initCallback)
+            initCallback();
+
+        window.scrollTo(0, 0);
+    } catch (err) {
+        console.error("Ошибка при роутинге",err);
     }
 
-    mainContainer.innerHTML = await loadHtml(filePath);
-    updateUi();
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const saveLang = localStorage.getItem('nutrix_lang') || 'ru';
+    const saveLang = localStorage.getItem('appLang') || 'ru';
     setLanguage(saveLang);
     initLangDropdown();
     updateHeaderUI();

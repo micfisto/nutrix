@@ -8,7 +8,7 @@ export function initLangDropdown() {
     const menu = document.getElementById('langMenu');
     const currentText = document.getElementById('currentLangText');
 
-    const savedLang = localStorage.getItem('nutrix_lang') || 'ru';
+    const savedLang = localStorage.getItem('appLang') || 'ru';
     setLanguage(savedLang);
     updateSelectedUI(savedLang);
 
@@ -28,7 +28,7 @@ export function initLangDropdown() {
         const selectedLang = item.getAttribute('data-lang');
         if (selectedLang) {
             setLanguage(selectedLang);
-            localStorage.setItem('nutrix_lang', selectedLang);
+            localStorage.setItem('appLang', selectedLang);
             updateSelectedUI(selectedLang);
             menu.classList.remove('show');
         }

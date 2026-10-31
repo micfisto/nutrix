@@ -42,13 +42,6 @@
     padding: 40px;
 }
 
-.login-form-container {
-    min-width: 315px;
-    justify-content: center;
-    display: flex;
-    flex-direction: row;
-}
-
 .h2 {
     font-family: var(--font-main), serif;
     font-size: 24px;

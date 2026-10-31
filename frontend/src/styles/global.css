@@ -28,14 +28,15 @@ html, body{
     height: 100%;
     margin: 0;
     padding: 0;
+    background-color: var(--color-cream);
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
 }
 
 body {
     font-family: var(--font-main), serif;
-    background-color: var(--color-cream);
     color: var(--color-dark-grey);
     line-height: 1.5;
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
@@ -152,14 +153,4 @@ button {
     padding: 15px 0;
     display: flex;
     justify-content: space-between;
-}
-
-@media (max-width: 992px) {
-    .cards-container {
-        grid-template-columns: 1fr;
-    }
-
-    .header {
-        padding: 1.5rem 2rem;
-    }
 }

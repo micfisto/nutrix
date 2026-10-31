@@ -1,33 +1,50 @@
 @import "global.css";
 
+.main-page {
+    display: flex;
+    flex-direction: column;
+}
+
 .top-banners {
     color: var(--color-cream);
+    position: relative;
 }
 
 .hero-banner {
     width: 100%;
-    height: 319px;
+    height: 260px;
     background-color: var(--color-green-main);
+    position: relative;
+    margin-bottom: 80px;
+}
+
+.hero-image-container{
+    width: 100%;
+    max-width: 1000px;
+    margin: auto auto 0 auto;
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+}
+
+.banner-svg{
+    width: 100%;
+    max-height: 50я0px;
+    object-fit: contain;
 }
 
 .container-accordion-grid {
     display: flex;
-    gap: 20px;
     width: 100%;
     max-width: 1148px;
     height: 263px;
     margin: 42px auto;
-}
-
-h3 {
-    font-size: 16px;
-}
-
-p {
-    font-size: 14px;
+    justify-content: space-between;
 }
 
 .accordion-card {
+    flex-shrink: 0;
     background-color: var(--color-red);
     border-radius: 20px;
     overflow: hidden;
@@ -37,22 +54,149 @@ p {
     transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 
     display: flex;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
     padding: 20px;
     box-sizing: border-box;
 }
 
+.accordion-card-icon {
+    width: 120px;
+    height: 120px;
+    fill: var(--color-cream);
+    flex-shrink: 0;
+    transition: all 0.4s ease;
+}
+
+.accordion-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.accordion-card h3 {
+    font-size: 18px;
+    color: var(--color-cream);
+}
+
+.accordion-card p {
+    font-size: 14px;
+    color: var(--color-cream);
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.4s ease, transform 0.4s ease, max-height 0.4s ease;
+}
+
+
 .accordion-card.active {
     width: 564px;
 }
 
-.accordion-card-icon {
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    transition: transform 0.4s ease;
+.accordion-card.active .accordion-card-icon {
+    height: 100px;
+    width: 100px;
 }
 
+.accordion-card.active p{
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 100px;
+}
+
+.calculator-section {
+    background-color: var(--color-blue-main);
+    align-items: center;
+    display: flex;
+    justify-content: center;
+
+    position: relative;
+    padding-bottom: 0;
+    margin-bottom: 40px;
+}
+
+.calculator-section::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 0;
+    height: 0;
+    border-left: 81px solid transparent;
+    border-right: 81px solid transparent;
+    border-top: 40px solid var(--color-blue-main);
+
+    z-index: 10;
+}
+
+.calculator-container {
+
+}
+
+.calculator-title {
+    font-size: 20px;
+    color: var(--color-cream);
+    font-family: 'Montserrat SemiBold', sans-serif;
+}
+
+
+.goal-section {
+    background-color: var(--color-cream);
+    align-items: center;
+    display: flex;
+    justify-content: center;
+
+    position: relative;
+    padding-bottom: 0;
+
+    min-height: 300px;
+    margin-bottom: 0;
+}
+
+.goal-section::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 0;
+    height: 0;
+    border-left: 81px solid transparent;
+    border-right: 81px solid transparent;
+    border-top: 40px solid var(--color-cream);
+
+    z-index: 10;
+}
+
+.goal-title {
+    font-size: 20px;
+    color: var(--color-dark-grey);
+    font-family: 'Montserrat SemiBold', sans-serif;
+}
+
+.ration-selection {
+    background-color: var(--color-green-main);
+    align-items: center;
+    display: flex;
+    justify-content: center;
+
+    min-height: 350px;
+    padding-top: 80px;
+
+    position: relative;
+    padding-bottom: 0;
+    margin-bottom: 40px;
+    margin-top: -30px;
+}
+
+.ration-title {
+    font-size: 20px;
+    color: var(--color-cream);
+    font-family: 'Montserrat SemiBold', sans-serif;
+}
 
 

@@ -20,6 +20,10 @@ export const translations = {
         ru: "ВОЙТИ",
         en: "SIGN IN"
     },
+    headerLogoutBtn: {
+        ru: "ВЫХОД",
+        en: "SIGN OUT"
+    },
 
     // --- Авторизация и Регистрация ---
     loginTitle: {
@@ -59,17 +63,52 @@ export const translations = {
         ru: "Пропустить",
         en: "Skip"
     },
+
     genderLabel: {
         ru: "Пол",
         en: "Gender"
     },
     genderMan: {
-        ru: "Мужчина",
-        en: "Man"
+        ru: "Мужской",
+        en: "Male"
     },
     genderWoman: {
-        ru: "Женщина",
-        en: "Woman"
+        ru: "Женский",
+        en: "Female"
+    },
+    unspecified: {
+        ru: "Не указано",
+        en: "Unspecified"
+    },
+
+    requiredField: {
+        ru: "Обязательно для заполнения",
+        en: "Required field"
+    },
+    incorrectValue:{
+        ru: "Некорректное значение",
+        en: "Incorrect value"
+    },
+    passwordDoNotMatch:{
+        ru: "Пароли не совпадают",
+        en: "The passwords do not match."
+    },
+
+    saveBtn: {
+        ru: "Сохранить",
+        en: "Save"
+    },
+    editBtn: {
+        ru: "Редактировать",
+        en: "Edit"
+    },
+    savedSuccess: {
+        ru: "Сохранено",
+        en: "Saved"
+    },
+    profileValidationError: {
+        ru: "Для сохранения заполните обязательные поля",
+        en: "Please fill in required fields to save"
     },
     allergensTitle: {
         ru: "Выберите аллергены",

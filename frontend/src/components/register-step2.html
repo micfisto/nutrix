@@ -1,7 +1,7 @@
 <div class="register-step2-container">
     <div class="step-header">
         <h2 data-i18n="registerStep2Title">Ваши данные</h2>
-        <a href="#" id="skipStep" class="skip-link" data-i18n="skipBtn">Пропустить</a>
+        <a href="#" id="skipStep" class="skip-link" data-i18n="skipBtn">Пропустить></a>
     </div>
     <form id="registerStep2Form">
         <div class="input-field gender-group">
@@ -9,15 +9,16 @@
             <div class="options-row">
                 <button type="button" class="option-btn" data-value="man" data-i18n="genderMan">Мужчина</button>
                 <button type="button" class="option-btn" data-value="woman" data-i18n="genderWoman">Женщина</button>
+                <button type="button" class="option-btn" data-value="unspecified" data-i18n="genderUnspecified">Не указано</button>
             </div>
         </div>
 
         <div class="inputs-row">
             <div class="input-field">
-                <input type="number" data-i18n-placeholder="heightPlaceholder" placeholder="Рост (см)">
+                <input id="height" type="number" data-i18n-placeholder="heightPlaceholder" placeholder="Рост (см)">
             </div>
             <div class="input-field">
-                <input type="number" data-i18n-placeholder="weightPlaceholder" placeholder="Вес (кг)">
+                <input id="weight" type="number" data-i18n-placeholder="weightPlaceholder" placeholder="Вес (кг)">
             </div>
         </div>
 
@@ -28,8 +29,8 @@
             </div>
         </div>
 
-        <button type="submit" class="btn-login-logout" data-i18n="registerFinalBtn">Зарегистрироваться</button>
-        <button type="button" class="btn-fill" data-i18n="clearDataBtn">Очистить</button>
+        <button href="loginBtn"  id="registerBtn" type="submit" class="btn-login-logout" data-i18n="registerFinalBtn">Зарегистрироваться</button>
+        <button id="clearBtn" type="button" class="btn-fill" data-i18n="clearDataBtn">Очистить</button>
 
         <a href="#login" id="toLoginLink" class="login-link" data-i18n="loginLink">Есть аккаунт? Войти</a>
     </form>

@@ -2,6 +2,8 @@ export function initAccordion (){
     const cards = document.querySelectorAll('.accordion-card');
     const container = document.querySelector('.accordion-banners');
 
+    if (!cards.length || !container) return;
+
     let currentIndex = 0;
     let intervalTime = 5000;
     let timer = null;

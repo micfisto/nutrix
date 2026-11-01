@@ -1,8 +1,8 @@
 import {GeneralError} from "../errors/GeneralErrors.js";
-import {authState} from "./siteConfig.js";
-import {setLanguage, updateUi} from "./i18n.js";
-import {initLangDropdown} from "./components/lang-dropdown.js";
+import {authState, logout} from "./siteConfig.js";
+import {__, setLanguage, updateUi} from "./i18n.js";
 import {initAccordion} from "./main";
+import {initFooter} from "./components/footer";
 
 export async function loadHtml(filepath) {
     try {
@@ -37,21 +37,28 @@ export async function loadHtml(filepath) {
 }
 
 function updateHeaderUI() {
-    const cabinetLink = document.getElementById('cabinetLink');
+    const profileLink = document.getElementById('profileLink');
     const authBtn = document.getElementById('authBtn');
 
-    if (cabinetLink && authBtn && authState.isAuthenticated) {
-        cabinetLink.style.display = 'inline-block';
-        authBtn.textContent = __('headerAuthBtn');
-    }
+    const isAuth = authState.isAuthenticated;
+
+    if (authBtn)
+        authBtn.textContent = isAuth ? __('headerLogoutBtn') : __('headerAuthBtn');
+
+    if (profileLink)
+        profileLink.style.display = isAuth ? 'inline-block' : 'none';
 }
 
 async function handleRouting() {
     const mainContainer = document.getElementById('target-content');
-
     if (!mainContainer) return;
 
-    const hash = window.location.hash || '#main';
+    if (!window.location.hash) {
+        window.location.hash = '#main';
+        return;
+    }
+
+    const hash = window.location.hash;
     let filePath = '';
     let initCallback = null;
 
@@ -66,28 +73,29 @@ async function handleRouting() {
         case '#about':
             filePath = './src/pages/about.html';
             break;
-        case '#recepies':
-            filePath = './src/recepies/.html';
+        case '#recipes':
+            filePath = './src/pages/recipes.html';
             break;
         case '#profile':
-            filePath = './src/profile/.html';
+            filePath = './src/pages/profile.html';
             break;
         default:
             filePath = './src/pages/main.html';
             initCallback = () => {
                 initAccordion();
             }
+
     }
     try {
         mainContainer.innerHTML = await loadHtml(filePath);
-        updateHeaderUI();
         updateUi();
+        updateHeaderUI();
         if (initCallback)
             initCallback();
 
         window.scrollTo(0, 0);
     } catch (err) {
-        console.error("Ошибка при роутинге",err);
+        console.error("Ошибка при роутинге", err);
     }
 
 }
@@ -95,17 +103,24 @@ async function handleRouting() {
 document.addEventListener('DOMContentLoaded', async () => {
     const saveLang = localStorage.getItem('appLang') || 'ru';
     setLanguage(saveLang);
-    initLangDropdown();
     updateHeaderUI();
+    updateUi();
+    await initFooter();
 
     await handleRouting();
-
     window.addEventListener('hashchange', handleRouting);
 
     const authBtn = document.getElementById('authBtn');
     if (authBtn) {
         authBtn.addEventListener('click', () => {
-            window.location.href = './src/pages/auth.html';
+            const isAuth = authState.isAuthenticated;
+            if (isAuth) {
+                logout();
+                updateHeaderUI();
+                window.location.hash = '#main';
+            } else {
+                window.location.href = './src/pages/auth.html';
+            }
         });
     }
 });

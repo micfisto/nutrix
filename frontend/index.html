@@ -13,7 +13,7 @@
 </head>
 <body>
 <header class="header">
-    <div class="header-section">
+    <section class="header-section">
         <nav class="navbar-left">
             <a href="#calculator" data-i18n="headerNavbarLeftItem1">ПОДБОР РАЦИОНА</a>
             <a href="#recipes" data-i18n="headerNavbarLeftItem2">РЕЦЕПТЫ</a>
@@ -24,36 +24,18 @@
 
         <nav class="navbar-right">
             <a href="#profile" class="nav-link" id="profileLink" style="display: none"
-               data-i18n="headerNavbarRightItem1">ЛИЧНЫЙ КАБИНЕТ</a>
+               data-i18n="headerNavbarRightItem1">ПРОФИЛЬ</a>
             <button class="btn-login-logout" id="authBtn" data-i18n="headerAuthBtn">ВОЙТИ</button>
         </nav>
-    </div>
+    </section>
 </header>
 
 <main id="target-content">
 
 </main>
 
-<footer class="footer">
-    <div class="footer-section">
-        <p>Development by Alesya Terlikova, 2026</p>
-        <div class="lang-dropdown-container" id="langDropdown">
-            <button type="button" class="lang-drop-btn" id="langDropBtn">
-                <!--
-                 svg class="icon">
-                     <use href="../assets/icons/planet.svg#icon-globe" height="12px" width="12px"></use>
-                 </svg>
-                 -->
-                <span id="currentLangText">Русский</span>
-                <span class="arrow">▾</span>
-            </button>
+<footer class="footer" id="footer">
 
-            <div class="lang-menu" id="langMenu">
-                <div class="lang-menu-item" data-lang="ru">Русский</div>
-                <div class="lang-menu-item" data-lang="en">English</div>
-            </div>
-        </div>
-    </div>
 </footer>
 
 <script type="module" src="./src/scripts/app.js"></script>

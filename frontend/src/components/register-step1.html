@@ -2,16 +2,20 @@
     <h2 data-i18n="registerStep1Title">Регистрация</h2>
     <form id="registerStep1Form">
         <div class="input-field">
-            <input type="email" data-i18n-placeholder="emailPlaceholder" required>
+            <input id="email" type="email" data-i18n-placeholder="emailPlaceholder" required>
+            <output class="error-text" id="errorEmail" style="display: none"></output>
         </div>
         <div class="input-field">
-            <input type="text" data-i18n-placeholder="namePlaceholder" required>
+            <input id="username" type="text" data-i18n-placeholder="namePlaceholder" required>
+            <output class="error-text" id="errorName" style="display: none"></output>
         </div>
         <div class="input-field">
-            <input type="password" data-i18n-placeholder="passwordPlaceholder" required>
+            <input id="password" type="password" data-i18n-placeholder="passwordPlaceholder" required>
+            <output class="error-text" id="errorPassword" style="display: none" data-i18n="" ></output>
         </div>
         <div class="input-field">
-            <input type="password" data-i18n-placeholder="repeatPasswordPlaceholder" required>
+            <input id="repeatPassword" type="password" data-i18n-placeholder="repeatPasswordPlaceholder" required>
+            <output class="error-text" id="errorRepeatPassword" style="display: none" data-i18n="" ></output>
         </div>
         <button href="#register-step2" type="submit" id="registerStepContinue" data-i18n="registerStepContinueBtn">Далее</button>
         <a href="#login" id="toLoginLink" class="login-link" data-i18n="loginLink">Есть аккаунт? Войти</a>

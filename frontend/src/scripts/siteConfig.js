@@ -1,18 +1,18 @@
 export const authState = {
-    isAuthenticated: Boolean(localStorage.getItem('nutrix_user')),
-    userEmail: localStorage.getItem('nutrix_user') || null
+    isAuthenticated: Boolean(localStorage.getItem('user')),
+    userEmail: localStorage.getItem('user') || null
 };
 
 export function login(identifier){
     authState.isAuthenticated = true;
     authState.userEmail = identifier;
-    localStorage.setItem('nutrix_user', identifier);
+    localStorage.setItem('user', identifier);
 }
 
 export function logout() {
     authState.isAuthenticated = false;
     authState.userEmail = null;
-    localStorage.removeItem('nutrix_user');
+    localStorage.removeItem('user');
 }
 
 export const siteData = {

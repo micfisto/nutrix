@@ -6,7 +6,7 @@
     <form id="registerStep2Form">
         <div class="input-field gender-group">
             <label data-i18n="genderLabel">Пол</label>
-            <div class="options-row">
+            <div class="options-row" id="genderContainer">
                 <button type="button" class="option-btn" data-value="man" data-i18n="genderMan">Мужчина</button>
                 <button type="button" class="option-btn" data-value="woman" data-i18n="genderWoman">Женщина</button>
                 <button type="button" class="option-btn" data-value="unspecified" data-i18n="genderUnspecified">Не указано</button>
@@ -16,9 +16,11 @@
         <div class="inputs-row">
             <div class="input-field">
                 <input id="height" type="number" data-i18n-placeholder="heightPlaceholder" placeholder="Рост (см)">
+                <output class="error-text" id="errorHeight" style="display: none"></output>
             </div>
             <div class="input-field">
                 <input id="weight" type="number" data-i18n-placeholder="weightPlaceholder" placeholder="Вес (кг)">
+                <output class="error-text" id="errorWeight" style="display: none"></output>
             </div>
         </div>
 
@@ -27,6 +29,7 @@
             <div class="allergens-grid" id="allergensContainer">
 
             </div>
+            <span id="hint-text" class="hint-text" data-i18n="allergensHint">Больше вариантов можно настроить в профиле</span>
         </div>
 
         <button href="loginBtn"  id="registerBtn" type="submit" class="btn-login-logout" data-i18n="registerFinalBtn">Зарегистрироваться</button>

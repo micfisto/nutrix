@@ -64,7 +64,7 @@ export function validateRegisterStep1Inputs() {
     clearErrorFields(passwordInput, errorPassword);
     clearErrorFields(repeatPasswordInput, errorRepeatPassword);
 
-    const validEmail = validateEmail(email)
+    const validEmail = validateEmail(email);
     if (!validEmail) {
         handlerErrorFields(emailInput, errorEmail, email);
         isValid = false;
@@ -76,24 +76,68 @@ export function validateRegisterStep1Inputs() {
         isValid = false;
     }
 
-    const validPassword = validatePassword(password)
+    const validPassword = validatePassword(password);
     if (!validatePassword(password)) {
         handlerErrorFields(passwordInput, errorPassword, password);
         isValid = false;
-
-        if (validPassword !== repeatPassword) {
-            passwordInput.style.borderColor = '#C94B3D';
-            errorPassword.textContent = !password.trim() ? __('requiredField') : __('passwordDoNotMatch');
-            errorPassword.style.display = 'block';
-            isValid = false;
-        }
-
     }
+
+    const trimmedRepeatPassword = repeatPassword ? repeatPassword.trim() : '';
+    if (!trimmedRepeatPassword) {
+        handlerErrorFields(repeatPasswordInput, errorRepeatPassword, trimmedRepeatPassword);
+        isValid = false;
+    } else if (validPassword && validPassword !== trimmedRepeatPassword) {
+        if (repeatPasswordInput) repeatPasswordInput.style.borderColor = '#C94B3D';
+        if (errorRepeatPassword) {
+            errorRepeatPassword.textContent = __('passwordDoNotMatch');
+            errorRepeatPassword.style.display = 'block';
+        }
+        isValid = false;
+    }
+
+    if (!isValid)
+        return {isValid: false};
+
     return {isValid, email: validEmail, username: validName, password: validPassword};
 }
 
 export function validateRegisterStep2Inputs() {
+    const activeGenderBtn = document.querySelector('#genderContainer .option-btn.active');
+    const gender = activeGenderBtn ? activeGenderBtn.getAttribute('data-value') : 'unspecified';
 
+    const heightInput = document.getElementById('height');
+    const weightInput = document.getElementById('weight');
+
+    const errorHeight = document.getElementById('errorHeight');
+    const errorWeight = document.getElementById('errorWeight');
+
+    clearErrorFields(heightInput, errorHeight);
+    clearErrorFields(weightInput, errorWeight);
+
+    let isValid = true;
+
+    let height = heightInput && heightInput.value ? heightInput.value : null;
+    if (height !== null) {
+        height = validateHeight(height);
+        if (!height) {
+            handlerErrorFields(heightInput, errorHeight, heightInput.value);
+            isValid = false;
+        }
+    }
+    let weight = weightInput && weightInput.value ? weightInput.value : null;
+    if (weight !== null) {
+        weight = validateWeight(weight);
+        if (!weight) {
+            handlerErrorFields(weightInput, errorWeight, weightInput.value);
+            isValid = false;
+        }
+    }
+
+    const activeAllergensBtns = document.querySelectorAll('#allergensContainer .allergen-btn.active');
+    const rawAllergens = Array.from(activeAllergensBtns).map(button => button.getAttribute('data-value'));
+    const allergens = validateAllergens(rawAllergens);
+
+    return {isValid, gender: validateGender(gender), height, weight, allergens};
 }
 
 function validateEmail(email) {
@@ -119,29 +163,24 @@ function validateUsername(userName) {
 }
 
 function validateHeight(height) {
-    height = height.trim();
-    height = parseInt(height, 10);
-    if (typeof height === 'number' && height >= 100 && height <= 250)
-        return height;
+    const parsed = parseInt(String(height).trim(), 10);
+    if (!isNaN(parsed) && parsed >= 100 && parsed <= 250)
+        return parsed;
     return null;
 }
 
 function validateWeight(weight) {
-    weight = weight.trim();
-    weight = parseInt(weight, 10);
-    if (typeof weight === 'number' && weight >= 30 && weight <= 300)
-        return weight;
+    const parsed = parseInt(String(weight).trim(), 10);
+    if (!isNaN(parsed) && parsed >= 30 && parsed <= 300)
+        return parsed;
     return null;
 }
 
 function validateGender(gender) {
-    if (gender === 'man' || gender === 'woman' || gender === 'unspecified')
-        return gender;
-    return null;
+    return (gender === 'man' || gender === 'woman' || gender === 'unspecified') ? gender : null;
 }
 
 function validateAllergens(allergens) {
-    if (allergens.every(allergen => allergen in ALLERGENS))
-        return allergens;
-    return null;
+    const validAllergensId = ALLERGENS.map(allergen => allergen.id);
+    return allergens.filter(allergenId => validAllergensId.includes(allergenId));
 }

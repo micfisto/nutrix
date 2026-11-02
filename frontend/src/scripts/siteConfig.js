@@ -1,7 +1,36 @@
-export const authState = {
+import {updateUi, __} from "./i18n";
+
+const authStateData = {
     isAuthenticated: Boolean(localStorage.getItem('user')),
     userEmail: localStorage.getItem('user') || null
 };
+
+export const authState = new Proxy(authStateData, {
+    set(target, property, value){
+        target[property] = value;
+
+        if(property === 'isAuthenticated' || property === 'userEmail')
+            updateHeaderUI();
+
+        return true;
+    }
+});
+
+
+export function updateHeaderUI() {
+    const profileLink = document.getElementById('profileLink');
+    const authBtn = document.getElementById('authBtn');
+
+    if (!profileLink && !authBtn) return;
+
+    const isAuth = authState.isAuthenticated;
+
+    if (authBtn)
+        authBtn.textContent = isAuth ? __('headerLogoutBtn') : __('headerAuthBtn');
+
+    if (profileLink)
+        profileLink.style.display = isAuth ? 'inline-block' : 'none';
+}
 
 export function login(identifier){
     authState.isAuthenticated = true;
@@ -15,20 +44,19 @@ export function logout() {
     localStorage.removeItem('user');
 }
 
-export const siteData = {
-    heroTitle: "БАННЕР",
-    accordionCards: [
-        {
-            title: "Nutrix всегда готов помочь составить рацион",
-            description: "Индивидуальный расчёт калорий под твои цели и образ жизни."
-        },
-        {
-            title: "Питайтесь правильно вместе с Nutrix",
-            description: "Вкусные и сбалансированные рецепты без жестких ограничений."
-        },
-        {
-            title: "Умный учёт ваших предпочтений",
-            description: "Исключайте аллергены и настраивайте меню под свой график."
-        }
-    ]
+const langStateData = {
+    currentLanguage: localStorage.getItem('appLang') || 'ru'
 };
+
+export const langState = new Proxy(langStateData, {
+    set(target, property, value) {
+        target[property] = value;
+
+        if(property === 'currentLanguage') {
+            localStorage.setItem('appLang', value);
+            updateUi();
+        }
+
+        return true;
+    }
+});

@@ -1,3 +1,5 @@
+import {langState} from "./siteConfig";
+
 export const translations = {
     // --- Шапка и Навигация ---
     headerNavbarLeftItem1: {
@@ -85,13 +87,22 @@ export const translations = {
         ru: "Обязательно для заполнения",
         en: "Required field"
     },
-    incorrectValue:{
+    incorrectValue: {
         ru: "Некорректное значение",
         en: "Incorrect value"
     },
-    passwordDoNotMatch:{
+    passwordDoNotMatch: {
         ru: "Пароли не совпадают",
         en: "The passwords do not match."
+    },
+
+    heightPlaceholder: {
+        ru: "Рост (см)",
+        en: "Height (cm)"
+    },
+    weightPlaceholder: {
+        ru: "Вес (кг)",
+        en: "Weight (kg)"
     },
 
     saveBtn: {
@@ -114,6 +125,11 @@ export const translations = {
         ru: "Выберите аллергены",
         en: "Select allergens"
     },
+    allergensHint:{
+        ru: "Больше вариантов можно настроить в профиле",
+        en: "More options can be configured in the profile"
+    },
+
     registerFinalBtn: {
         ru: "Зарегистрироваться",
         en: "Register"
@@ -198,8 +214,7 @@ export const translations = {
 
 export function setLanguage(language) {
     if (language === 'ru' || language === 'en') {
-        localStorage.setItem('appLang', language);
-        updateUi();
+        langState.currentLanguage = language;
     }
 }
 
@@ -207,7 +222,7 @@ export const __ = (key, param) => {
     const currentLanguage = localStorage.getItem('appLang') || 'ru';
 
     const item = translations[key];
-    if(!item) return key;
+    if (!item) return key;
 
     const translationText = item[currentLanguage] || item['en'] || key;
     return typeof translationText === 'function' ? translationText(param) : translationText;

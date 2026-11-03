@@ -187,7 +187,7 @@ export const translations = {
         ru: "УЗНАЙ СВОЮ НОРМУ КАЛОРИЙ",
         en: "FIND OUT YOUR CALORIE NEED"
     },
-    goalBannerTitle: {
+    goalCardsTitle: {
         ru: "ВЫБЕРИ ЦЕЛЬ",
         en: "CHOOSE A GOAL"
     },

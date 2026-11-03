@@ -16,7 +16,7 @@ export async function initAuth() {
     const authMain = document.getElementById('auth-main');
     if (!authMain) return;
 
-    const componentsPath = '../components/';
+    const componentsPath = '/components/';
 
     async function handleAuthRouting() {
         const hash = document.location.hash || '#login';
@@ -68,7 +68,7 @@ export async function initAuth() {
         }
         if (targetId === 'skipStep') {
             e.preventDefault();
-            window.location.href = '../../index.html';
+            window.location.href = '/index.html';
         }
     });
 
@@ -95,7 +95,7 @@ export async function initAuth() {
 
         localStorage.setItem('user', user.email);
         login(user.email);
-        window.location.href = '../../index.html';
+        window.location.href = '/index.html';
     }
 
     function registerStep1() {
@@ -112,7 +112,7 @@ function registerStep2() {
     const userProfile = validateRegisterStep2Inputs();
     if (userProfile.isValid) {
         localStorage.setItem('user-profile', JSON.stringify(userProfile));
-        window.location.href = '../../index.html';
+        window.location.href = '/index.html';
     }
 }
 

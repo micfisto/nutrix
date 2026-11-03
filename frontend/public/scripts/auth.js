@@ -1,13 +1,12 @@
-import {loadHtml} from "./app";
-import {setLanguage} from "./i18n";
-import {initFooter} from "./components/footer";
-import {login} from "./siteConfig";
+import {loadHtml} from "./app.js";
+import {setLanguage} from "./i18n.js";
+import {login} from "./siteConfig.js";
 import {
     validateRegisterStep1Inputs,
     validateRegisterStep2Inputs,
     validateUserLoginInputs
-} from "./helpers/validationInputs";
-import {ALLERGENS} from "../constants/Allergens";
+} from "./helpers/validationInputs.js";
+import {ALLERGENS} from "../constants/Allergens.js";
 
 export async function initAuth() {
     const savedLang = localStorage.getItem('appLang') || 'ru';
@@ -16,7 +15,7 @@ export async function initAuth() {
     const authMain = document.getElementById('auth-main');
     if (!authMain) return;
 
-    const componentsPath = '/components/';
+    const componentsPath = '/pages/components/';
 
     async function handleAuthRouting() {
         const hash = document.location.hash || '#login';
@@ -43,7 +42,6 @@ export async function initAuth() {
         try {
             authMain.innerHTML = await loadHtml(filepath);
             if (initCallback) initCallback();
-            await initFooter();
         } catch (err) {
             console.error('Error loading authorization HTML:', err);
         }
@@ -68,7 +66,7 @@ export async function initAuth() {
         }
         if (targetId === 'skipStep') {
             e.preventDefault();
-            window.location.href = '/index.html';
+            window.location.hash = '#main';
         }
     });
 
@@ -95,7 +93,7 @@ export async function initAuth() {
 
         localStorage.setItem('user', user.email);
         login(user.email);
-        window.location.href = '/index.html';
+        window.location.hash = '#main';
     }
 
     function registerStep1() {
@@ -112,7 +110,7 @@ function registerStep2() {
     const userProfile = validateRegisterStep2Inputs();
     if (userProfile.isValid) {
         localStorage.setItem('user-profile', JSON.stringify(userProfile));
-        window.location.href = '/index.html';
+        window.location.hash = '#main';
     }
 }
 

@@ -131,7 +131,7 @@ input[type="number"] {
     -moz-appearance: textfield;
 }
 
-.btn-login-logout,
+.btn-login,
 #registerStepContinue,
 #registerBtn {
     background-color: var(--color-dark-grey, #2c2c2c) !important;
@@ -153,7 +153,7 @@ input[type="number"] {
     box-sizing: border-box;
 }
 
-.btn-login-logout:hover,
+.btn-login:hover,
 #registerStepContinue:hover,
 #registerBtn:hover {
     background-color: #404040 !important;
@@ -173,7 +173,7 @@ input[type="number"] {
     margin-top: 6px;
 }
 
-.clear-Btn:hover {
+.clear-btn:hover {
     background-color: #dac9b2;
 }
 

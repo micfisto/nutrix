@@ -1,8 +1,9 @@
 import {GeneralError} from "../errors/GeneralErrors.js";
 import {authState, logout, updateHeaderUI} from "./siteConfig.js";
 import {__, setLanguage, updateUi} from "./i18n.js";
-import {initAccordion} from "./main";
-import {initFooter} from "./components/footer";
+import {initAccordion} from "./main.js";
+import {initAuth} from "./auth.js";
+import {initLangDropdown} from "./components/lang-dropdown.js";
 
 export async function loadHtml(filepath) {
     try {
@@ -40,14 +41,20 @@ async function handleRouting() {
     const mainContainer = document.getElementById('target-content');
     if (!mainContainer) return;
 
+    const hash = window.location.hash;
+    let filePath = '';
+    let initCallback = null;
+
     if (!window.location.hash) {
         window.location.hash = '#main';
         return;
     }
 
-    const hash = window.location.hash;
-    let filePath = '';
-    let initCallback = null;
+    if (hash === '#auth') {
+        document.body.classList.add('hide-service-elements');
+    } else {
+        document.body.classList.remove('hide-service-elements');
+    }
 
     switch (hash) {
         case '#main':
@@ -65,6 +72,12 @@ async function handleRouting() {
             break;
         case '#profile':
             filePath = '/pages/profile.html';
+            break;
+        case '#auth':
+            filePath = '/pages/auth.html';
+            initCallback = () => {
+                initAuth();
+            }
             break;
         default:
             filePath = '/pages/main.html';
@@ -87,7 +100,7 @@ async function handleRouting() {
 document.addEventListener('DOMContentLoaded', async () => {
     const saveLang = localStorage.getItem('appLang') || 'ru';
 
-    await initFooter();
+    initLangDropdown();
     await handleRouting();
 
     setLanguage(saveLang);
@@ -105,8 +118,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (isAuth) {
                 logout();
                 window.location.hash = '#main';
+                document.body.classList.remove('hide-service-elements');
             } else {
-                window.location.href = '../pages/auth.html';
+                window.location.hash = '#auth';
+                document.body.classList.add('hide-service-elements');
             }
         });
     }

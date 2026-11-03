@@ -32,7 +32,7 @@ export const translations = {
         ru: "Войти",
         en: "Sign In"
     },
-    loginButton: {
+    loginBtn: {
         ru: "Войти",
         en: "Sign In"
     },
@@ -134,7 +134,7 @@ export const translations = {
         ru: "Зарегистрироваться",
         en: "Register"
     },
-    clearBtn: {
+    clearDataBtn: {
         ru: "Очистить данные",
         en: "Clear data"
     },

@@ -6,7 +6,7 @@
     --color-red: #C94B3D;
     --color-cream: #FFFFEB;
     --color-dark-grey: #1E1E1E;
-    --color-brown: #B0A696;
+    --color-brown: #b5a48b;
 
     --font-main: 'Montserrat Medium';
     --font-logo: 'Broadway';
@@ -39,6 +39,7 @@ body {
     line-height: 1.5;
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
 }
 
 #target-content {
@@ -136,13 +137,23 @@ button {
 }
 
 .footer {
-    height: 50px;
+    height: 65px;
     width: 100%;
     background-color: var(--color-dark-grey);
     margin-top: auto;
     justify-content: center;
     display: flex;
     flex-shrink: 0;
+    align-items: center;
+}
+
+.footer-container{
+    color: var(--color-cream);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-size: 12px;
 }
 
 .footer-section {

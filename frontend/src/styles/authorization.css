@@ -2,11 +2,11 @@
 
 .auth-section {
     background-color: var(--color-dark-grey);
-    min-height: 100vh;
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
+    flex: 1;
 }
 
 .auth-card-wrapper {
@@ -42,14 +42,216 @@
     padding: 40px;
 }
 
-.h2 {
-    font-family: var(--font-main), serif;
-    font-size: 24px;
-    color: var(--color-dark-grey);
-    margin-bottom: 25px;
-    flex: 1;
+.right-auth-section form,
+.right-auth-section .register-step2-container,
+.right-auth-section .register-step1-container,
+.right-auth-section .login-form-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.right-auth-section form,
+.right-auth-section .register-step1-container,
+.right-auth-section .login-form-container {
+    width: 300px;
+}
+
+.right-auth-section form,
+.right-auth-section .register-step2-container {
+    width: 330px;
+}
+
+.right-auth-section h2 {
+    font-family: var(--font-main), sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--color-dark-grey, #2c2c2c);
+    margin: 0 0 15px 0;
+    text-align: center;
+}
+
+.step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.step-header h2 {
+    margin: 0;
+}
+
+.skip-link {
+    font-size: 12px;
+    color: var(--color-dark-grey, #2c2c2c);
+    text-decoration: none;
+    opacity: 0.7;
 }
 
 .input-field {
-    flex: 2;
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.input-field label {
+    font-size: 11px;
+    color: var(--color-dark-grey, #2c2c2c);
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.right-auth-section input {
+    background-color: transparent;
+    border: 1px solid var(--color-brown, #b5a48b);
+    border-radius: 50px;
+    padding: 0 16px;
+    width: 100%;
+    height: 34px;
+    font-family: var(--font-main), sans-serif;
+    font-size: 13px;
+    color: var(--color-dark-grey, #2c2c2c);
+    outline: none;
+    box-sizing: border-box;
+}
+
+.right-auth-section input::placeholder {
+    color: var(--color-brown, #b5a48b);
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.btn-login-logout,
+#registerStepContinue,
+#registerBtn {
+    background-color: var(--color-dark-grey, #2c2c2c) !important;
+    color: var(--color-cream, #fdfbf7) !important;
+    border: none;
+    border-radius: 50px;
+    width: 100% !important;
+    height: 38px;
+    font-family: var(--font-main), sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 10px 0 0 0 !important;
+    text-decoration: none;
+    transition: background-color 0.2s, opacity 0.2s;
+    box-sizing: border-box;
+}
+
+.btn-login-logout:hover,
+#registerStepContinue:hover,
+#registerBtn:hover {
+    background-color: #404040 !important;
+    opacity: 0.9;
+}
+
+.clearBtn {
+    background-color: #c4b59f;
+    border: none;
+    color: var(--color-cream, #fdfbf7);
+    border-radius: 50px;
+    width: 100%;
+    height: 40px;
+    font-family: var(--font-main), sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.clear-Btn:hover {
+    background-color: #dac9b2;
+}
+
+.right-auth-section a.login-link,
+.right-auth-section a.register-link {
+    font-family: var(--font-main), sans-serif;
+    font-size: 11px;
+    color: var(--color-dark-grey, #2c2c2c);
+    text-align: center;
+    text-decoration: none;
+    margin-top: 10px;
+    display: block;
+}
+
+.right-auth-section a:hover {
+    text-decoration: underline;
+}
+
+.options-row {
+    display: flex;
+    gap: 6px;
+}
+
+.inputs-row {
+    display: flex;
+    gap: 8px;
+}
+
+.inputs-row .input-field {
+    flex: 1;
+}
+
+.option-btn {
+    flex: 1;
+    background-color: transparent;
+    border: 1px solid var(--color-brown);
+    border-radius: 20px;
+    height: 30px;
+    padding: 0 4px;
+    font-size: 11px;
+    cursor: pointer;
+    color: var(--color-brown);
+    transition: all 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.option-btn.active {
+    background-color: var(--color-dark-grey, #2c2c2c);
+    color: var(--color-cream, #fdfbf7);
+    border-color: var(--color-dark-grey, #2c2c2c);
+}
+
+.allergens-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.hint-text {
+    font-size: 11px;
+    color: var(--color-brown);
+    margin-top: 3px;
+    text-align: center;
+    display: block;
+}
+
+.error-text {
+    font-size: 10px;
+    color: var(--color-red);
+    margin-top: 2px;
+}
+
+.right-auth-section input:-webkit-autofill,
+.right-auth-section input:-webkit-autofill:hover,
+.right-auth-section input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--color-cream, #fdfbf7) inset !important;
+    -webkit-text-fill-color: var(--color-dark-grey, #2c2c2c) !important;
+    transition: background-color 5000s ease-in-out 0s;
 }

@@ -1,19 +1,19 @@
 .lang-dropdown-container {
-    position: relative; /* Обязательно для позиционирования меню */
+    position: relative;
     display: inline-block;
     font-family: 'Montserrat', sans-serif;
 }
 
-/* Кнопка-триггер (как на скрине: с планеткой/глобусом и стрелочкой вверх) */
+
 .lang-drop-btn {
+    color: var(--color-cream);
     background: transparent;
-    border: none; /* Или аккуратная рамка если нужно */
+    border: none;
     padding: 8px 12px;
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #FDF6E2;
-    font-size: 0.9rem;
+    font-size: 13px;
     cursor: pointer;
 }
 
@@ -21,46 +21,48 @@
     opacity: 0.8;
 }
 
-/* Выпадающее меню, которое растет ВВЕРХ */
 .lang-menu {
+    border: 1px solid var(--color-brown);
     position: absolute;
-    bottom: 100%; /* Прижимаем нижний край меню к верхнему краю кнопки */
-    right: 0;
-    margin-bottom: 8px; /* Небольшой отступ от кнопки */
-
-    background-color: #ffffff; /* Белый фон карточки, как на примере */
-    color: #1e1e1e;            /* Темный текст внутри */
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 8px;
+    background-color: var(--color-cream);
+    color: var(--color-cream);
     border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); /* Красивая мягкая тень */
-    min-width: 180px;
-    max-height: 280px;         /* Ограничиваем высоту */
-    overflow-y: auto;          /* Появляется скролл, если языков много */
+    min-width: 140px;
+    max-height: 280px;
 
-    display: none;             /* Скрыто по умолчанию */
+    display: none;
     z-index: 1100;
-    padding: 8px 0;
+    padding: 0;
+    overflow: hidden;
 }
 
-/* Класс для показа меню (переключается в JS) */
 .lang-menu.show {
     display: block;
 }
 
-/* Элементы списка языков */
 .lang-menu-item {
-    padding: 10px 20px;
-    font-size: 0.9rem;
-    color: #333333;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: var(--color-dark-grey);
     cursor: pointer;
     transition: background-color 0.15s ease;
 }
 
 .lang-menu-item:hover {
-    background-color: #f0f0f0; /* Легкая подсветка при наведении */
+    background-color: #f0f0f0;
 }
 
-/* Выбранный язык (синяя или зеленая плашка с белым текстом) */
 .lang-menu-item.selected {
-    background-color: #005cc5; /* Фирменный синий (как у Adobe) или твой зеленый */
-    color: #FFFFFF;
+    background-color: var(--color-green-main);
+    color: var(--color-cream);
+}
+
+.lang-icon{
+    width: 12px;
+    height: 12px;
+    fill: var(--color-cream);
 }

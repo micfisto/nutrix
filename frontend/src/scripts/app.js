@@ -86,14 +86,19 @@ async function handleRouting() {
 
 document.addEventListener('DOMContentLoaded', async () => {
     const saveLang = localStorage.getItem('appLang') || 'ru';
-    updateUi();
-    setLanguage(saveLang);
+
     await initFooter();
     await handleRouting();
 
-    window.addEventListener('hashchange', handleRouting);
-    const authBtn = document.getElementById('authBtn');
+    setLanguage(saveLang);
+    updateUi();
 
+    window.addEventListener('hashchange', () => {
+        handleRouting();
+        updateUi();
+    });
+
+    const authBtn = document.getElementById('authBtn');
     if (authBtn) {
         authBtn.addEventListener('click', () => {
             const isAuth = authState.isAuthenticated;

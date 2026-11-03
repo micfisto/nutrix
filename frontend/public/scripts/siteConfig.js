@@ -1,4 +1,4 @@
-import {updateUi, __} from "./i18n";
+import {updateUi, __} from "./i18n.js";
 
 const authStateData = {
     isAuthenticated: Boolean(localStorage.getItem('user')),

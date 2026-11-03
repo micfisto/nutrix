@@ -1,4 +1,4 @@
-import {langState} from "./siteConfig";
+import {langState} from "./siteConfig.js";
 
 export const translations = {
     // --- Шапка и Навигация ---

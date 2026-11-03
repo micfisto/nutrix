@@ -1,4 +1,4 @@
-import {setLanguage} from "../i18n";
+import {setLanguage} from "../i18n.js";
 
 export function initLangDropdown() {
     const dropdown = document.getElementById('langDropdown');

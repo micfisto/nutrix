@@ -15,7 +15,7 @@ export async function loadHtml(filepath) {
     } catch (err) {
         console.error(err);
         try {
-            const errorResponse = await fetch('../components/error.html');
+            const errorResponse = await fetch('/components/error.html');
             const errorHtml = await errorResponse.text();
 
             const tempDiv = document.createElement("div");
@@ -52,22 +52,22 @@ async function handleRouting() {
     switch (hash) {
         case '#main':
         case '#calculator':
-            filePath = './src/pages/main.html';
+            filePath = '/pages/main.html';
             initCallback = () => {
                 initAccordion();
             }
             break;
         case '#about':
-            filePath = './src/pages/about.html';
+            filePath = '/pages/about.html';
             break;
         case '#recipes':
-            filePath = './src/pages/recipes.html';
+            filePath = '/pages/recipes.html';
             break;
         case '#profile':
-            filePath = './src/pages/profile.html';
+            filePath = '/pages/profile.html';
             break;
         default:
-            filePath = './src/pages/main.html';
+            filePath = '/pages/main.html';
             initCallback = () => {
                 initAccordion();
             }
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 logout();
                 window.location.hash = '#main';
             } else {
-                window.location.href = './src/pages/auth.html';
+                window.location.href = '/pages/auth.html';
             }
         });
     }

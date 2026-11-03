@@ -1,6 +1,6 @@
 export function initAccordion (){
     const cards = document.querySelectorAll('.accordion-card');
-    const container = document.querySelector('.accordion-banners');
+    const container = document.querySelector('.container-accordion-grid');
 
     if (!cards.length || !container) return;
 

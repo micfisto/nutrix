@@ -62,21 +62,19 @@ body {
     transition: background-color 0.2s ease;
 }
 
-body:has(#mainPage) .header:not(.scrolled){
+body:has(#mainPage) .header:not(.scrolled),
+body.auth-page .header {
     background-color: transparent;
 }
 
-body.auth-page .header {
-    background-color: transparent !important;
-}
 
 body.auth-page .navbar-left,
 body.auth-page .navbar-right {
-    display: none !important;
+    display: none;
 }
 
 .body.scrolled {
-    background-color: var(--color-green) !important;
+    background-color: var(--color-green);
 }
 
 .header-section {

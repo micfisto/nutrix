@@ -57,7 +57,7 @@
 }
 
 .lang-menu-item.selected {
-    background-color: var(--color-green-main);
+    background-color: var(--color-green);
     color: var(--color-cream);
 }
 

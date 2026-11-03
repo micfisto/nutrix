@@ -3,6 +3,7 @@
 .auth-section {
     background-color: var(--color-dark-grey);
     width: 100%;
+    height: calc(100vh - 65px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -10,16 +11,18 @@
 }
 
 .auth-card-wrapper {
+    padding-top: 100px;
     display: grid;
-    grid-template-columns: 574px 574px;
-    height: 510px;
-    width: 1148px;
+    grid-template-columns: 500px 500px;
+    min-height: 510px;
+    max-width: 1000px;
+    width: 100%;
     border-radius: 20px;
     overflow: hidden;
 }
 
 .left-banner-container {
-    background-color: var(--color-green-main);
+    background-color: var(--color-green);
     border-radius: 20px 0 0 20px;
     display: flex;
     align-items: center;
@@ -63,9 +66,8 @@
 }
 
 .right-auth-section h2 {
-    font-family: var(--font-main), sans-serif;
+    font-family: var(--font-main-semibold), sans-serif;
     font-size: 22px;
-    font-weight: 600;
     color: var(--color-dark-grey, #2c2c2c);
     margin: 0 0 15px 0;
     text-align: center;
@@ -100,7 +102,7 @@
     font-size: 11px;
     color: var(--color-dark-grey, #2c2c2c);
     margin-bottom: 4px;
-    font-weight: 500;
+    font-family: var(--font-main-semibold), sans-serif;
 }
 
 .right-auth-section input {
@@ -134,15 +136,14 @@ input[type="number"] {
 .btn-login,
 #registerStepContinue,
 #registerBtn {
-    background-color: var(--color-dark-grey, #2c2c2c) !important;
+    background-color: var(--color-dark-grey, #1E1E1EFF) !important;
     color: var(--color-cream, #fdfbf7) !important;
     border: none;
     border-radius: 50px;
     width: 100% !important;
     height: 38px;
-    font-family: var(--font-main), sans-serif;
+    font-family: var(--font-main-semibold), sans-serif;
     font-size: 13px;
-    font-weight: 500;
     cursor: pointer;
     display: flex !important;
     align-items: center !important;
@@ -156,12 +157,12 @@ input[type="number"] {
 .btn-login:hover,
 #registerStepContinue:hover,
 #registerBtn:hover {
-    background-color: #404040 !important;
+    background-color: #151515 !important;
     opacity: 0.9;
 }
 
 .clearBtn {
-    background-color: #c4b59f;
+    background-color: var(--color-brown, #b5a48b);
     border: none;
     color: var(--color-cream, #fdfbf7);
     border-radius: 50px;
@@ -181,7 +182,7 @@ input[type="number"] {
 .right-auth-section a.register-link {
     font-family: var(--font-main), sans-serif;
     font-size: 11px;
-    color: var(--color-dark-grey, #2c2c2c);
+    color: var(--color-dark-grey, #1E1E1EFF);
     text-align: center;
     text-decoration: none;
     margin-top: 10px;

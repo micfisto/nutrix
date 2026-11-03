@@ -1,14 +1,15 @@
 @import url('https://fonts.cdnfonts.com/css/broadway');
 
 :root {
-    --color-green-main: #5B893C;
-    --color-blue-main: #435A86;
+    --color-green: #5B893C;
+    --color-blue: #435A86;
     --color-red: #C94B3D;
     --color-cream: #FFFFEB;
     --color-dark-grey: #1E1E1E;
     --color-brown: #b5a48b;
 
     --font-main: 'Montserrat Medium';
+    --font-main-semibold: 'Montserrat SemiBold';
     --font-logo: 'Broadway';
     --transition-speed: 0.3s;
 }
@@ -42,26 +43,41 @@ body {
     min-height: 100vh;
 }
 
-body.hide-service-elements .header{
-    display: none;
-}
-
 #target-content {
     flex: 1 0 auto;
-    margin-top: 100px;
+    margin-top: 0 !important;
+    transition: opacity 0.2s ease-in-out;
+
 }
 
 .header {
     position: fixed;
     z-index: 1000;
     top: 0;
-    background-color: var(--color-green-main);
+    background-color: var(--color-green);
     height: 100px;
     width: 100%;
     display: flex;
     justify-content: center;
+    transition: background-color 0.2s ease;
 }
 
+body:has(#mainPage) .header:not(.scrolled){
+    background-color: transparent;
+}
+
+body.auth-page .header {
+    background-color: transparent !important;
+}
+
+body.auth-page .navbar-left,
+body.auth-page .navbar-right {
+    display: none !important;
+}
+
+.body.scrolled {
+    background-color: var(--color-green) !important;
+}
 
 .header-section {
     max-width: 1149px;
@@ -132,7 +148,7 @@ button {
 
 .btn-login-logout:hover {
     background-color: var(--color-cream);
-    color: var(--color-green-main);
+    color: var(--color-green);
 }
 
 .btn-fill {

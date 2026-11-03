@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 logout();
                 window.location.hash = '#main';
             } else {
-                window.location.href = '/pages/auth.html';
+                window.location.href = '../pages/auth.html';
             }
         });
     }

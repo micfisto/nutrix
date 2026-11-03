@@ -1,5 +1,5 @@
-import {__} from "../i18n";
-import {ALLERGENS} from "../../constants/Allergens";
+import {__} from "../i18n.js";
+import {ALLERGENS} from "../../constants/Allergens.js";
 
 function clearErrorFields(inputElement, errorElement) {
     if (inputElement) inputElement.style.borderColor = '';

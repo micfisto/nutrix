@@ -32,16 +32,16 @@ async function handleRouting() {
     const mainContainer = document.getElementById('target-content');
     if (!mainContainer) return;
 
-    const hash = window.location.hash;
+    let hash = window.location.hash;
     let filePath = '';
     let initCallback = null;
 
     const isAuthRoute = ['#auth', '#login', '#register', '#register-step2'].includes(hash);
     document.body.classList.toggle('auth-page', isAuthRoute);
 
-    if (!window.location.hash) {
+    if (!hash) {
+        hash = '#main';
         window.location.hash = '#main';
-        return;
     }
 
     switch (hash) {

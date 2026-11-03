@@ -5,10 +5,7 @@ export default defineConfig({
         outDir: 'dist',
         emptyOutDir: true,
         rollupOptions: {
-            input: {
-                main: 'index.html',
-                app: 'public/scripts/app.js'
-            }
+            input: 'index.html'
         }
     },
     server: {

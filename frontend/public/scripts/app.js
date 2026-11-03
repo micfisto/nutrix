@@ -9,31 +9,22 @@ export async function loadHtml(filepath) {
     try {
         const response = await fetch(filepath);
         if (!response.ok) {
-            throw new Error(`${GeneralError.FailedToLoad}:${filepath}`);
+            throw new Error(`Failed to load ${filepath}: ${response.status}`);
         }
-        return await response.text();
+        const htmlText = await response.text();
+
+        if (htmlText.includes('<title>Nutrix') || htmlText.includes('id="target-content"')) {
+            throw new Error(`Server returned index.html instead of component: ${filepath}`);
+        }
+
+        return htmlText;
 
     } catch (err) {
-        console.error(err);
-        try {
-            const errorResponse = await fetch('/components/error.html');
-            const errorHtml = await errorResponse.text();
-
-            const tempDiv = document.createElement("div");
-            tempDiv.innerHTML = errorHtml;
-
-            if (err instanceof GeneralError) {
-                const messageElement = tempDiv.querySelector('#errorMessage');
-                if (messageElement) {
-                    messageElement.textContent = __(err.code, err.param);
-                }
-            }
-            return tempDiv.innerHTML;
-        } catch (fetchError) {
-            return `<div style="text-align: center; color: #888; padding: 2rem;">
-                        <h2>${__('errorTitle')}</h2>
-                    </div>`;
-        }
+        console.error("Ошибка загрузки:", err);
+        return `<div style="text-align: center; color: #C94B3D; padding: 2rem;">
+                    <h3>Не удалось загрузить компонент</h3>
+                    <p style="font-size: 12px; opacity: 0.8;">${filepath}</p>
+                </div>`;
     }
 }
 
@@ -45,15 +36,12 @@ async function handleRouting() {
     let filePath = '';
     let initCallback = null;
 
+    const isAuthRoute = ['#auth', '#login', '#register', '#register-step2'].includes(hash);
+    document.body.classList.toggle('auth-page', isAuthRoute);
+
     if (!window.location.hash) {
         window.location.hash = '#main';
         return;
-    }
-
-    if (hash === '#auth') {
-        document.body.classList.add('hide-service-elements');
-    } else {
-        document.body.classList.remove('hide-service-elements');
     }
 
     switch (hash) {
@@ -74,6 +62,9 @@ async function handleRouting() {
             filePath = '/pages/profile.html';
             break;
         case '#auth':
+        case '#login':
+        case '#register':
+        case '#register-step2':
             filePath = '/pages/auth.html';
             initCallback = () => {
                 initAuth();
@@ -118,10 +109,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (isAuth) {
                 logout();
                 window.location.hash = '#main';
-                document.body.classList.remove('hide-service-elements');
             } else {
                 window.location.hash = '#auth';
-                document.body.classList.add('hide-service-elements');
             }
         });
     }

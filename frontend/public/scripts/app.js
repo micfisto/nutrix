@@ -80,6 +80,8 @@ async function handleRouting() {
     try {
         mainContainer.innerHTML = await loadHtml(filePath);
         if (initCallback) initCallback();
+        updateUi();
+        updateHeaderUI();
 
         window.scrollTo(0, 0);
     } catch (err) {

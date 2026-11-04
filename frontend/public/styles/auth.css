@@ -1,7 +1,7 @@
 @import "global.css";
 
-.auth-section {
-    background-color: var(--color-dark-grey);
+.auth-page {
+    background-color: var(--color-green);
     width: 100%;
     height: calc(100vh - 65px);
     display: flex;
@@ -10,62 +10,38 @@
     flex: 1;
 }
 
-.auth-card-wrapper {
-    padding-top: 100px;
-    display: grid;
-    grid-template-columns: 500px 500px;
-    min-height: 510px;
-    max-width: 1000px;
-    width: 100%;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.left-banner-container {
-    background-color: var(--color-green);
-    border-radius: 20px 0 0 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.logoOnLoginPage {
-    font-size: 64px;
-    font-family: var(--font-logo), sans-serif;
-    color: var(--color-cream);
-    text-decoration: none;
-}
-
-.right-auth-section {
+.auth-section {
+    padding: 60px 85px;
     background-color: var(--color-cream);
-    border-radius: 0 20px 20px 0;
+    border-radius: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    flex-direction: column;
 }
 
-.right-auth-section form,
-.right-auth-section .register-step2-container,
-.right-auth-section .register-step1-container,
-.right-auth-section .login-form-container {
+.auth-section form,
+.auth-section .register-step2-container,
+.auth-section .register-step1-container,
+.auth-section .login-form-container {
+    align-items: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
-.right-auth-section form,
-.right-auth-section .register-step1-container,
-.right-auth-section .login-form-container {
+.auth-section form,
+.auth-section .register-step1-container,
+.auth-section .login-form-container {
     width: 300px;
 }
 
-.right-auth-section form,
-.right-auth-section .register-step2-container {
+.auth-section form,
+.auth-section .register-step2-container {
     width: 330px;
 }
 
-.right-auth-section h2 {
+.auth-section h2 {
     font-family: var(--font-main-semibold), sans-serif;
     font-size: 22px;
     color: var(--color-dark-grey, #2c2c2c);
@@ -105,21 +81,21 @@
     font-family: var(--font-main-semibold), sans-serif;
 }
 
-.right-auth-section input {
+.auth-section input {
     background-color: transparent;
     border: 1px solid var(--color-brown, #b5a48b);
     border-radius: 50px;
     padding: 0 16px;
     width: 100%;
     height: 34px;
-    font-family: var(--font-main), sans-serif;
+    font-family: var(--font-main-regular), sans-serif;
     font-size: 13px;
     color: var(--color-dark-grey, #2c2c2c);
     outline: none;
     box-sizing: border-box;
 }
 
-.right-auth-section input::placeholder {
+.auth-section input::placeholder {
     color: var(--color-brown, #b5a48b);
 }
 
@@ -168,7 +144,7 @@ input[type="number"] {
     border-radius: 50px;
     width: 100%;
     height: 40px;
-    font-family: var(--font-main), sans-serif;
+    font-family: var(--font-main-regular), sans-serif;
     font-size: 13px;
     cursor: pointer;
     margin-top: 6px;
@@ -178,9 +154,9 @@ input[type="number"] {
     background-color: #dac9b2;
 }
 
-.right-auth-section a.login-link,
-.right-auth-section a.register-link {
-    font-family: var(--font-main), sans-serif;
+.auth-section a.login-link,
+.auth-section a.register-link {
+    font-family: var(--font-main-regular), sans-serif;
     font-size: 11px;
     color: var(--color-dark-grey, #1E1E1EFF);
     text-align: center;
@@ -189,7 +165,7 @@ input[type="number"] {
     display: block;
 }
 
-.right-auth-section a:hover {
+.auth-section a:hover {
     text-decoration: underline;
 }
 
@@ -249,10 +225,39 @@ input[type="number"] {
     margin-top: 2px;
 }
 
-.right-auth-section input:-webkit-autofill,
-.right-auth-section input:-webkit-autofill:hover,
-.right-auth-section input:-webkit-autofill:focus {
+.auth-section input:-webkit-autofill,
+.auth-section input:-webkit-autofill:hover,
+.auth-section input:-webkit-autofill:focus {
     -webkit-box-shadow: 0 0 0 1000px var(--color-cream, #fdfbf7) inset !important;
     -webkit-text-fill-color: var(--color-dark-grey, #2c2c2c) !important;
     transition: background-color 5000s ease-in-out 0s;
+}
+
+/* --- Медиазапросы для адаптива --- */
+
+@media (max-width: 1024px) {
+    /* Планшеты: чуть уменьшаем отступы карточки */
+    .auth-section {
+        padding: 40px 50px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Телефоны: компактные отступы, чтобы карточка поместилась на узкий экран */
+    .auth-section {
+        padding: 30px 20px;
+        width: 90%; /* Занимает 90% ширины экрана телефона */
+        max-width: 360px;
+        box-sizing: border-box;
+    }
+
+
+    /* Корректируем ширину внутренних контейнеров форм под мобилки */
+    .auth-section form,
+    .auth-section .register-step2-container,
+    .auth-section .register-step1-container,
+    .auth-section .login-form-container {
+        width: 100% !important;
+        max-width: 280px;
+    }
 }

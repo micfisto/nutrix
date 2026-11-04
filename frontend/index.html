@@ -17,20 +17,56 @@
 
 <header class="header">
     <section class="header-section">
-        <nav class="navbar-left">
-            <a href="#calculator" data-i18n="headerNavbarLeftItem1">ПОДБОР РАЦИОНА</a>
-            <a href="#recipes" data-i18n="headerNavbarLeftItem2">РЕЦЕПТЫ</a>
-            <a href="#about" data-i18n="headerNavbarLeftItem3" style="display: none">О ПРОЕКТЕ</a>
-        </nav>
+        <div class="header-left-wrapper">
+            <!-- Десктопная навигация(лево) -->
+            <nav class="navbar-left">
+                <a href="#calculator" data-i18n="headerNavbarLeftItem1">ПОДБОР РАЦИОНА</a>
+                <a href="#recipes" data-i18n="headerNavbarLeftItem2">РЕЦЕПТЫ</a>
+                <a href="#about" data-i18n="headerNavbarLeftItem3" style="display: none">О ПРОЕКТЕ</a>
+            </nav>
 
+            <!-- Мобильные иконки -->
+            <div class="mobile-icons-left">
+                <a href="#profile" class="mobile-icon-link" id="mobileProfileLink" style="display: none"
+                   aria-label="Профиль">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M9.18,10.83Q8,9.65 8,8T9.18,5.18T12,4t2.83,1.18T16,8t-1.17,2.82T12,12T9.18,10.83ZM4,20V17.2q0-0.85 0.44-1.56q0.44-0.71 1.16-1.09q1.55-0.78 3.15-1.16T12,13t3.25,0.39t3.15,1.16q0.72,0.38 1.16,1.09T20,17.2V20H4Zm2-2H18V17.2q0-0.27-0.14-0.5q-0.14-0.22-0.36-0.35q-1.35-0.68-2.72-1.01T12,15T9.23,15.34T6.5,16.35Q6.28,16.48 6.14,16.7Q6,16.93 6,17.2V18Zm7.41-8.59Q14,8.82 14,8T13.41,6.59T12,6T10.59,6.59Q10,7.18 10,8t0.59,1.41T12,10t1.41-0.59ZM12,8Zm0,10Z"/>
+                    </svg>
+                </a>
+
+                <!-- Иконка Войти / Выйти -->
+                <a href="auth.html" class="mobile-icon-link" id="mobileAuthLink" aria-label="Войти">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M12,21V19h7V5H12V3h7q0.83,0 1.41,0.59T21,5V19q0,0.82-0.59,1.41T19,21H12Zm-2-4L8.63,15.55L11.18,13H3V11h8.18L8.63,8.45L10,7l5,5l-5,5Z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Логотип -->
         <a href="#main" class="logo">NUTRIX</a>
 
-        <nav class="navbar-right">
-            <a href="#profile" class="nav-link" id="profileLink" style="display: none"
-               data-i18n="headerNavbarRightItem1">ПРОФИЛЬ</a>
-            <button class="btn-login-logout" id="authBtn" data-i18n="headerAuthBtn">ВОЙТИ</button>
-        </nav>
+        <!-- Десктопная навигация(право) -->
+        <div class="header-right-wrapper">
+            <nav class="navbar-right">
+                <a href="#profile" class="nav-link" id="profileLink" style="display: none"
+                   data-i18n="headerNavbarRightItem1">ПРОФИЛЬ</a>
+                <button class="btn-login-logout" id="authBtn" data-i18n="headerAuthBtn">ВОЙТИ</button>
+            </nav>
+            <!-- Мобильный бургер -->
+            <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </section>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#calculator" data-i18n="headerNavbarLeftItem1">ПОДБОР РАЦИОНА</a>
+        <a href="#recipes" data-i18n="headerNavbarLeftItem2">РЕЦЕПТЫ</a>
+        <a href="#about" data-i18n="headerNavbarLeftItem3" style="display: none">О ПРОЕКТЕ</a>
+    </div>
 </header>
 
 <main id="target-content">

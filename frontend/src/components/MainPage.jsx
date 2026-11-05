@@ -35,8 +35,8 @@ export default function MainPage({lang, setCurrentRoute}) {
     };
 
     const handleNextGoal = () => {
-    }
-    setGoalIndex((prev) => (prev === goals.length - 1 ? 0 : prev + 1));
+        setGoalIndex((prev) => (prev === goals.length - 1 ? 0 : prev + 1));
+    };
 
     return (
         <div className="main-page">
@@ -71,7 +71,7 @@ export default function MainPage({lang, setCurrentRoute}) {
                             <input
                                 type="number"
                                 placeholder={mainPageTextContent.ageTitle[lang]}
-                                value={height}
+                                value={age}
                                 onChange={(e) => setAge(e.target.value)}/>
                             <input
                                 type="number"
@@ -104,10 +104,6 @@ export default function MainPage({lang, setCurrentRoute}) {
                             <button type="submit" className="calculate-submit-btn">
                                 {mainPageContent.calcBtn[lang]}
                             </button>
-                            <button type="button" className={`gender-btn ${gender === 'male' ? 'active' : ''}`}
-                                    onClick={() => setGender('male')}>
-                                {t.genderMale[lang]}
-                            </button>
                         </div>
                     </form>
                 </div>
@@ -122,8 +118,7 @@ export default function MainPage({lang, setCurrentRoute}) {
                     <div className="goals-cards-container">
                         <div
                             className="goal-card side-card"
-                            onClick={() => setGoalIndex((goalIndex - 1 + goals.length) % goals.length)}
-                        >
+                            onClick={() => setGoalIndex((goalIndex - 1 + goals.length) % goals.length)}>
                             {goals[(goalIndex - 1 + goals.length) % goals.length].label[lang]}
                         </div>
 
@@ -133,8 +128,7 @@ export default function MainPage({lang, setCurrentRoute}) {
 
                         <div
                             className="goal-card side-card"
-                            onClick={() => setGoalIndex((goalIndex + 1) % goals.length)}
-                        >
+                            onClick={() => setGoalIndex((goalIndex + 1) % goals.length)}>
                             {goals[(goalIndex + 1) % goals.length].label[lang]}
                         </div>
                     </div>

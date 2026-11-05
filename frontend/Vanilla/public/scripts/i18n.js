@@ -2,19 +2,19 @@ import {langState} from "./siteConfig.js";
 
 export const translations = {
     // --- Шапка и Навигация ---
-    headerNavbarLeftItem1: {
+    rationSelection: {
         ru: "ПОДБОР РАЦИОНА",
         en: "RATION SELECTION"
     },
-    headerNavbarLeftItem2: {
+    recipes: {
         ru: "РЕЦЕПТЫ",
         en: "RECIPES"
     },
-    headerNavbarLeftItem3: {
+    about: {
         ru: "О ПРОЕКТЕ",
         en: "ABOUT"
     },
-    headerNavbarRightItem1: {
+    profile: {
         ru: "ПРОФИЛЬ",
         en: "ACCOUNT"
     },
@@ -70,11 +70,11 @@ export const translations = {
         ru: "Пол",
         en: "Gender"
     },
-    genderMan: {
+    genderMale: {
         ru: "Мужской",
         en: "Male"
     },
-    genderWoman: {
+    genderFemale: {
         ru: "Женский",
         en: "Female"
     },

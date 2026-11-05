@@ -1,18 +1,18 @@
 export const translations = {
     // --- Шапка и Навигация ---
-    headerNavbarLeftItem1: {
+    rationSelection: {
         ru: "ПОДБОР РАЦИОНА",
         en: "RATION SELECTION"
     },
-    headerNavbarLeftItem2: {
+    recipes: {
         ru: "РЕЦЕПТЫ",
         en: "RECIPES"
     },
-    headerNavbarLeftItem3: {
+    about: {
         ru: "О ПРОЕКТЕ",
         en: "ABOUT"
     },
-    headerNavbarRightItem1: {
+    profile: {
         ru: "ПРОФИЛЬ",
         en: "ACCOUNT"
     },
@@ -68,11 +68,11 @@ export const translations = {
         ru: "Пол",
         en: "Gender"
     },
-    genderMan: {
+    genderMale: {
         ru: "Мужской",
         en: "Male"
     },
-    genderWoman: {
+    genderFemale: {
         ru: "Женский",
         en: "Female"
     },
@@ -123,7 +123,7 @@ export const translations = {
         ru: "Выберите аллергены",
         en: "Select allergens"
     },
-    allergensHint:{
+    allergensHint: {
         ru: "Больше вариантов можно настроить в профиле",
         en: "More options can be configured in the profile"
     },
@@ -179,19 +179,6 @@ export const translations = {
     accordion3Text: {
         ru: "Похудение, набор массы или поддержание формы без стресса",
         en: "Losing weight, gaining mass, or maintaining your shape without stress"
-    },
-
-    calculatorTitle: {
-        ru: "УЗНАЙ СВОЮ НОРМУ КАЛОРИЙ",
-        en: "FIND OUT YOUR CALORIE NEED"
-    },
-    goalCardsTitle: {
-        ru: "ВЫБЕРИ ЦЕЛЬ",
-        en: "CHOOSE A GOAL"
-    },
-    rationSelectionTitle: {
-        ru: "СОБЕРИ РАЦИОН",
-        en: "COLLECT THE RATION"
     },
 
     // --- Ошибки и Системное ---

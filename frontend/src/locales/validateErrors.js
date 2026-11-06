@@ -1,24 +1,62 @@
 export const validationErrors = {
-    ru: {
-        requiredEmail: "Введите адрес электронной почты",
-        invalidEmail: "Некорректный формат email",
-        requiredPassword: "Введите пароль",
-        minPassword: "Пароль должен быть не менее 6 символов",
-        passwordsMismatch: "Пароли не совпадают",
-        requiredName: "Введите имя",
-        invalidHeight: "Укажите корректный рост (50–250 см)",
-        invalidWeight: "Укажите корректный вес (20–300 кг)",
-        invalidDate: "Проверьте дату рождения",
+    email: {
+        required: {
+            ru: "Введите адрес электронной почты",
+            en: "Enter your email address"
+        },
+        invalid: {
+            ru: "Некорректный формат email",
+            en: "Invalid email format"
+        }
     },
-    en: {
-        requiredEmail: "Enter your email address",
-        invalidEmail: "Invalid email format",
-        requiredPassword: "Enter password",
-        minPassword: "Password must be at least 6 characters",
-        passwordsMismatch: "Passwords do not match",
-        requiredName: "Enter your name",
-        invalidHeight: "Enter a valid height (50–250 cm)",
-        invalidWeight: "Enter a valid weight (20–300 kg)",
-        invalidDate: "Check your birth date",
+    password: {
+        required: {
+            ru: "Введите пароль",
+            en: "Enter password"
+        },
+        minLength: {
+            ru: "Пароль должен быть не менее 6 символов",
+            en: "Password must be at least 6 characters"
+        },
+        maxLength: {
+            ru: "Пароль не должен превышать 255 символов",
+            en: "Password must not exceed 255 characters"
+        },
+        mismatch: {
+            ru: "Пароли не совпадают",
+            en: "Passwords do not match"
+        }
+    },
+    name: {
+        required: {
+            ru: "Введите имя",
+            en: "Enter your name"
+        },
+        tooShort: {
+            ru: "Имя слишком короткое",
+            en: "Name is too short"
+        },
+        tooLong: {
+            ru: "Имя не должно превышать 255 символов",
+            en: "Name must not exceed 255 characters"
+        }
+    },
+    height: {
+        invalid: {
+            ru: "Укажите корректный рост (50–250 см)",
+            en: "Enter a valid height (50–250 cm)"
+        }
+    },
+    weight: {
+        invalid: {
+            ru: "Укажите корректный вес (20–300 кг)",
+            en: "Enter a valid weight (20–300 kg)"
+        }
+    },
+    birthDate: {
+        invalid: {
+            ru: "Проверьте дату рождения",
+            en: "Check your birth date"
+        }
     }
 };

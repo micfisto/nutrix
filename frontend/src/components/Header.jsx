@@ -2,7 +2,7 @@ import React from "react";
 import {translations} from "../locales/translations.js";
 import "../styles/Header.css";
 
-export default function Header({lang, currentRoute, setCurrentRoute}) {
+export default function Header({lang, currentRoute, setCurrentRoute, isAuthPage: isAuthPage = false}) {
     const t = translations[lang];
 
     const handlerRationClick = () => {
@@ -24,18 +24,18 @@ export default function Header({lang, currentRoute, setCurrentRoute}) {
 
     return (
         <header className="site-header">
-            <nav className="nav-left">
+            {!isAuthPage && (<nav className="nav-left">
                 <button onClick={handlerRationClick} className="nav-link">
-                    {t.rationSelection[lang]}
+                    {t.rationSelection}
                 </button>
                 <button onClick={() => setCurrentRoute('recipes')} className="nav-link">
-                    {t.recipes[lang]}
+                    {t.recipes}
                 </button>
                 <button onClick={() => setCurrentRoute('about')} className="nav-link">
-                    {t.about[lang]}
+                    {t.about}
                 </button>
-            </nav>
-
+            </nav>)
+            }
             <div className="logo" onClick={() => {
                 setCurrentRoute('main');
                 window.scrollTo({top: 0, behavior: 'smooth'});
@@ -43,14 +43,14 @@ export default function Header({lang, currentRoute, setCurrentRoute}) {
                 NUTRIX
             </div>
 
-            <nav className="navbar-right">
+            {!isAuthPage && (<nav className="navbar-right">
                 <button onClick={() => setCurrentRoute('profile')} className="nav-link">
-                    {t.profile[lang]}
+                    {t.profile}
                 </button>
                 <button onClick={() => setCurrentRoute('auth')} className="nav-link">
-                    {t.headerAuthBtn[lang]}
+                    {t.headerAuthBtn}
                 </button>
-            </nav>
+            </nav>)}
         </header>
     )
 }

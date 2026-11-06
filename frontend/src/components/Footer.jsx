@@ -30,7 +30,7 @@ export default function Footer({lang, setLang}) {
                             <li
                                 key={item.code}
                                 onClick={() => handleSelectLang(item.code)}
-                                className={lang === item.lang ? 'active' : ''}>
+                                className={lang === item.code ? 'active' : ''}>
                                 {item.label}
                             </li>
                         ))}

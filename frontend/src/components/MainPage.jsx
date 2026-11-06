@@ -4,11 +4,11 @@ import {translations} from "../locales/translations.js";
 import {mainPageTextContent} from "../locales/mainPageTextContent.js";
 import {activitySteps} from "../constants/ActivitySteps.js";
 import {goals} from "../constants/GoalType.js";
-import {calculatorDailyCalories} from "../utils/calculator.js";
+import {calculatorDailyCalories} from "../utils/calculateCalories.js";
 
 export default function MainPage({lang, setCurrentRoute}) {
-    const t = translations;
-    const mainPageContent = mainPageTextContent;
+    const t = translations[lang];
+    const mainPageContent = mainPageTextContent[lang];
 
     const [gender, setGender] = useState('male');
     const [age, setAge] = useState('');
@@ -48,46 +48,46 @@ export default function MainPage({lang, setCurrentRoute}) {
 
                     </div>
                     <div className="hero-content">
-                        <h1>{mainPageContent.heroContentTitle[lang]}</h1>
-                        <p className="hero-description">{mainPageContent.heroContentDescription[lang]}</p>
+                        <h1>{mainPageContent.heroContentTitle}</h1>
+                        <p className="hero-description">{mainPageContent.heroContentDescription}</p>
                     </div>
                 </div>
             </section>
             <section className="calculator-section" id="calculator-section">
                 <div className="calculator-wrapper">
-                    <h2>{mainPageContent.calculatorTitle[lang]}</h2>
+                    <h2>{mainPageContent.calculatorTitle}</h2>
                     <form className="calculator-form" onSubmit={handlerCalculate}>
                         <div className="gender-toggle">
                             <button type="button" className={`gender-btn ${gender === 'male' ? 'active' : ''}`}
                                     onClick={() => setGender('male')}>
-                                {t.genderMale[lang]}
+                                {t.genderMale}
                             </button>
                             <button type="button" className={`gender-btn ${gender === 'female' ? 'active' : ''}`}
                                     onClick={() => setGender('female')}>
-                                {t.genderFemale[lang]}
+                                {t.genderFemale}
                             </button>
                         </div>
                         <div className="inputs-grid">
                             <input
                                 type="number"
-                                placeholder={mainPageTextContent.ageTitle[lang]}
+                                placeholder={t.ageLabel}
                                 value={age}
                                 onChange={(e) => setAge(e.target.value)}/>
                             <input
                                 type="number"
-                                placeholder={mainPageContent.heightTitle[lang]}
+                                placeholder={t.heightLabel}
                                 value={height}
                                 onChange={(e) => setHeight(e.target.value)}/>
                             <input
                                 type="number"
-                                placeholder={mainPageContent.weightTitle[lang]}
+                                placeholder={t.weightLabel}
                                 value={weight}
                                 onChange={(e) => setWeight(e.target.value)}/>
                         </div>
                         <div className="activity-slider-container">
-                            <span className="activity-title"> {mainPageContent.activityTitle[lang]}</span>
+                            <span className="activity-title"> {mainPageContent.activityTitle}</span>
                             <label
-                                className="activity-label"><strong>{currentlyActivity.label[lang]}</strong>
+                                className="activity-label"><strong>{currentlyActivity.label}</strong>
                             </label>
                             <input
                                 type="range"
@@ -97,19 +97,19 @@ export default function MainPage({lang, setCurrentRoute}) {
                                 value={activityIndex}
                                 onChange={(e) => setActivityIndex(Number(e.target.value))}
                                 className="activity-styled-range"/>
-                            <button type="button" className="activity-help-link"
+                            <a href="#activity-info" className="activity-help-link"
                                     onClick={() => setCurrentRoute('activity-info')}>
-                                {mainPageContent.activityInfoLink[lang]}
-                            </button>
+                                {mainPageContent.activityInfoLink}
+                            </a>
                             <button type="submit" className="calculate-submit-btn">
-                                {mainPageContent.calcBtn[lang]}
+                                {mainPageContent.calcBtn}
                             </button>
                         </div>
                     </form>
                 </div>
             </section>
             <section className="goal-section">
-                <h2>{mainPageContent.goalCardsTitle[lang]}</h2>
+                <h2>{mainPageContent.goalCardsTitle}</h2>
                 <div className="goals-carousel-wrapper">
                     <button type="button" className="carousel-arrow-btn-left"
                             onClick={handlePrevGoal}>

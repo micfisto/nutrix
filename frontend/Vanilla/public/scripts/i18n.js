@@ -121,7 +121,7 @@ export const translations = {
         ru: "Для сохранения заполните обязательные поля",
         en: "Please fill in required fields to save"
     },
-    allergensTitle: {
+    allergensLabel: {
         ru: "Выберите аллергены",
         en: "Select allergens"
     },
@@ -152,7 +152,7 @@ export const translations = {
         ru: "Пароль",
         en: "Password"
     },
-    repeatPasswordPlaceholder: {
+    confirmPasswordPlaceholder: {
         ru: "Повторите пароль",
         en: "Repeat password"
     },

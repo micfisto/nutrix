@@ -1,30 +1,14 @@
 export const mainPageTextContent = {
     heroContentTitle: {
-        ru: "",
-        en: ""
+        ru: "Твой персональный гид по здоровому питанию и балансу.",
+        en: "Your personal guide to healthy eating and balance."
     },
     heroContentDescription: {
-        ru: "",
-        en: ""
+        ru: "Достигай целей легко: рассчитай точную норму калорий, выбери идеальную стратегию питания и управляй своим рационом в несколько кликов.",
+        en: "Achieve your goals effortlessly: calculate your exact calorie intake, choose the ideal diet strategy, and manage your nutrition in a few clicks."
     },
     calculatorTitle: {
-        ru: "",
-        en: ""
-    },
-    ageTitle: {
-        ru: "Возраст (в годах)",
-        en: "Age"
-    },
-    heightTitle: {
-        ru: "Рост",
-        en: ""
-    },
-    weightTitle: {
-        ru: "",
-        en: ""
-    },
-    ageCalcPlaceholder: {
-        ru: "в годах",
+        ru: "УЗНАЙ СВОЮ НОРМУ КАЛОРИЙ",
         en: ""
     },
     activityTitle: {

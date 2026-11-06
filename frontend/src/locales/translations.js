@@ -80,6 +80,10 @@ export const translations = {
         ru: "Не указано",
         en: "Unspecified"
     },
+    birthDateLabel: {
+        ru: "Дата рождения",
+        en: "Birth Date"
+    },
 
     requiredField: {
         ru: "Обязательно для заполнения",
@@ -94,11 +98,15 @@ export const translations = {
         en: "The passwords do not match."
     },
 
-    heightPlaceholder: {
+    ageLabel: {
+        ru: "Возраст (в годах)",
+        en: "Age"
+    },
+    heightLabel: {
         ru: "Рост (см)",
         en: "Height (cm)"
     },
-    weightPlaceholder: {
+    weightLabel: {
         ru: "Вес (кг)",
         en: "Weight (kg)"
     },
@@ -119,7 +127,7 @@ export const translations = {
         ru: "Для сохранения заполните обязательные поля",
         en: "Please fill in required fields to save"
     },
-    allergensTitle: {
+    allergensLabel: {
         ru: "Выберите аллергены",
         en: "Select allergens"
     },
@@ -150,7 +158,7 @@ export const translations = {
         ru: "Пароль",
         en: "Password"
     },
-    repeatPasswordPlaceholder: {
+    confirmPasswordPlaceholder: {
         ru: "Повторите пароль",
         en: "Repeat password"
     },

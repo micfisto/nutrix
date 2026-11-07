@@ -13,8 +13,9 @@ export const aboutText = {
     }
 }
 
-export const infoBlocksDescriptions = [
-    {
+export const infoBlocksDescriptions = {
+
+    block1: {
         title: {
             ru: "Точный расчет",
             en: "Precise calculation"
@@ -24,34 +25,44 @@ export const infoBlocksDescriptions = [
             en: "No average values from the internet. Only personal formulas tailored to your goals and parameters."
         }
     },
-    {
+    block2: {
         title: {
             ru: "Умный рацион",
-            en: "Smart nutrition"
-        },
+            en:
+                "Smart nutrition"
+        }
+        ,
         text: {
             ru: "Собирай меню на каждый день легко — выбирай любимые продукты и держи баланс БЖУ под контролем.",
-            en: "Build your daily menu easily—choose your favorite foods and keep your macros under control."
+            en:
+                "Build your daily menu easily—choose your favorite foods and keep your macros under control."
         }
     },
-    {
+    block3: {
         title: {
             ru: "Свобода выбора",
-            en: "Freedom of choice"
-        },
+            en:
+                "Freedom of choice"
+        }
+        ,
         text: {
             ru: "Учитывай аллергии, личные предпочтения и меняй план питания тогда, когда захочется.",
-            en: "Consider allergies, personal preferences, and change your nutrition plan whenever you want."
+            en:
+                "Consider allergies, personal preferences, and change your nutrition plan whenever you want."
         }
     },
-    {
+
+    block4: {
         title: {
             ru: "Просто и удобно",
-            en: "Simple and convenient"
-        },
+            en:
+                "Simple and convenient"
+        }
+        ,
         text: {
             ru: "Ничего лишнего: интуитивный интерфейс, подсказки на каждом шаге и быстрый доступ к результатам.",
-            en: "Nothing extra: intuitive interface, tips at every step, and quick access to results."
+            en:
+                "Nothing extra: intuitive interface, tips at every step, and quick access to results."
         }
     }
-];
+};

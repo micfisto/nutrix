@@ -34,7 +34,7 @@ export default function ActivityInfoPage({lang = 'ru', setCurrentRoute, onNaviga
     return (
         <div className='activity-info-page'>
             <section className="activity-info-page__hero hero-section">
-                <div className="activity-info-page__bg-wrapper">
+                <div className="activity-info-page__hero-wrapper">
                     <div className="activity-info-page__illustration">
 
                     </div>

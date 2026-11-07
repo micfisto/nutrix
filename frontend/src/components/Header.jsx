@@ -112,7 +112,7 @@ export default function Header({
                 ) : (
                     <>
                         <div className="header-mobile__right-group">
-                            <button onClick={() => setCurrentRoute('auth')} c className="header__mobile-menu-btn"
+                            <button onClick={() => setCurrentRoute('auth')} className="header__mobile-menu-btn"
                                     aria-label={t.loginLabel[lang]}>
                                 <LoginBtnIcon className="header__mobile-menu-btn-icon"/>
                             </button>

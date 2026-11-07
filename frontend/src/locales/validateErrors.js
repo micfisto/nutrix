@@ -42,12 +42,20 @@ export const validationErrors = {
         }
     },
     height: {
+        required: {
+            ru: "Введите рост",
+            en: "Enter your height"
+        },
         invalid: {
             ru: "Укажите корректный рост (50–250 см)",
             en: "Enter a valid height (50–250 cm)"
         }
     },
     weight: {
+        required: {
+            ru: "Введите вес",
+            en: "Enter your weight"
+        },
         invalid: {
             ru: "Укажите корректный вес (20–300 кг)",
             en: "Enter a valid weight (20–300 kg)"
@@ -57,6 +65,14 @@ export const validationErrors = {
         invalid: {
             ru: "Проверьте дату рождения",
             en: "Check your birth date"
+        },
+        required: {
+            ru: "Введите возраст",
+            en: "Enter your age"
+        },
+        future: {
+            ru: "Дата не может быть в будущем",
+            en: "The date cannot be in the future"
         }
-    }
+    },
 };

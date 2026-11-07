@@ -163,30 +163,9 @@ export const translations = {
         en: "Repeat password"
     },
 
-    // --- Главная страница (Аккордеон и Секции) ---
-    accordion1Title: {
-        ru: "Персональный рацион",
-        en: "Personalized Diet Plan"
-    },
-    accordion1Text: {
-        ru: "Индивидуальный подбор питания под твои цели и параметры",
-        en: "Individualized nutrition tailored to your goals and parameters"
-    },
-    accordion2Title: {
-        ru: "Быстрый расчет",
-        en: "Quick Calculation"
-    },
-    accordion2Text: {
-        ru: "Точные формулы калорийности и баланса БЖУ за пару секунд",
-        en: "Accurate calorie and macronutrient balance formulas in a couple of seconds"
-    },
-    accordion3Title: {
-        ru: "Цели и результаты",
-        en: "Goals and Results"
-    },
-    accordion3Text: {
-        ru: "Похудение, набор массы или поддержание формы без стресса",
-        en: "Losing weight, gaining mass, or maintaining your shape without stress"
+    incorrectValues: {
+        ru: "Некорректные значения",
+        en: "Incorrect values"
     },
 
     // --- Ошибки и Системное ---
@@ -201,5 +180,34 @@ export const translations = {
     reloadBtn: {
         ru: "Обновить страницу",
         en: "Refresh page"
+    },
+    dailyCalorieTitle: {
+        ru: "ТВОЯ СУТОЧНАЯ НОРМА",
+        en: "YOUR DAILY CALORIE ALLOWANCE"
+    },
+    kcal: {
+        ru: "ККАЛ",
+        en: "KCAL"
+    },
+    recalculate: {
+        ru: "РАССЧИТАТЬ ЗАНОВО",
+        en: "RECALCULATE"
+    },
+    //Mobile content
+    menuLabel: {
+        ru: "Меню",
+        en: "Menu"
+    },
+    profileLabel: {
+        ru: "Профиль",
+        en: "Profile"
+    },
+    loginLabel: {
+        ru: "Войти",
+        en: "Login"
+    },
+    logoutLabel: {
+        ru: "Выйти",
+        en: "Logout"
     }
 };

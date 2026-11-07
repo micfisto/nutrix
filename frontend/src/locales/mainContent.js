@@ -1,4 +1,4 @@
-export const mainText = {
+export const mainContent = {
     heroContentTitle: {
         ru: "Твой персональный гид по здоровому питанию и балансу.",
         en: "Your personal guide to healthy eating and balance."

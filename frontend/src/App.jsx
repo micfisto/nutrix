@@ -4,7 +4,7 @@ import MainPage from './components/main/MainPage.jsx';
 import ActivityInfoPage from '../src/components/ActivityInfoPage.jsx';
 import AuthModal from '../src/components/auth/AuthModal.jsx';
 import Footer from '../src/components/Footer.jsx';
-//import AboutPage from '../src/components/AboutPage.jsx'
+import AboutPage from '../src/components/AboutPage.jsx'
 //import ProfilePage from '../src/components/ProfilePage.jsx';
 
 export default function App() {
@@ -58,9 +58,9 @@ export default function App() {
                     lang={lang}
                     setCurrentRoute={setCurrentRoute}
                     onNavigateToCalculator={handlerNavigateToCalculator}/>}
+                {currentRoute === 'about' && <AboutPage lang={lang} setCurrentRoute={setCurrentRoute}/>}
                 {/*
                 {currentRoute === 'profile' && <ProfilePage lang={lang} setCurrentRoute={setCurrentRoute}/>}
-                {currentRoute === 'about' && <AboutPage lang={lang} setCurrentRoute={setCurrentRoute}/>}
                 */}
             </main>
             <Footer lang={lang} setLang={setLang}/>

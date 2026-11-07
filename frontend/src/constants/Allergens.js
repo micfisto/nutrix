@@ -1,12 +1,42 @@
 export const ALLERGENS = [
-    { id: 'nuts', ru: 'Орехи', en: 'Nuts' },
-    { id: 'citrus', ru: 'Цитрусы', en: 'Citrus' },
-    { id: 'dairy', ru: 'Молочка', en: 'Dairy' },
-    { id: 'gluten', ru: 'Глютен', en: 'Gluten' },
-    { id: 'soy', ru: 'Соя', en: 'Soy' },
-    { id: 'fish', ru: 'Рыба', en: 'Fish' },
-    { id: 'eggs', ru: 'Яйца', en: 'Eggs' },
-    { id: 'honey', ru: 'Мед', en: 'Honey' },
-    { id: 'mushrooms', ru: 'Грибы', en: 'Mushrooms' },
-    { id: 'seafood', ru: 'Морепродукты', en: 'Seafood' }
+    {
+        id: 'nuts',
+        label: {ru: 'Орехи', en: 'Nuts'}
+    },
+    {
+        id: 'citrus',
+        label: {ru: 'Цитрусы', en: 'Citrus'}
+    },
+    {
+        id: 'dairy',
+        label: {ru: 'Молочка', en: 'Dairy'}
+    },
+    {
+        id: 'gluten',
+        label: {ru: 'Глютен', en: 'Gluten'}
+    },
+    {
+        id: 'soy',
+        label: {ru: 'Соя', en: 'Soy'}
+    },
+    {
+        id: 'fish',
+        label: {ru: 'Рыба', en: 'Fish'}
+    },
+    {
+        id: 'eggs',
+        label: {ru: 'Яйца', en: 'Eggs'}
+    },
+    {
+        id: 'honey',
+        label: {ru: 'Мед', en: 'Honey'}
+    },
+    {
+        id: 'mushrooms',
+        label: {ru: 'Грибы', en: 'Mushrooms'}
+    },
+    {
+        id: 'seafood',
+        label: {ru: 'Морепродукты', en: 'Seafood'}
+    }
 ];

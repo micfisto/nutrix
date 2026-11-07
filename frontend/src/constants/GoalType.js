@@ -6,26 +6,18 @@ export const GoalType = Object.freeze({
 
 export const goals = [
     {
-        label: {
-            ru: "Набор массы",
-            en: ""
-        },
-        value: GoalType.GAIN_MUSCLE
+        label: {ru: "Набор массы", en: "Gain muscle"},
+        value: GoalType.GAIN_MUSCLE,
+        bgColor: "#DE5D1A"
     },
     {
-        label: {
-            ru: "Сохранение веса",
-            en:
-                ""
-        },
-        value: GoalType.MAINTAIN
+        label: {ru: "Сохранение веса", en: "Maintain"},
+        value: GoalType.MAINTAIN,
+        bgColor: "#A69D8F"
     },
     {
-        label: {
-            ru: "Снижение веса",
-            en:
-                ""
-        },
-        value: GoalType.LOSE_WEIGHT
+        label: {ru: "Снижение веса", en: "Lose weight"},
+        value: GoalType.LOSE_WEIGHT,
+        bgColor: "#5B893C"
     }
 ];

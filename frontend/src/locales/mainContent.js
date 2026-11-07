@@ -1,4 +1,4 @@
-export const mainPageTextContent = {
+export const mainText = {
     heroContentTitle: {
         ru: "Твой персональный гид по здоровому питанию и балансу.",
         en: "Your personal guide to healthy eating and balance."
@@ -9,19 +9,19 @@ export const mainPageTextContent = {
     },
     calculatorTitle: {
         ru: "УЗНАЙ СВОЮ НОРМУ КАЛОРИЙ",
-        en: ""
+        en: "CALCULATE YOUR CALORIE INTAKE"
     },
     activityTitle: {
         ru: "ВЫБЕРИ СВОЙ УРОВЕНЬ АКТИВНОСТИ",
-        en: ""
+        en: "SELECT YOUR ACTIVITY LEVEL"
     },
     activityInfoLink: {
         ru: "Как определить свой уровень активности?",
-        en: ""
+        en: "How to determine your activity level?"
     },
     calcBtn: {
         ru: "РАССЧИТАТЬ",
-        en: ""
+        en: "CALCULATE"
     },
     goalCardsTitle: {
         ru: "ВЫБЕРИ ЦЕЛЬ",

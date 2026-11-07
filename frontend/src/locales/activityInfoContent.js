@@ -1,4 +1,4 @@
-export const activityInfoPageTextContent = {
+export const activityInfoText = {
     heroContentTitle: {
         ru: "Как определить уровень активности?",
         en: "How to determine your activity level?"

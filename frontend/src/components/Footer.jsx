@@ -1,5 +1,8 @@
 import React, {useState} from "react";
 import "../styles/Footer.css";
+import TranslateIcon from "../assets/icons/translate.svg?react";
+import ArrowUpIcon from "../assets/icons/arrow_drop_up.svg?react";
+import ArrowDownIcon from "../assets/icons/arrow_drop_down.svg?react";
 
 export default function Footer({lang, setLang}) {
     const [isOpen, setIsOpen] = useState(false);
@@ -16,16 +19,18 @@ export default function Footer({lang, setLang}) {
 
     return (
         <footer className="footer">
-            <div className="lang-dropdown-container">
+            <div className="footer__lang-dropdown-container">
                 <button
-                    className="lang-toggle-btn"
+                    className="footer__lang-dropdown-btn"
                     onClick={() => setIsOpen(!isOpen)}>
+                    <TranslateIcon className="footer__translate-icon"/>
                     {lang === 'ru' ? 'Русский' : 'English'}
-                    <span className={`arrow ${isOpen ? 'open' : ''}`}>▾</span>
+                    {isOpen ? (<ArrowUpIcon className="footer__dropdown-icon"/>) : (
+                        <ArrowDownIcon className="footer__dropdown-icon"/>)}
                 </button>
 
                 {isOpen && (
-                    <ul className="lang-list-up">
+                    <ul className="footer__lang-list-up">
                         {languages.map((item) => (
                             <li
                                 key={item.code}

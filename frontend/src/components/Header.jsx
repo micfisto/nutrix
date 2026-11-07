@@ -1,39 +1,82 @@
-import React from "react";
+import React, {useState} from "react";
 import {translations} from "../locales/translations.js";
 import "../styles/Header.css";
+import LoginBtnIcon from "../assets/icons/login.svg?react";
+import LogoutBtnIcon from "../assets/icons/logout.svg?react";
+import ProfileBtnIcon from "../assets/icons/person.svg?react";
+import OpenMenuBtnIcon from "../assets/icons/menu.svg?react";
+import CloseMenuBtnIcon from "../assets/icons/close.svg?react";
 
-export default function Header({lang, currentRoute, setCurrentRoute, isAuthPage: isAuthPage = false}) {
-    const t = translations[lang];
+export default function Header({
+                                   lang = 'ru',
+                                   currentRoute,
+                                   setCurrentRoute,
+                                   isAuthPage: isAuthPage = false,
+                                   isLoggedIn = false,
+                                   onLogout,
+                                   onNavigateToCalculator
+                               }) {
+    const t = translations;
+
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const handlerRouteSelect = (routeFunction) => {
+        routeFunction();
+        setIsMenuOpen(false);
+    }
 
     const handlerRationClick = () => {
-        if (currentRoute !== 'main') {
+        if (onNavigateToCalculator)
+            onNavigateToCalculator();
+        else
             setCurrentRoute('main');
-            setTimeout(() => {
-                const calculatorElement = document.getElementById('calculator-section');
-                if (calculatorElement) {
-                    calculatorElement.scrollIntoView({behavior: 'smooth'});
-                }
-            }, 50);
-        } else {
-            const calculatorElement = document.getElementById('calculator-section');
-            if (calculatorElement) {
-                calculatorElement.scrollIntoView({behavior: 'smooth'});
-            }
-        }
     };
 
     return (
         <header className="site-header">
-            {!isAuthPage && (<nav className="nav-left">
-                <button onClick={handlerRationClick} className="nav-link">
-                    {t.rationSelection}
-                </button>
-                <button onClick={() => setCurrentRoute('recipes')} className="nav-link">
-                    {t.recipes}
-                </button>
-                <button onClick={() => setCurrentRoute('about')} className="nav-link">
-                    {t.about}
-                </button>
+            {!isAuthPage && (<nav className="header__nav-left">
+                <div className="header-mobile__menu-dropdown">
+                    <button
+                        type="button"
+                        className="header__mobile-menu-btn"
+                        onClick={() => setIsMenuOpen(!isMenuOpen)}
+                        aria-label={t.menuLabel[lang]}>
+                        {isMenuOpen ? (<CloseMenuBtnIcon
+                                className="header__mobile-menu-btn-icon"/>)
+                            : (<OpenMenuBtnIcon className="header__mobile-menu-btn-icon"/>)}
+                    </button>
+                </div>
+
+                {isMenuOpen && (
+                    <div className="header-mobile__dropdown">
+                        <div className="header-mobile-menu__top-tab"></div>
+                        <div className="header-mobile-menu__content">
+                            <button type="button" onClick={() => handlerRouteSelect(handlerRationClick)}
+                                    className="header-mobile__nav-link">
+                                {t.rationSelection[lang]}
+                            </button>
+                            <button type="button" onClick={() => handlerRouteSelect(() => setCurrentRoute('recipes'))}
+                                    className="header-mobile__nav-link">
+                                {t.recipes[lang]}
+                            </button>
+                            <button type="button" onClick={() => handlerRouteSelect(() => setCurrentRoute('about'))}
+                                    className="header-mobile__nav-link">
+                                {t.about[lang]}
+                            </button>
+                        </div>
+                    </div>
+                )}
+                <div className="header__left-group">
+
+                    <button type="button" onClick={handlerRationClick} className="header__nav-link">
+                        {t.rationSelection[lang]}
+                    </button>
+                    <button type="button" onClick={() => setCurrentRoute('recipes')} className="header__nav-link">
+                        {t.recipes[lang]}
+                    </button>
+                    <button type="button" onClick={() => setCurrentRoute('about')} className="header__nav-link">
+                        {t.about[lang]}
+                    </button>
+                </div>
             </nav>)
             }
             <div className="logo" onClick={() => {
@@ -43,14 +86,43 @@ export default function Header({lang, currentRoute, setCurrentRoute, isAuthPage:
                 NUTRIX
             </div>
 
-            {!isAuthPage && (<nav className="navbar-right">
-                <button onClick={() => setCurrentRoute('profile')} className="nav-link">
-                    {t.profile}
-                </button>
-                <button onClick={() => setCurrentRoute('auth')} className="nav-link">
-                    {t.headerAuthBtn}
-                </button>
+            {!isAuthPage && (<nav className="header__navbar-right">
+                {isLoggedIn ? (
+                    <>
+                        <div className="header-mobile__right-icon-group">
+                            <button onClick={() => setCurrentRoute('profile')} className="header__mobile-menu-btn"
+                                    aria-label={t.profileLabel[lang]}>
+                                <ProfileBtnIcon className="header__mobile-menu-btn-icon"/>
+                            </button>
+                            <button onClick={onLogout} className="header__mobile-menu-btn"
+                                    aria-label={t.logoutLabel[lang]}>
+                                <LogoutBtnIcon className="header__mobile-menu-btn-icon"/>
+                            </button>
+                        </div>
+
+                        <div className="header__right-group">
+                            <button onClick={() => setCurrentRoute('profile')} className="nav-link">
+                                {t.profile[lang]}
+                            </button>
+                            <button onClick={onLogout} className="nav-link auth-btn-logout">
+                                {t.headerLogoutBtn[lang]}
+                            </button>
+                        </div>
+                    </>
+                ) : (
+                    <>
+                        <div className="header-mobile__right-group">
+                            <button onClick={() => setCurrentRoute('auth')} c className="header__mobile-menu-btn"
+                                    aria-label={t.loginLabel[lang]}>
+                                <LoginBtnIcon className="header__mobile-menu-btn-icon"/>
+                            </button>
+                        </div>
+                        <div className="header__right-group">
+                            <button onClick={() => setCurrentRoute('auth')} className="nav-link">
+                                {t.headerAuthBtn[lang]}
+                            </button>
+                        </div>
+                    </>)}
             </nav>)}
-        </header>
-    )
+        </header>);
 }

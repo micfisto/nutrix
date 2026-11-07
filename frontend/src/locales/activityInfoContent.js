@@ -1,4 +1,4 @@
-export const activityInfoText = {
+export const activityInfoContent = {
     heroContentTitle: {
         ru: "Как определить уровень активности?",
         en: "How to determine your activity level?"
@@ -21,40 +21,51 @@ export const activityInfoText = {
     }
 };
 
-export const activityCardsDescriptions = [
+export const levels = [
     {
         title: {ru: "Малоподвижный / Сидячий", en: "Sedentary"},
         text: {
             ru: "Сидячая работа, отсутствие регулярных тренировок и минимум пеших прогулок в течение дня.",
             en: "Sedentary work, lack of regular workouts, and minimal walking throughout the day."
-        }
+        },
+        bgColor: "#5B893C",
+        illustration: '../assets/icons/arrow_circle_right.svg'
+
     },
     {
         title: {ru: "Лёгкая активность", en: "Light activity"},
         text: {
             ru: "Небольшая активность, легкие бытовые нагрузки или короткие прогулки 1–3 раза в неделю.",
             en: "Low activity, light household chores, or short walks 1–3 times a week."
-        }
+        },
+        bgColor: "#224B2B",
+        illustration: '../assets/icons/arrow_circle_right.svg'
     },
     {
         title: {ru: "Средняя активность", en: "Moderate activity"},
         text: {
             ru: "Умеренные тренировки 3–5 раз в неделю или активный ритм жизни в течение дня.",
             en: "Moderate workouts 3–5 times a week or an active lifestyle during the day."
-        }
+        },
+        bgColor: "#5B893C",
+        illustration: '../assets/icons/arrow_circle_right.svg'
     },
     {
         title: {ru: "Высокая активность", en: "High activity"},
         text: {
             ru: "Интенсивные тренировки 6–7 раз в неделю, тяжелая физическая работа или регулярные серьезные нагрузки.",
             en: "Intensive workouts 6–7 times a week, heavy physical labor, or regular serious exertion."
-        }
+        },
+        bgColor: "#224B2B",
+        illustration: '../assets/icons/arrow_circle_right.svg'
     },
     {
         title: {ru: "Очень высокая активность", en: "Very high activity"},
         text: {
             ru: "Экстремальные нагрузки, профессиональный спорт или тяжелый физический труд плюс ежедневные тренировки.",
             en: "Extreme exertion, professional sports, or heavy physical labor combined with daily workouts."
-        }
+        },
+        bgColor: "#DE5D1A",
+        illustration: '../assets/icons/arrow_circle_right.svg'
     }
 ];

@@ -13,7 +13,7 @@ import {
 } from "../../utils/validators.js";
 import '../../styles/Auth.css';
 
-export default function AuthModal({lang, setCurrentRoute}) {
+export default function AuthModal({lang = 'ru', setCurrentRoute}) {
     const [step, setStep] = useState('login');
 
     const [email, setEmail] = useState('');
@@ -31,12 +31,14 @@ export default function AuthModal({lang, setCurrentRoute}) {
     const handleLogin = (e) => {
         e.preventDefault();
         const newErrors = {
-            email: validateEmail(email, true, lang),
-            password: validatePassword(password, true, lang),
+            email: validateEmail(email, true, lang || 'ru'),
+            password: validatePassword(password, true, lang || 'ru'),
         };
         setErrors(newErrors);
         if (!Object.values(newErrors).some(Boolean)) {
             console.log('Вход выполнен');
+            const userData = {email: email.trim(), isLoggedIn: true}
+            localStorage.setItem('userData', JSON.stringify(userData));
             // TODO: метод отправления данных на бэкенд
             if (setCurrentRoute)
                 setCurrentRoute('main');
@@ -46,10 +48,10 @@ export default function AuthModal({lang, setCurrentRoute}) {
     const handleRegisterStep1 = (e) => {
         e.preventDefault();
         const newErrors = {
-            email: validateEmail(email, true, lang),
-            name: validateName(name, true, lang),
-            password: validatePassword(password, true, lang),
-            confirmPassword: validatePasswordMatch(password, confirmPassword, lang)
+            email: validateEmail(email, true, lang || 'ru'),
+            name: validateName(name, true, lang || 'ru'),
+            password: validatePassword(password, true, lang || 'ru'),
+            confirmPassword: validatePasswordMatch(password, confirmPassword, lang || 'ru')
         };
         setErrors(newErrors);
         if (!Object.values(newErrors).some(Boolean)) {
@@ -60,21 +62,62 @@ export default function AuthModal({lang, setCurrentRoute}) {
 
     const handleRegisterStep2 = (e) => {
         e.preventDefault();
-        const newErrors = {
-            birthDate: validateBirthDate(birthDate, false, lang),
-            height: validateHeight(height, false, lang),
-            weight: validateWeight(weight, false, lang)
-        };
-        setErrors(newErrors);
-        if (!Object.values(newErrors).some(Boolean)) {
-            console.log('Регистрация завершена', {
-                email: email.trim(), name: name.trim(), gender, birthDate, height, weight, allergens
-            });
-            if (setCurrentRoute)
-                setCurrentRoute('main');
-            // TODO: метод отправления данных на бэкенд
+        const newErrors = {}
+
+        if (birthDate) {
+            const err = validateBirthDate(birthDate, false, lang);
+            if (err) newErrors.birthDate = err;
         }
+
+        if (height) {
+            const err = validateHeight(height, false, lang);
+            if (err) newErrors.height = err;
+        }
+
+        if (birthDate) {
+            const err = validateWeight(weight, false, lang);
+            if (err) newErrors.weight = err;
+        }
+
+        setErrors(newErrors);
+        if (Object.keys(newErrors).length > 0) return;
+
+        const finalUserdata = {
+            email: email.trim(),
+            name: name.trim(),
+            gender,
+            birthDate: birthDate || null,
+            height: height ? Number(height) : null,
+            weight: weight ? Number(weight) : null,
+            allergens,
+            isLoggedIn: true
+        };
+        console.log("Данные собраны и готовы для отправки на сервер:", finalUserdata);
+        localStorage.setItem('userData', JSON.stringify(finalUserdata));
+        // TODO: метод отправления данных на бэкенд
+
+        if (setCurrentRoute)
+            setCurrentRoute('main');
     };
+
+    const handlerSkipStep2 = () => {
+        const baseUserData = {
+            email: email.trim(),
+            name: name.trim(),
+            gender: 'none',
+            birthDate: null,
+            height: null,
+            weight: null,
+            allergens: [],
+            isLoggedIn: true
+        };
+        console.log("Данные собраны и готовы для отправки на сервер:", baseUserData);
+        localStorage.setItem('userData', JSON.stringify(baseUserData));
+        // TODO: метод отправления данных на бэкенд
+
+        if (setCurrentRoute)
+            setCurrentRoute('main');
+    }
 
     const handleClearData = () => {
         setGender('none');
@@ -99,7 +142,7 @@ export default function AuthModal({lang, setCurrentRoute}) {
                         setErrors({});
                         setStep('register');
                     }}
-                    lang={lang}
+                    lang={lang || 'ru'}
                 />
             )}
             {step === 'register' && (
@@ -118,7 +161,7 @@ export default function AuthModal({lang, setCurrentRoute}) {
                         setErrors({});
                         setStep('login');
                     }}
-                    lang={lang}
+                    lang={lang || 'ru'}
                 />
             )}
 
@@ -136,12 +179,9 @@ export default function AuthModal({lang, setCurrentRoute}) {
                     setAllergens={setAllergens}
                     errors={errors}
                     onSubmit={handleRegisterStep2}
-                    onSkp={() => {
-                        if (setCurrentRoute)
-                            setCurrentRoute('main');
-                    }}
+                    onSkp={handlerSkipStep2}
                     onClear={handleClearData}
-                    lang={lang}
+                    lang={lang || 'ru'}
                 />
             )}
         </div>

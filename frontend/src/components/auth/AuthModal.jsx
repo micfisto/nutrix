@@ -13,7 +13,7 @@ import {
 } from "../../utils/validators.js";
 import '../../styles/Auth.css';
 
-export default function AuthModal({lang = 'ru', setCurrentRoute}) {
+export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn}) {
     const [step, setStep] = useState('login');
 
     const [email, setEmail] = useState('');
@@ -40,6 +40,8 @@ export default function AuthModal({lang = 'ru', setCurrentRoute}) {
             const userData = {email: email.trim(), isLoggedIn: true}
             localStorage.setItem('userData', JSON.stringify(userData));
             // TODO: метод отправления данных на бэкенд
+            if (setIsLoggedIn)
+                setIsLoggedIn(true);
             if (setCurrentRoute)
                 setCurrentRoute('main');
         }
@@ -95,6 +97,9 @@ export default function AuthModal({lang = 'ru', setCurrentRoute}) {
         console.log("Данные собраны и готовы для отправки на сервер:", finalUserdata);
         localStorage.setItem('userData', JSON.stringify(finalUserdata));
         // TODO: метод отправления данных на бэкенд
+
+        if (setIsLoggedIn)
+            setIsLoggedIn(true);
 
         if (setCurrentRoute)
             setCurrentRoute('main');

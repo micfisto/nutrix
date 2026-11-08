@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import Header from '../src/components/Header.jsx';
 import MainPage from './components/main/MainPage.jsx';
 import ActivityInfoPage from '../src/components/ActivityInfoPage.jsx';
@@ -10,10 +10,20 @@ import AboutPage from '../src/components/AboutPage.jsx'
 export default function App() {
     const [currentRoute, setCurrentRoute] = useState('main');
 
-    const [lang, setLang] = useState('ru');
-    const [isLoggedIn, setIsLoggedIn] = useState(() => {
-        return localStorage.getItem('isLoggedIn') === 'true';
+    const [lang, setLang] = useState(() => {
+        const saved = JSON.parse(localStorage.getItem('userData')) || {};
+        return saved.lang || 'ru';
     });
+    const [isLoggedIn, setIsLoggedIn] = useState(() => {
+        const saved = JSON.parse(localStorage.getItem('userData')) || {};
+        return !!saved.isLoggedIn;
+    });
+
+    useEffect(() => {
+        const saved = JSON.parse(localStorage.getItem('userData')) || {};
+        saved.lang = lang;
+        localStorage.setItem('userData', JSON.stringify(saved));
+    }, [lang]);
 
     const [shouldScrollToCalc, setShouldScrollToCalc] = useState(false);
     const handlerNavigateToCalculator = () => {
@@ -26,7 +36,6 @@ export default function App() {
     const handlerLogout = () => {
 
         setIsLoggedIn(false);
-        localStorage.removeItem('isLoggedIn');
         localStorage.removeItem('userData');
         setCurrentRoute('main');
     };
@@ -53,7 +62,8 @@ export default function App() {
                         shouldScrollToCalculator={setShouldScrollToCalc}
                         resetScrollToCalc={() => setShouldScrollToCalc(false)}
                     />}
-                {currentRoute === 'auth' && <AuthModal lang={lang} setCurrentRoute={setCurrentRoute}/>}
+                {currentRoute === 'auth' &&
+                    <AuthModal lang={lang} setCurrentRoute={setCurrentRoute} setIsLoggedIn={setIsLoggedIn}/>}
                 {currentRoute === 'activity-info' && <ActivityInfoPage
                     lang={lang}
                     setCurrentRoute={setCurrentRoute}

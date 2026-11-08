@@ -41,20 +41,23 @@ export default function MainPage({
 
     return (
         <div className="main-page">
-            <section className="hero-section">
-                <div className="hero-background-wrapper">
-                    <div className="hero-illustration">
+            <section className="main-page__hero-section">
+                <div className="main-page__hero-plates">
+                    <div className="main-page__dark-green-plate"></div>
+                    <div className="main-page__light-green-plate"></div>
+                </div>
+                <div className="main-page__hero-background-wrapper">
+                    <div className="main-page__hero-illustration">
 
                     </div>
-                    <div className="dark-green-plate"></div>
-                    <div className="light-green-plate"></div>
-                    <div className="hero-content">
-                        <h1>{content.heroContentTitle[lang]}</h1>
-                        <p className="hero-description">{content.heroContentDescription[lang]}</p>
+                    <div className="main-page__hero-content">
+                        <h1>{content.heroContentTitle[lang].textBlock1}
+                            <span className="accent-text"> {content.heroContentTitle[lang].textBlock2}</span></h1>
+                        <p className="main-page__hero-description">{content.heroContentDescription[lang]}</p>
                     </div>
                 </div>
             </section>
-            <section className="calculator-section" id="calculator-section">
+            <section className="main-page__calculator-section" id="calculator-section">
                 <CaloriesCalculator
                 lang={lang}
                 t={t}
@@ -64,7 +67,7 @@ export default function MainPage({
                 onSaveUserData={handlerSaveUserData}
                 />
             </section>
-            <section className="goal-section">
+            <section className="main-page__goal-section">
                 <h2>{content.goalCardsTitle[lang]}</h2>
                 <GoalCarousel goalIndex={goalIndex} setGoalIndex={setGoalIndex} lang={lang}/>
             </section>

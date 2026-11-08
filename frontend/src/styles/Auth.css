@@ -1,0 +1,9 @@
+@import "Global.css";
+
+.auth-page{
+    background-color: var(--color-dark-green);
+    height: calc(100vh - 65px);
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}

@@ -44,10 +44,12 @@
     --color-light-green: #5B893C;
     --color-red: #C94B3D;
     --color-light-orange: #FC7F3E;
-    --color-orange: #DE5D1A;
+    --color-orange: #EA6520;
     --color-cream: #FFFFEB;
     --color-brown: #A69D8F;
+    --color-brown-hover: #c5b4a0;
     --color-dark-brown: #29231F;
+    --color-dark-brown-hover: #4c3d33;
 
     --font-logo: 'DelaGothicOne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
@@ -76,4 +78,30 @@ html, body {
     background-color: var(--color-cream);
     overflow-x: hidden;
     overscroll-behavior-y: none;
+}
+
+.error-message {
+    color: var(--color-red);
+    font-family: var(--font-main-regular), sans-serif;
+    font-size: 12px;
+    margin-top: -15px;
+    margin-bottom: 5px;
+    margin-left: 15px;
+    display: block;
+    width: 100%;
+}
+
+.error-field {
+    text-align: center;
+    color: var(--color-red);
+    font-family: var(--font-main-regular), sans-serif;
+    justify-content: center;
+    font-size: 12px;
+    margin-top: 5px;
+    display: block;
+    width: 100%;
+}
+
+.error-message:last-child {
+    margin-bottom: -15px;
 }

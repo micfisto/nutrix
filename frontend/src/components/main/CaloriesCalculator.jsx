@@ -63,9 +63,9 @@ export default function CaloriesCalculator({
         <div className="calculator-wrapper">
             {!caloriesResult ? (
                 <>
-                    <h2>{content.calculatorTitle[lang]}</h2>
+                    <h2 className="calculator__title">{content.calculatorTitle[lang]}</h2>
                     <form className="calculator-form" onSubmit={handlerCalculate}>
-                        <div className="gender-toggle">
+                        <div className="calculator__gender-toggle">
                             <button type="button" className={`gender-btn ${gender === 'male' ? 'active' : ''}`}
                                     onClick={() => setGender('male')}>
                                 {t.genderMale[lang]}
@@ -76,50 +76,76 @@ export default function CaloriesCalculator({
                                 {t.genderFemale[lang]}
                             </button>
                         </div>
-                        <div className="inputs-grid">
-                            <label className={`field-label ${errors.age ? 'label-error' : ''}`}>
-                                {t.ageLabel[lang]}
-                            </label>
-                            <input
-                                type="number"
-                                value={age}
-                                onChange={(e) => setAge(e.target.value)}/>
-                            <label className={`field-label ${errors.height ? 'label-error' : ''}`}>
-                                {t.heightLabel[lang]}
-                            </label>
-                            <input
-                                type="number"
-                                value={height}
-                                onChange={(e) => setHeight(e.target.value)}/>
-                            <label className={`field-label ${errors.weight ? 'label-error' : ''}`}>
-                                {t.weightLabel[lang]}
-                            </label>
-                            <input
-                                type="number"
-                                value={weight}
-                                onChange={(e) => setWeight(e.target.value)}/>
+                        <div className="calculator__input-field-wrapper">
+                            <div className="calculator__grid">
+                                <label className={`calculator__label ${errors.age ? 'label-error' : ''}`}>
+                                    {t.ageLabel[lang]}
+                                </label>
+                                <label className={`calculator__label ${errors.height ? 'label-error' : ''}`}>
+                                    {t.heightLabel[lang]}
+                                </label>
+                                <label className={`calculator__label ${errors.weight ? 'label-error' : ''}`}>
+                                    {t.weightLabel[lang]}
+                                </label>
+                            </div>
+                            <div className="calculator__grid">
+                                <input
+                                    type="text"
+                                    value={age}
+                                    onChange={(e) => setAge(e.target.value)}
+                                    className={`calculator__input ${errors.age ? 'input-error' : ''}`}
+                                />
+                                <input
+                                    type="text"
+                                    value={height}
+                                    onChange={(e) => setHeight(e.target.value)}
+                                    className={`calculator__input ${errors.height ? 'input-error' : ''}`}
+                                />
+                                <input
+                                    type="text"
+                                    value={weight}
+                                    onChange={(e) => setWeight(e.target.value)}
+                                    className={`calculator__input ${errors.weight ? 'input-error' : ''}`}
+                                />
+                            </div>
                         </div>
-                        <div className="activity-slider-container">
-                            <span className="activity-title"> {content.activityTitle[lang]}</span>
+                        <div className="calculator__activity-slider-container">
+                            <span className="calculator__activity-title"> {content.activityTitle[lang]}</span>
                             <label
-                                className="activity-label"><strong>{currentlyActivity.label[lang]}</strong>
+                                className="calculator__activity-label"><strong>{currentlyActivity.label[lang]}</strong>
                             </label>
-                            <input
-                                type="range"
-                                min="0"
-                                max={activitySteps.length - 1}
-                                step="1"
-                                value={activityIndex}
-                                onChange={(e) => setActivityIndex(Number(e.target.value))}
-                                className="activity-styled-range"/>
-                            <a href="#" className="activity-help-link"
+                            <div className="calculator__range-wrapper">
+                                <div
+                                    className="calculator__range-progress"
+                                    style={{ width: `${(activityIndex / (activitySteps.length - 1)) * 100}%` }}
+                                ></div>
+                                <input
+                                    type="range"
+                                    min="0"
+                                    max={activitySteps.length - 1}
+                                    step="1"
+                                    value={activityIndex}
+                                    onChange={(e) => setActivityIndex(Number(e.target.value))}
+                                    className="calculator__activity-styled-range"
+                                />
+                                <div className="calculator__range-ticks">
+                                    {activitySteps.map((_, idx) => (
+                                        <span
+                                            key={idx}
+                                            className={`calculator__tick ${idx <= activityIndex ? 'active-tick' : ''}`}
+                                            onClick={() => setActivityIndex(idx)}
+                                        ></span>
+                                    ))}
+                                </div>
+                            </div>
+                            <a href="#" className="calculator__activity-help-link"
                                onClick={(e) => {
                                    e.preventDefault();
                                    setCurrentRoute('activity-info');
                                }}>
                                 {content.activityInfoLink[lang]}
                             </a>
-                            <button type="submit" className="calculate-submit-btn">
+                            <button type="submit" className="calculator__calculate-submit-btn">
                                 {content.calcBtn[lang]}
                             </button>
                             {hasErrors && (
@@ -131,14 +157,14 @@ export default function CaloriesCalculator({
                     </form>
                 </>
             ) : (
-                <div className="calculator-result-card">
-                    <h3 className="result-title">{t.dailyCalorieTitle[lang]}</h3>
-                    <div className="result-value">
+                <div className="calculator__result-card">
+                    <h3 className="calculator__result-title">{t.dailyCalorieTitle[lang]}</h3>
+                    <div className="calculator__result-value">
                         {caloriesResult} {t.kcal[lang]}
                     </div>
                     <button
                         type="button"
-                        className="calculate-submit-btn reset-btn"
+                        className="calculator__calculate-submit-btn reset-btn"
                         onClick={handleResetCalculation}
                     >
                         {t.recalculate[lang]}

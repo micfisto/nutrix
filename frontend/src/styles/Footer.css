@@ -1,1 +1,113 @@
 @import "Global.css";
+
+.footer {
+    width: 100%;
+    height: 65px;
+    background-color: var(--color-dark-brown);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer__lang-dropdown-container {
+    position: relative;
+    display: inline-block;
+}
+
+.footer__lang-dropdown-btn {
+    display: flex;
+    background: transparent none;
+    border: none;
+    outline: none;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    color: var(--color-cream);
+    fill: var(--color-cream);
+    cursor: pointer;
+}
+
+.footer__lang-label {
+    margin: 0 3px;
+    font-family: var(--font-main-regular), sans-serif;
+}
+
+.footer__translate-icon, .footer__dropdown-icon-arrow {
+    height: 14px;
+    width: 100%;
+}
+
+.footer__lang-list-up {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+
+    background-color: var(--color-cream);
+    border-radius: 10px;
+    list-style: none;
+    z-index: 10;
+
+    padding: 0;
+    margin: 0;
+    animation: fadeInDropdown 0.25s ease-out forwards;
+}
+
+@keyframes fadeInDropdown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.footer__lang-list-up::before {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 12px;
+    height: 12px;
+    background-color: var(--color-cream);
+    z-index: 10;
+    transition: background-color 0.2s ease;
+}
+
+.footer__lang-item:first-child {
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.footer__lang-item:last-child {
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.footer__lang-item {
+    display: block;
+    width: 100%;
+    padding: 10px 20px;
+    font-size: 12px;
+    font-family: var(--font-main-regular), sans-serif;
+    color: var(--color-dark-brown);
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer__lang-item:hover {
+    background-color: var(--color-orange) !important;
+    color: var(--color-cream) !important;
+}
+
+.footer__lang-item.active {
+    color: var(--color-orange);
+}
+
+.footer__lang-list-up:has(.footer__lang-item:last-child:hover)::before {
+    background-color: var(--color-orange) !important;
+}

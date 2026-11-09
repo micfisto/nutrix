@@ -1,0 +1,137 @@
+@import "Global.css";
+@import "MainPage.css";
+
+.main-page__goal-section {
+    background-color: var(--color-cream);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-bottom: 35px;
+    z-index: 2;
+}
+
+.main-page__goal-section::after {
+    content: "";
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 165px;
+    height: 35px;
+    background-color: var(--color-cream);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    z-index: 15;
+}
+
+.goals__carousel-wrapper {
+    width: 100%;
+    max-width: 1143px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    box-sizing: border-box;
+}
+
+.goals__title {
+    font-family: var(--font-logo), sans-serif;
+    font-size: 28px;
+    color: var(--color-dark-brown);
+    text-align: center;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.goals__carousel {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-arrow-btn-left,
+.carousel-arrow-btn-right {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity var(--transition-speed) ease-in-out;
+    padding: 0;
+}
+
+.carousel-arrow-btn-left:hover,
+.carousel-arrow-btn-right:hover {
+    opacity: 0.7;
+}
+
+.carousel-arrow-btn-left::before {
+    content: "";
+    display: block;
+    width: 85px;
+    height: 85px;
+    border-top: 10px solid var(--color-brown);
+    border-left: 10px solid var(--color-brown);
+    transform: rotate(-45deg);
+}
+
+.goals__cards-container {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.card.goal-card--side {
+    padding: 25px;
+    height: 310px;
+    width: 310px;
+    transform: scale(0.9);
+    opacity: 0.7;
+}
+
+.card.goal-card--active {
+    padding: 30px;
+    height: 380px;
+    width: 345px;
+    transform: scale(1);
+    opacity: 1;
+}
+
+.goal__card-title {
+    font-family: var(--font-main-regular), sans-serif;
+    font-size: 14px;
+    color: var(--color-cream);
+    text-align: center;
+    margin-top: auto;
+}
+
+.carousel-arrow-btn-right::before {
+    content: "";
+    display: block;
+    width: 85px;
+    height: 85px;
+    border-top: 10px solid var(--color-brown);
+    border-right: 10px solid var(--color-brown);
+    transform: rotate(45deg);
+}

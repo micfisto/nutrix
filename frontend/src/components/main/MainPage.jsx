@@ -1,5 +1,8 @@
 import React, {useEffect, useRef, useState} from "react";
 import "../../styles/MainPage.css";
+import "../../styles/Calculator.css"
+import "../../styles/GoalSectionMein.css";
+import "../../styles/RationSelection.css";
 import {translations} from "../../locales/translations.js";
 import {mainContent} from "../../locales/mainContent.js";
 import GoalCarousel from "./GoalCarousel.jsx";
@@ -25,12 +28,12 @@ export default function MainPage({
         }
     }, [shouldScrollToCalculator, resetScrollToCalc]);
 
-    const savedData = isLoggedIn ? JSON.parse(localStorage.getItem('userData')) || '{}' : {};
+    const savedData = isLoggedIn ? JSON.parse(localStorage.getItem('userData') || '{}') : {};
 
     const [goalIndex, setGoalIndex] = useState(savedData.goalIndex || 1);
 
     const handlerSaveUserData = (calcData) => {
-        if(isLoggedIn){
+        if (isLoggedIn) {
             const dataToSave = {
                 ...calcData,
                 goalIndex
@@ -59,17 +62,18 @@ export default function MainPage({
             </section>
             <section className="main-page__calculator-section" id="calculator-section">
                 <CaloriesCalculator
-                lang={lang}
-                t={t}
-                content={content}
-                savedData={savedData}
-                setCurrentRoute={setCurrentRoute}
-                onSaveUserData={handlerSaveUserData}
+                    lang={lang}
+                    t={t}
+                    content={content}
+                    savedData={savedData}
+                    setCurrentRoute={setCurrentRoute}
+                    onSaveUserData={handlerSaveUserData}
                 />
             </section>
             <section className="main-page__goal-section">
-                <h2>{content.goalCardsTitle[lang]}</h2>
                 <GoalCarousel goalIndex={goalIndex} setGoalIndex={setGoalIndex} lang={lang}/>
+            </section>
+            <section className="main-page__ration-selection-section">
             </section>
         </div>
     );

@@ -1,5 +1,6 @@
 import React from 'react';
 import {goals} from "../../constants/GoalType.js";
+import {mainContent as content} from "../../locales/mainContent.js";
 
 export default function GoalCarousel({goalIndex, setGoalIndex, lang = 'ru'}) {
     const handlePrevGoal = () => {
@@ -20,27 +21,30 @@ export default function GoalCarousel({goalIndex, setGoalIndex, lang = 'ru'}) {
     ];
 
     return (
-        <div className="goals-carousel-wrapper">
-            <button type="button" className="carousel-arrow-btn-left"
-                    onClick={handlePrevGoal}>
-            </button>
+        <div className="goals__carousel-wrapper">
+            <h2 className="goals__title">{content.goalCardsTitle[lang]}</h2>
+            <div className="goals__carousel">
+                <button type="button" className="carousel-arrow-btn-left"
+                        onClick={handlePrevGoal}>
+                </button>
 
-            <div className="goals-cards-container">
-                {visibleCard.map((card, index) => (
-                    <div
-                        key={index}
-                        className={`goal-card ${card.modifier}`}
-                        style={{backgroundColor: card.bgColor}}
-                        onClick={() => setGoalIndex(card.originalIndex)}
-                    >
-                        <h3 className="goal-card__title">{card.label[lang]}</h3>
-                    </div>
-                ))}
+                <div className="goals__cards-container">
+                    {visibleCard.map((card, index) => (
+                        <div
+                            key={index}
+                            className={`card ${card.modifier}`}
+                            style={{backgroundColor: card.bgColor}}
+                            onClick={() => setGoalIndex(card.originalIndex)}
+                        >
+                            <h3 className="goal__card-title">{card.label[lang]}</h3>
+                        </div>
+                    ))}
+                </div>
+
+                <button type="button" className="carousel-arrow-btn-right"
+                        onClick={handleNextGoal}>
+                </button>
             </div>
-
-            <button type="button" className="carousel-arrow-btn-right"
-                    onClick={handleNextGoal}>
-            </button>
         </div>
     );
 }

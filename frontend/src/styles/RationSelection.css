@@ -1,0 +1,15 @@
+@import "Global.css";
+@import "MainPage.css";
+
+.main-page__ration-selection-section {
+    background-color: var(--color-brown);
+    height: 200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-bottom: 35px;
+    z-index: 1;
+}

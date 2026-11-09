@@ -16,7 +16,8 @@ export const UserDataStep = ({
                                  setAllergens,
                                  errors,
                                  onSubmit,
-                                 onSkp: onSkip,
+                                 onSkip,
+                                 onClear,
                                  lang = 'ru'
                              }) => {
     const t = translations;
@@ -29,20 +30,22 @@ export const UserDataStep = ({
         );
     };
 
+    const genders = ['male', 'female', 'none'];
+
     const {hasErrors, globalErrorText} = globalError(errors, t, lang);
 
     return (<div className="auth-card">
-            <div className="auth-card-header">
-                <h2 className="auth-title">{t.registerStep2Title[lang]}</h2>
-                <button type="button" onClick={onSkip} className="auth-skip-btn">
+            <div className="auth-page__card-header">
+                <h2 className="auth-page__title">{t.registerStep2Title[lang]}</h2>
+                <button type="button" onClick={onSkip} className="auth-page__skip-btn">
                     {t.skipBtn[lang]}
                 </button>
             </div>
-            <form onSubmit={onSubmit} className="auth-form" noValidate>
-                <div className="field-group">
-                    <label className="field-label">{t.genderLabel[lang]}</label>
-                    <div className="pill-group">
-                        {['male', 'female', 'none'].map((g) => {
+            <form onSubmit={onSubmit} className="auth-page__form-register-step2" noValidate>
+                <div className="auth-page__user-data-wrapper">
+                    <label className="auth-page__label">{t.genderLabel[lang]}</label>
+                    <div className="auth-page__grid">
+                        {genders.map((g) => {
                             const labels = {
                                 male: t.genderMale[lang],
                                 female: t.genderFemale[lang],
@@ -61,47 +64,46 @@ export const UserDataStep = ({
                         })}
                     </div>
                 </div>
-                <div className="triple-row">
-                    <div className="input-field-wrapper">
-                        <label className={`field-label ${errors.birthDate ? 'label-error' : ''}`}>
+                <div className="auth-page__user-data-wrapper">
+                    <div className="auth-page__grid">
+                        <label className={`auth-page__label ${errors.birthDate ? 'label-error' : ''}`}>
                             {t.birthDateLabel[lang]}
                         </label>
-                        <input
-                            type="date"
-                            value={birthDate}
-                            onChange={(e) => setBirthDate(e.target.value)}
-                            className={`auth-input date-picker-input ${errors.birthDate ? 'input-error' : ''}`}
-                        />
-                    </div>
 
-                    <div className="input-field-wrapper">
-                        <label className={`field-label ${errors.height ? 'label-error' : ''}`}>
+                        <label className={`auth-page__label ${errors.height ? 'label-error' : ''}`}>
                             {t.heightLabel[lang]}
                         </label>
-                        <input
-                            type="number"
-                            value={height}
-                            onChange={(e) => setHeight(e.target.value)}
-                            className={`auth-input ${errors.height ? 'input-error' : ''}`}
-                        />
-                    </div>
 
-                    <div className="input-field-wrapper">
-                        <label className={`field-label ${errors.weight ? 'label-error' : ''}`}>
+                        <label className={`auth-page__label ${errors.weight ? 'label-error' : ''}`}>
                             {t.weightLabel[lang]}
                         </label>
+                    </div>
+                    <div className="auth-page__grid">
                         <input
-                            type="number"
-                            value={weight}
+                            type="date"
+                            value={birthDate ?? ''}
+                            onChange={(e) => setBirthDate(e.target.value)}
+                            className={`auth-page__date-picker ${errors.birthDate ? 'input-error' : ''}`}
+                        />
+
+                        <input
+                            type="text"
+                            value={height ?? ''}
+                            onChange={(e) => setHeight(e.target.value)}
+                            className={`auth-page__input-step2 ${errors.height ? 'input-error' : ''}`}
+                        />
+
+                        <input
+                            type="text"
+                            value={weight ?? ''}
                             onChange={(e) => setWeight(e.target.value)}
-                            className={`auth-input ${errors.weight ? 'input-error' : ''}`}
+                            className={`auth-page__input-step2 ${errors.weight ? 'input-error' : ''}`}
                         />
                     </div>
                 </div>
-
-                <div className="field-group">
-                    <label className="field-label">{t.allergensLabel[lang]}</label>
-                    <div className="allergens-grid">
+                <div className="auth-page__user-data-wrapper">
+                    <label className="auth-page__label">{t.allergensLabel[lang]}</label>
+                    <div className="auth-page__grid">
                         {displayedAllergens.map((item) => {
                             const isSelected = allergens.includes(item.id);
                             return (
@@ -116,9 +118,14 @@ export const UserDataStep = ({
                         })}
                     </div>
                 </div>
-                <p className="allergens-hint">{t.allergensHint[lang]}</p>
-                <button type="submit" className="auth-btn-primary">{t.registerFinalBtn[lang]}</button>
-                <button type="button" className="auth-clear-data-btn">{t.clearDataBtn[lang]}</button>
+                <p className="auth-page__allergens-hint">{t.allergensHint[lang]}</p>
+                <button type="submit" className="auth-page__btn-primary">{t.registerFinalBtn[lang]}</button>
+                <button type="button" onClick={(e) => {
+                    e.preventDefault();
+                    onClear();
+                }}
+                        className="auth-page__clear-data-btn">{t.clearDataBtn[lang]}
+                </button>
                 {hasErrors && (
                     <div className="error-field">
                         {globalErrorText}

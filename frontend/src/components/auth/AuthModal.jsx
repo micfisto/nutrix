@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {LoginCard} from './LoginCard.jsx';
+import {Login} from './Login.jsx';
 import {RegisterStep} from './RegisterStep.jsx';
 import {UserDataStep} from './UserDataStep.jsx';
 import {
@@ -9,7 +9,7 @@ import {
     validatePasswordMatch,
     validateBirthDate,
     validateHeight,
-    validateWeight
+    validateWeight, validateAge
 } from "../../utils/validators.js";
 import '../../styles/Auth.css';
 
@@ -64,19 +64,20 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
 
     const handleRegisterStep2 = (e) => {
         e.preventDefault();
-        const newErrors = {}
+        const newErrors = {};
 
-        if (birthDate) {
+        if (birthDate !== '' && birthDate !== null && birthDate !== undefined)
+        {
             const err = validateBirthDate(birthDate, false, lang);
             if (err) newErrors.birthDate = err;
         }
 
-        if (height) {
+        if (height !== '' && height !== null && height !== undefined) {
             const err = validateHeight(height, false, lang);
             if (err) newErrors.height = err;
         }
 
-        if (birthDate) {
+        if (weight !== '' && weight !== null && weight !== undefined) {
             const err = validateWeight(weight, false, lang);
             if (err) newErrors.weight = err;
         }
@@ -120,6 +121,9 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
         localStorage.setItem('userData', JSON.stringify(baseUserData));
         // TODO: метод отправления данных на бэкенд
 
+        if (setIsLoggedIn)
+            setIsLoggedIn(true);
+
         if (setCurrentRoute)
             setCurrentRoute('main');
     }
@@ -136,7 +140,7 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
     return (
         <div className="auth-page">
             {step === 'login' && (
-                <LoginCard
+                <Login
                     email={email}
                     setEmail={setEmail}
                     password={password}
@@ -184,7 +188,7 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
                     setAllergens={setAllergens}
                     errors={errors}
                     onSubmit={handleRegisterStep2}
-                    onSkp={handlerSkipStep2}
+                    onSkip={handlerSkipStep2}
                     onClear={handleClearData}
                     lang={lang || 'ru'}
                 />

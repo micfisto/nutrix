@@ -1,9 +1,260 @@
 @import "Global.css";
 
-.auth-page{
+.auth-page {
     background-color: var(--color-dark-green);
-    height: calc(100vh - 65px);
+    min-height: calc(100vh - 65px - 100px);
+    width: 100%;
     justify-content: center;
     align-items: center;
     display: flex;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.auth-card {
+    background-color: var(--color-cream);
+    padding: 50px 80px;
+    border-radius: 20px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    max-width: 524px;
+    width: 100%;
+    max-height: 100%;
+    box-sizing: border-box;
+}
+
+.auth-page__title {
+    font-family: var(--font-logo), sans-serif;
+    color: var(--color-dark-brown);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.auth-page__form, .auth-page__form-register-step2 {
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.auth-page__form {
+    min-width: 315px;
+    width: 100%;
+}
+
+.auth-page__form-register-step2 {
+    width: 370px;
+}
+
+
+.auth-page__input-field-wrapper, .auth-page__user-data-wrapper {
+    display: flex;
+    flex-direction: column;
+    background-color: transparent;
+    width: 100%;
+}
+
+.auth-page__user-data-wrapper {
+    margin-bottom: 15px;
+}
+
+.auth-page__user-data-wrapper:last-child {
+    margin-bottom: 0;
+}
+
+.auth-input {
+    padding: 10px 15px;
+    background-color: transparent;
+    color: var(--color-dark-brown);
+    font-size: 14px;
+    font-family: var(--font-main-regular), sans-serif;
+    border: 1px solid var(--color-brown);
+    border-radius: 50px;
+    width: 100%;
+    margin-bottom: 20px;
+    transition: border-color 0.2s ease;
+    outline: none;
+}
+
+.auth-input::placeholder {
+    color: var(--color-brown);
+}
+
+.auth-input:focus,
+.auth-page__input-step2:focus,
+.auth-page__date-picker:focus {
+    border: 1px solid var(--color-dark-brown) !important;
+    outline: none !important;
+}
+
+.auth-page__input-field-wrapper .auth-input:last-child {
+    margin-bottom: 0;
+}
+
+
+.auth-page__link-forgot {
+    align-self: flex-end;
+    margin-top: 5px;
+    font-family: var(--font-main-regular), sans-serif;
+    color: var(--color-brown);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.auth-page__input-field-wrapper .input-error,
+.auth-page__input-field-wrapper-grid .label-error,
+.auth-page__input-step2.input-error,
+.auth-page__date-picker.input-error {
+    border: 2px solid var(--color-red);
+    outline: none !important;
+}
+
+.auth-page__btn-primary, .auth-page__clear-data-btn {
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 10px;
+
+    padding: 15px 25px;
+    border-radius: 50px;
+    text-align: center;
+
+    color: var(--color-cream);
+    font-family: var(--font-main-regular), sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+.auth-page__btn-primary {
+    border: 1px solid var(--color-dark-brown);
+    background: var(--color-dark-brown);
+}
+
+.auth-page__clear-data-btn {
+    margin-top: -5px;
+    border: 1px solid var(--color-brown);
+    background: var(--color-brown);
+    margin-bottom: 5px;
+}
+
+.auth-page__btn-primary:hover {
+    border: 1px solid var(--color-dark-brown-hover);
+    background: var(--color-dark-brown-hover);
+}
+
+.auth-page__clear-data-btn:hover {
+    border: 1px solid var(--color-brown-hover);
+    background: var(--color-brown-hover);
+}
+
+.auth-page__auth-link, .auth-page__skip-btn {
+    margin-top: -5px;
+    margin-bottom: 20px;
+    border: none;
+    background: none transparent;
+    font-family: var(--font-main-regular), sans-serif;
+    color: var(--color-dark-brown);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.auth-page__auth-link:hover, .auth-page__skip-btn:hover {
+    text-decoration: underline var(--color-dark-brown);
+}
+
+.auth-page__card-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.auth-page__card-header .auth-page__title {
+    font-size: 24px;
+}
+
+.auth-page__skip-btn {
+    margin-top: 10px
+}
+
+.auth-page__label {
+    color: var(--color-brown);
+    font-size: 12px;
+    align-self: flex-start;
+    font-family: var(--font-main-regular), sans-serif;
+    margin-bottom: 10px;
+}
+
+.auth-page__grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 5px;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.auth-page__grid:last-child {
+    gap: 5px;
+}
+
+.pill-btn {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid var(--color-brown);
+    color: var(--color-brown);
+    font-size: 11px;
+    font-family: var(--font-main-regular), sans-serif;
+    border-radius: 50px;
+    background: transparent;
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+.auth-page__input-step2,
+.auth-page__date-picker {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px 15px;
+    border: 1px solid var(--color-brown);
+    color: var(--color-dark-brown);
+    font-size: 11px;
+    font-family: var(--font-main-regular), sans-serif;
+    border-radius: 50px;
+    background: transparent;
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+.auth-page__allergens-hint {
+    color: var(--color-dark-brown);
+    font-family: var(--font-main-regular), sans-serif;
+    font-size: 12px;
+    text-align: center;
+    width: 100%;
+}
+
+.active-dark {
+    border: 1px solid var(--color-dark-brown);
+    background: var(--color-dark-brown);
+    color: var(--color-cream);
+}
+
+.active-orange {
+    border: 1px solid var(--color-orange);
+    background: var(--color-orange);
+    color: var(--color-cream);
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+.auth-page__input-step2::-webkit-outer-spin-button,
+.auth-page__input-step2::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.auth-page__input-step2[type=number] {
+    -moz-appearance: textfield;
 }

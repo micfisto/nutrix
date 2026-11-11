@@ -135,3 +135,54 @@
     border-right: 10px solid var(--color-brown);
     transform: rotate(45deg);
 }
+
+@media (max-width: 480px) {
+
+    .main-page__goal-section {
+        padding: 0 20px;
+    }
+
+    .goals__carousel-wrapper {
+        max-width: 340px;
+    }
+
+    .goals__title {
+        font-size: 18px;
+    }
+
+    .goals__carousel {
+        gap: 10px;
+    }
+
+    .carousel-arrow-btn-left,
+    .carousel-arrow-btn-right {
+        display: none;
+    }
+
+    .goals__cards-container {
+        gap: 20px;
+    }
+
+    .card {
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        box-sizing: border-box;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .card.goal-card--active, .card.goal-card--side {
+        padding: 30px;
+        height: 290px;
+        width: 255px;
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    .goal__card-title {
+        font-size: 14px;
+    }
+}

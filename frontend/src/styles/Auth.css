@@ -30,6 +30,7 @@
     color: var(--color-dark-brown);
     margin-bottom: 20px;
     text-align: center;
+    font-size: 24px;
 }
 
 .auth-page__form, .auth-page__form-register-step2 {
@@ -188,7 +189,7 @@
     margin-bottom: 10px;
 }
 
-.auth-page__grid {
+.auth-page__grid, .auth-page__grid.auth-page__grid--inputs {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -257,4 +258,78 @@
 
 .auth-page__input-step2[type=number] {
     -moz-appearance: textfield;
+}
+
+@media (max-width: 480px) {
+
+    .auth-page {
+        padding: 0 20px;
+    }
+
+    .auth-card {
+        background-color: var(--color-cream);
+        padding: 20px;
+        max-width: 340px;
+    }
+
+    .auth-page__title {
+        font-size: 20px;
+    }
+
+    .auth-page__form, .auth-page__form-register-step2 {
+        max-width: 340px;
+        width: 100%;
+    }
+
+    .auth-page__form {
+        padding: 20px;
+    }
+
+    .auth-page__form {
+        min-width: 315px;
+        width: 100%;
+    }
+
+    .auth-input {
+        font-size: 12px;
+    }
+
+    .auth-page__link-forgot {
+        margin-top: 10px;
+    }
+
+    .auth-page__btn-primary, .auth-page__clear-data-btn {
+        font-size: 12px;
+    }
+
+    .auth-page__card-header .auth-page__title {
+        font-size: 20px;
+    }
+
+    .auth-page__skip-btn {
+        margin-top: 7px
+    }
+
+    .auth-page__label {
+        font-size: 10px;
+    }
+
+    .pill-btn {
+        padding: 10px;
+        font-size: 10px;
+    }
+
+    .auth-page__input-step2,
+    .auth-page__date-picker {
+        font-size: 10px;
+    }
+
+    .auth-page__allergens-hint {
+        font-size: 11px;
+    }
+
+    .auth-page__grid.auth-page__grid--inputs {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 0 6px;
+    }
 }

@@ -65,7 +65,7 @@ export const UserDataStep = ({
                     </div>
                 </div>
                 <div className="auth-page__user-data-wrapper">
-                    <div className="auth-page__grid">
+                    <div className="auth-page__grid auth-page__grid--inputs">
                         <label className={`auth-page__label ${errors.birthDate ? 'label-error' : ''}`}>
                             {t.birthDateLabel[lang]}
                         </label>
@@ -78,7 +78,7 @@ export const UserDataStep = ({
                             {t.weightLabel[lang]}
                         </label>
                     </div>
-                    <div className="auth-page__grid">
+                    <div className="auth-page__grid auth-page__grid--inputs">
                         <input
                             type="date"
                             value={birthDate ?? ''}

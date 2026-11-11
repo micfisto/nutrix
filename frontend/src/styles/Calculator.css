@@ -220,7 +220,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #c5bfae;
+    background-color: var(--color-brown-hover);
     cursor: pointer;
     pointer-events: auto;
     transition: background-color 0.2s;
@@ -284,7 +284,6 @@
 .calculator__calculate-submit-btn, .calculator__calculate-submit-btn .reset-btn {
     width: 100%;
     margin-top: 20px;
-    margin-bottom: 5px;
     padding: 14px 25px;
     border-radius: 50px;
     text-align: center;
@@ -328,4 +327,93 @@
     font-size: 48px;
     font-family: var(--font-logo), sans-serif;
     text-align: center;
+}
+
+@media (max-width: 480px) {
+
+    .main-page__calculator-section {
+        padding-bottom: 35px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .calculator-wrapper {
+        width: 100%;
+        max-width: 340px;
+        padding: 60px 0;
+    }
+
+    .calculator__title {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    .calculator-form {
+        padding: 20px;
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .calculator__gender-toggle {
+        gap: 10px;
+    }
+
+    .gender-btn {
+        padding: 12px 15px;
+        font-size: 12px;
+    }
+
+    .calculator__grid {
+        gap: 10px;
+    }
+
+    .calculator__label {
+        font-size: 8px;
+    }
+
+    .calculator__input {
+        font-size: 12px;
+    }
+
+    /* ---- СЛАЙДЕР АКТИВНОСТИ ---- */
+
+    .calculator__activity-title {
+        font-size: 12px;
+    }
+
+    .calculator__activity-label {
+        font-size: 16px;
+    }
+
+    .calculator__activity-help-link {
+        font-size: 12px;
+    }
+
+    .calculator__activity-slider-container{
+        margin-bottom: 0;
+    }
+
+    .calculator__range-wrapper {
+        margin: 0;
+    }
+
+
+    .calculator__calculate-submit-btn, .calculator__calculate-submit-btn .reset-btn {
+        font-size: 12px;
+      }
+
+    /* ---- РЕЗУЛЬТАТ ---- */
+
+    .calculator__result-card {
+        gap: 10px;
+        padding: 20px;
+    }
+
+    .calculator__result-title {
+        font-size: 16px;
+    }
+
+    .calculator__result-value {
+        font-size: 34px;
+    }
 }

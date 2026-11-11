@@ -117,7 +117,7 @@ export default function CaloriesCalculator({
                             <div className="calculator__range-wrapper">
                                 <div
                                     className="calculator__range-progress"
-                                    style={{ width: `${(activityIndex / (activitySteps.length - 1)) * 100}%` }}
+                                    style={{width: `${(activityIndex / (activitySteps.length - 1)) * 100}%`}}
                                 ></div>
                                 <input
                                     type="range"

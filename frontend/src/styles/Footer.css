@@ -111,3 +111,15 @@
 .footer__lang-list-up:has(.footer__lang-item:last-child:hover)::before {
     background-color: var(--color-orange) !important;
 }
+
+@media (max-width: 480px) {
+
+    .footer__lang-dropdown-btn {
+        font-size: 12px;
+    }
+
+    .footer__translate-icon, .footer__dropdown-icon-arrow {
+        height: 12px;
+        width: 100%;
+    }
+}

@@ -50,13 +50,13 @@ export default function MainPage({
                     <div className="main-page__light-green-plate"></div>
                 </div>
                 <div className="main-page__hero-background-wrapper">
-                    <div className="main-page__hero-illustration">
-
-                    </div>
                     <div className="main-page__hero-content">
                         <h1>{content.heroContentTitle[lang].textBlock1}
                             <span className="accent-text"> {content.heroContentTitle[lang].textBlock2}</span></h1>
                         <p className="main-page__hero-description">{content.heroContentDescription[lang]}</p>
+                    </div>
+                    <div className="main-page__hero-illustration">
+
                     </div>
                 </div>
             </section>

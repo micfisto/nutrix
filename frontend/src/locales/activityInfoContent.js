@@ -1,15 +1,15 @@
 export const activityInfoContent = {
     heroContentTitle: {
-        ru: "Как определить уровень активности?",
-        en: "How to determine your activity level?"
+        ru: {textBlock1: "Как определить", textBlock2:  "уровень активности?"},
+        en: {textBlock1: "How to determine", textBlock2: "your activity level?"}
     },
     heroContentDescription: {
-        ru: "Ваш ритм — ваши правила. Коэффициент активности помогает калькулятору понять, сколько энергии вы тратите на самом деле: от спокойных рабочих будней за компьютером до интенсивных тренировок. Это нужно, чтобы подобрать рацион, который работает на вас, а не против вас.",
+        ru: "Твой ритм — твои правила. Коэффициент активности помогает калькулятору понять, сколько энергии ты тратишь на самом деле: от спокойных рабочих будней за компьютером до интенсивных тренировок. Это нужно, чтобы подобрать рацион, который работает на тебя, а не против тебя.",
         en: "Your rhythm, your rules. The activity level helps the calculator understand how much energy you actually burn: from quiet workdays at the computer to intense workouts. This is necessary to choose a diet that works for you, not against you."
     },
     continueContentTitle: {
-        ru: "Вернёмся и продолжим?",
-        en: "Shall we head back and continue?"
+        ru: {textBlock1:"Вернёмся и", textBlock2: "продолжим?"},
+        en: {textBlock1: "Shall we head back and", textBlock2: "continue?"}
     },
     continueContentDescription: {
         ru: "Самое важное и интересное — впереди. Сделай еще шаг, чтобы получить четкий и персональный план под свои цели.",

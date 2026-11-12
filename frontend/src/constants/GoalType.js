@@ -13,7 +13,7 @@ export const goals = [
     {
         label: {ru: "Сохранение веса", en: "Maintain"},
         value: GoalType.MAINTAIN,
-        bgColor: "#A69D8F"
+        bgColor: "#A4937F"
     },
     {
         label: {ru: "Снижение веса", en: "Lose weight"},

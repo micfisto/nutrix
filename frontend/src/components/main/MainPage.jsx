@@ -51,7 +51,7 @@ export default function MainPage({
                 </div>
                 <div className="main-page__hero-background-wrapper">
                     <div className="main-page__hero-content">
-                        <h1>{content.heroContentTitle[lang].textBlock1}
+                        <h1>{content.heroContentTitle[lang].textBlock1} <br/>
                             <span className="accent-text"> {content.heroContentTitle[lang].textBlock2}</span></h1>
                         <p className="main-page__hero-description">{content.heroContentDescription[lang]}</p>
                     </div>
@@ -60,7 +60,7 @@ export default function MainPage({
                     </div>
                 </div>
             </section>
-            <section className="main-page__calculator-section" id="calculator-section">
+            <section className="main-page__calculator-section" id="calculator-section" ref={calculatorRef}>
                 <CaloriesCalculator
                     lang={lang}
                     t={t}

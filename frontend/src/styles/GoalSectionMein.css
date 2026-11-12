@@ -1,5 +1,4 @@
 @import "Global.css";
-@import "MainPage.css";
 
 .main-page__goal-section {
     background-color: var(--color-cream);
@@ -33,7 +32,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 60px 20px;
+    padding: 80px 20px;
     box-sizing: border-box;
 }
 
@@ -42,7 +41,7 @@
     font-size: 28px;
     color: var(--color-dark-brown);
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 40px;
     text-transform: uppercase;
 }
 
@@ -53,35 +52,6 @@
     gap: 20px;
     align-items: center;
     justify-content: center;
-}
-
-.carousel-arrow-btn-left,
-.carousel-arrow-btn-right {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    width: 85px;
-    height: 85px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity var(--transition-speed) ease-in-out;
-    padding: 0;
-}
-
-.carousel-arrow-btn-left:hover,
-.carousel-arrow-btn-right:hover {
-    opacity: 0.7;
-}
-
-.carousel-arrow-btn-left::before {
-    content: "";
-    display: block;
-    width: 85px;
-    height: 85px;
-    border-top: 10px solid var(--color-brown);
-    border-left: 10px solid var(--color-brown);
-    transform: rotate(-45deg);
 }
 
 .goals__cards-container {
@@ -104,18 +74,14 @@
 
 .card.goal-card--side {
     padding: 25px;
-    height: 310px;
+    height: 350px;
     width: 310px;
-    transform: scale(0.9);
-    opacity: 0.7;
 }
 
 .card.goal-card--active {
     padding: 30px;
-    height: 380px;
+    height: 390px;
     width: 345px;
-    transform: scale(1);
-    opacity: 1;
 }
 
 .goal__card-title {
@@ -126,14 +92,8 @@
     margin-top: auto;
 }
 
-.carousel-arrow-btn-right::before {
-    content: "";
-    display: block;
-    width: 85px;
-    height: 85px;
-    border-top: 10px solid var(--color-brown);
-    border-right: 10px solid var(--color-brown);
-    transform: rotate(45deg);
+.card.goal-card--active .goal__card-title {
+    font-size: 16px;
 }
 
 @media (max-width: 480px) {
@@ -179,7 +139,6 @@
         height: 290px;
         width: 255px;
         transform: scale(1);
-        opacity: 1;
     }
 
     .goal__card-title {

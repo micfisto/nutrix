@@ -46,8 +46,8 @@
     --color-light-orange: #FC7F3E;
     --color-orange: #EA6520;
     --color-cream: #FFFFEB;
-    --color-brown: #A69D8F;
-    --color-brown-hover: #c5b4a0;
+    --color-brown: #A4937F;
+    --color-brown-hover: #AF9F8C;
     --color-dark-brown: #29231F;
     --color-dark-brown-hover: #4c3d33;
 
@@ -65,10 +65,6 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
 }
 
 html, body {
@@ -104,4 +100,17 @@ html, body {
 
 .error-message:last-child {
     margin-bottom: -15px;
+}
+
+.carousel-arrow-btn-left, .carousel-arrow-btn-right {
+    outline: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.carousel-arrow-btn-left:hover path, .carousel-arrow-btn-right:hover path {
+    fill: var(--color-brown-hover);
+    transition: all 0.3s ease-in-out;
+
 }

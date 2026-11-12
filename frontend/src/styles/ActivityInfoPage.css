@@ -1,1 +1,232 @@
 @import "Global.css";
+
+.activity-info-page {
+    background-color: var(--color-cream);
+}
+
+.activity-info-page__hero-section {
+    background-color: var(--color-dark-green);
+    align-items: center;
+    justify-content: center;
+}
+
+.activity-info-page__hero-wrapper {
+    min-height: calc(100dvh - 100px);
+    max-width: 1148px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.activity-info-page__hero-content {
+    max-width: 420px;
+    width: 100%;
+    margin-top: 415px;
+    text-align: justify;
+}
+
+.activity-info-page__hero-content h1 {
+    font-size: 28px;
+    color: var(--color-cream);
+    font-family: var(--font-logo), sans-serif;
+    line-height: 1;
+}
+
+.activity-info-page__hero-description {
+    color: var(--color-cream);
+    font-size: 14px;
+    font-family: var(--font-main-regular), sans-serif;
+    margin-top: 15px;
+}
+
+.main-page__hero-illustration {
+    width: 100%;
+    margin-top: 40px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.activity-info-page__cards-section {
+    align-items: center;
+    justify-content: center;
+    padding: 60px 0;
+}
+
+.activity-info-page__cards-carousel-wrapper {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.activity-info-page__cards-container {
+    width: 100%;
+    max-width: 1143px;
+    display: flex;
+    flex-direction: row;
+    box-sizing: border-box;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.card.activity-card--side {
+    padding: 25px;
+    height: 350px;
+    width: 310px;
+}
+
+.card.activity-card--active {
+    padding: 30px;
+    height: 390px;
+    width: 345px;
+}
+
+.activity-card__title {
+    font-family: var(--font-main-semibold), sans-serif;
+    font-size: 14px;
+    color: var(--color-cream);
+    text-align: center;
+}
+
+.activity-card--active .activity-card__title {
+    font-size: 16px;
+}
+
+.activity-card__illustration {
+
+}
+
+.activity-card__text {
+    font-family: var(--font-main-regular), sans-serif;
+    font-size: 10px;
+    color: var(--color-cream);
+    text-align: center;
+}
+
+.activity-card--active .activity-card__text {
+    font-size: 12px;
+}
+
+.activity-info-page__continue-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-dark-green);
+    padding: 45px 0;
+}
+
+.activity-info-page__continue-wrapper {
+    width: 100%;
+    max-width: 1143px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 20px 0;
+}
+
+.activity-info-page__continue-title {
+    font-size: 24px;
+    color: var(--color-cream);
+    font-family: var(--font-logo), sans-serif;
+    line-height: 1;
+}
+
+.activity-info-page__continue-description {
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    color: var(--color-cream);
+    font-size: 14px;
+    font-family: var(--font-main-regular), sans-serif;
+}
+
+.activity-info-page__continue-btn {
+    display: flex;
+    padding: 14px 25px;
+    border-radius: 50px;
+    justify-content: center;
+    align-items: center;
+    gap: 0 5px;
+    color: var(--color-cream);
+    font-family: var(--font-main-regular), sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    background: var(--color-orange);
+    transition: all var(--transition-speed) ease-in-out;
+    border: 1px solid var(--color-light-orange);
+}
+
+.activity-info-page__continue-btn:hover {
+    background-color: var(--color-light-orange);
+}
+
+.activity-info-page__continue-btn-icon {
+    fill: var(--color-cream);
+}
+
+@media (max-width: 480px) {
+
+    .main-page__goal-section {
+        padding: 0 20px;
+    }
+
+    .goals__carousel-wrapper {
+        max-width: 340px;
+    }
+
+    .goals__title {
+        font-size: 18px;
+    }
+
+    .goals__carousel {
+        gap: 10px;
+    }
+
+    .carousel-arrow-btn-left,
+    .carousel-arrow-btn-right {
+        display: none;
+    }
+
+    .goals__cards-container {
+        gap: 20px;
+    }
+
+    .card {
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        box-sizing: border-box;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .card.goal-card--active, .card.goal-card--side {
+        padding: 30px;
+        height: 290px;
+        width: 255px;
+        transform: scale(1);
+    }
+
+    .goal__card-title {
+        font-size: 14px;
+    }
+}

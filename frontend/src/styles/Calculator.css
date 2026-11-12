@@ -271,7 +271,7 @@
     background: none transparent;
     font-family: var(--font-main-regular), sans-serif;
     color: var(--color-dark-brown);
-    font-size: 12px;
+    font-size: 14px;
     cursor: pointer;
     margin-top: 5px;
     text-decoration: none;
@@ -291,15 +291,14 @@
     font-family: var(--font-main-regular), sans-serif;
     font-size: 14px;
     cursor: pointer;
-    border: none;
     background: var(--color-orange);
     transition: all var(--transition-speed) ease-in-out;
+    border: none;
 }
 
 .calculator__calculate-submit-btn:hover, .calculator__calculate-submit-btn .reset-btn:hover {
     background-color: var(--color-light-orange);
 }
-
 
 .calculator__result-card {
     padding: 40px 90px;

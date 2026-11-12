@@ -1,11 +1,11 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import Header from '../src/components/Header.jsx';
 import MainPage from './components/main/MainPage.jsx';
 import ActivityInfoPage from '../src/components/ActivityInfoPage.jsx';
 import AuthModal from '../src/components/auth/AuthModal.jsx';
 import Footer from '../src/components/Footer.jsx';
 import AboutPage from '../src/components/AboutPage.jsx'
-//import ProfilePage from '../src/components/ProfilePage.jsx';
+import ProfilePage from '../src/components/ProfilePage.jsx';
 
 export default function App() {
     const [currentRoute, setCurrentRoute] = useState('main');
@@ -26,12 +26,19 @@ export default function App() {
     }, [lang]);
 
     const [shouldScrollToCalc, setShouldScrollToCalc] = useState(false);
+
     const handlerNavigateToCalculator = () => {
         if (currentRoute !== 'main') {
             setCurrentRoute('main');
         }
         setShouldScrollToCalc(true);
-    }
+    };
+
+    const changeRoute = (route) => {
+        setCurrentRoute(route);
+        setShouldScrollToCalc(false);
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    };
 
     const handlerLogout = () => {
 
@@ -48,7 +55,7 @@ export default function App() {
                 lang={lang}
                 setLang={setLang}
                 currentRoute={currentRoute}
-                setCurrentRoute={setCurrentRoute}
+                setCurrentRoute={changeRoute}
                 isAuthPage={isAuthPage}
                 isLoggedIn={isLoggedIn}
                 onLogout={handlerLogout}
@@ -57,21 +64,19 @@ export default function App() {
                 {currentRoute === 'main' &&
                     <MainPage
                         lang={lang}
-                        setCurrentRoute={setCurrentRoute}
+                        setCurrentRoute={changeRoute}
                         isLoggedIn={isLoggedIn}
-                        shouldScrollToCalculator={setShouldScrollToCalc}
+                        shouldScrollToCalculator={shouldScrollToCalc}
                         resetScrollToCalc={() => setShouldScrollToCalc(false)}
                     />}
                 {currentRoute === 'auth' &&
-                    <AuthModal lang={lang} setCurrentRoute={setCurrentRoute} setIsLoggedIn={setIsLoggedIn}/>}
+                    <AuthModal lang={lang} setCurrentRoute={changeRoute} setIsLoggedIn={setIsLoggedIn}/>}
                 {currentRoute === 'activity-info' && <ActivityInfoPage
                     lang={lang}
-                    setCurrentRoute={setCurrentRoute}
+                    setCurrentRoute={changeRoute}
                     onNavigateToCalculator={handlerNavigateToCalculator}/>}
-                {currentRoute === 'about' && <AboutPage lang={lang} setCurrentRoute={setCurrentRoute}/>}
-                {/*
-                {currentRoute === 'profile' && <ProfilePage lang={lang} setCurrentRoute={setCurrentRoute}/>}
-                */}
+                {currentRoute === 'about' && <AboutPage lang={lang} setCurrentRoute={changeRoute}/>}
+                {currentRoute === 'profile' && <ProfilePage lang={lang} setCurrentRoute={changeRoute}/>}
             </main>
             <Footer lang={lang} setLang={setLang}/>
         </div>

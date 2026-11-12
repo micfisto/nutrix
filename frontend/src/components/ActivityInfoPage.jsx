@@ -1,7 +1,10 @@
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import {levels, activityInfoContent} from "../locales/activityInfoContent.js";
 import '../styles/ActivityInfoPage.css';
-import CircleArrowIcon from '../assets/icons/arrow_circle_right.svg?react'
+import CircleArrowIcon from '../assets/icons/arrow_circle_right.svg?react';
+import CarouselArrowBtnLeft from '../assets/icons/carousel_arrow_left.svg?react';
+import CarouselArrowBtnRight from '../assets/icons/carousel_arrow_right.svg?react';
+import {useSwipe} from "../hooks/useSwipe.js";
 
 export default function ActivityInfoPage({lang = 'ru', setCurrentRoute, onNavigateToCalculator}) {
     const content = activityInfoContent;
@@ -22,6 +25,9 @@ export default function ActivityInfoPage({lang = 'ru', setCurrentRoute, onNaviga
             setCurrentRoute('main');
     }
 
+    const swipeHandlers = useSwipe(handleNextCard, handlePrevCard);
+
+
     const prevIndex = (cardIndex - 1 + levels.length) % levels.length;
     const nextIndex = (cardIndex + 1) % levels.length;
 
@@ -33,29 +39,35 @@ export default function ActivityInfoPage({lang = 'ru', setCurrentRoute, onNaviga
 
     return (
         <div className='activity-info-page'>
-            <section className="activity-info-page__hero hero-section">
+            <section className="activity-info-page__hero-section">
                 <div className="activity-info-page__hero-wrapper">
+                    <div className="activity-info-page__hero-content">
+                        <h1 className="activity-info-page__hero-title">
+                            {content.heroContentTitle[lang].textBlock1}
+                            <br/>
+                            <span className="accent-text">{content.heroContentTitle[lang].textBlock2}</span>
+                        </h1>
+                        <p className="activity-info-page__hero-description">
+                            {content.heroContentDescription[lang]}
+                        </p>
+                    </div>
                     <div className="activity-info-page__illustration">
 
                     </div>
-                    <h2 className="activity-info-page__hero hero-title">
-                        {content.heroContentTitle[lang]}
-                    </h2>
-                    <p className="activity-info-page__hero hero description">
-                        {content.heroContentDescription[lang]}
-                    </p>
                 </div>
             </section>
             <section className="activity-info-page__cards-section">
                 <div className="activity-info-page__cards-carousel-wrapper">
-                    <button type="button" className="carousel-arrow-btn-left"
-                            onClick={handlePrevCard}>
-                    </button>
-                    <div className="activity-info-page__cards-container">
+                    <div className="activity-info-page__cards-container"
+                         {...swipeHandlers}>
+                        <button type="button" className="carousel-arrow-btn-left"
+                                onClick={handlePrevCard}>
+                            <CarouselArrowBtnLeft className="carousel-arrow-btn-left-icon"/>
+                        </button>
                         {visibleCard.map((card, index) => (
                             <div
                                 key={index}
-                                className={`activity-card ${card.modifier}`}
+                                className={`card ${card.modifier}`}
                                 style={{backgroundColor: card.bgColor}}
                                 onClick={() => setCardIndex(card.originalIndex)}
                             >
@@ -66,18 +78,20 @@ export default function ActivityInfoPage({lang = 'ru', setCurrentRoute, onNaviga
                                 <p className="activity-card__text">{card.text[lang]}</p>
                             </div>
                         ))}
+                        <button type="button" className="carousel-arrow-btn-right"
+                                onClick={handleNextCard}>
+                            <CarouselArrowBtnRight className="carousel-arrow-btn-right-icon"/>
+                        </button>
                     </div>
-                    <button type="button" className="carousel-arrow-btn-right"
-                            onClick={handleNextCard}>
-                    </button>
                 </div>
             </section>
             <section className="activity-info-page__continue-section">
                 <div className="activity-info-page__continue-wrapper">
                     <h2 className="activity-info-page__continue-title">
-                        {content.continueContentTitle[lang]}
+                        {content.continueContentTitle[lang].textBlock1} <span
+                        className="accent-text"> {content.continueContentTitle[lang].textBlock2}</span>
                     </h2>
-                    <p className="activity-info-page__continue-decription">
+                    <p className="activity-info-page__continue-description">
                         {content.continueContentDescription[lang]}
                     </p>
                     <button type="button" className="activity-info-page__continue-btn" onClick={handleContinueClick}>

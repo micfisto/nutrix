@@ -5,7 +5,8 @@ import ActivityInfoPage from '../src/components/ActivityInfoPage.jsx';
 import AuthModal from '../src/components/auth/AuthModal.jsx';
 import Footer from '../src/components/Footer.jsx';
 import AboutPage from '../src/components/AboutPage.jsx'
-import ProfilePage from '../src/components/ProfilePage.jsx';
+import UserProfilePage from './components/profile/UserProfilePage.jsx';
+import RecipePage from "./components/RecipePage.jsx";
 
 export default function App() {
     const [currentRoute, setCurrentRoute] = useState('main');
@@ -76,7 +77,13 @@ export default function App() {
                     setCurrentRoute={changeRoute}
                     onNavigateToCalculator={handlerNavigateToCalculator}/>}
                 {currentRoute === 'about' && <AboutPage lang={lang} setCurrentRoute={changeRoute}/>}
-                {currentRoute === 'profile' && <ProfilePage lang={lang} setCurrentRoute={changeRoute}/>}
+                {currentRoute === 'profile' && <UserProfilePage
+                    lang={lang}
+                    setCurrentRoute={changeRoute}
+                    isLoggedIn={isLoggedIn}
+                />}
+                {currentRoute === 'recipes' &&
+                    <RecipePage/>}
             </main>
             <Footer lang={lang} setLang={setLang}/>
         </div>

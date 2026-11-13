@@ -1,4 +1,4 @@
-export const aboutText = {
+export const aboutContent = {
     heroContentTitle: {
         ru: "Что такое Nutrix?",
         en: "What is Nutrix?"

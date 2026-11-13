@@ -1,9 +1,9 @@
 import React from "react";
-import {aboutText, infoBlocksDescriptions} from "../locales/aboutText.js";
+import {aboutContent, infoBlocksDescriptions} from "../locales/aboutContent.js";
 import CircleArrowIcon from "../assets/icons/arrow_circle_right.svg?react";
 
 export default function AboutPage({lang = 'ru', setCurrentRoute}) {
-    const content = aboutText;
+    const content = aboutContent;
     const blocks = infoBlocksDescriptions;
 
     const handleDiscoverClick = () => {

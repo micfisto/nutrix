@@ -119,6 +119,10 @@ export const translations = {
         ru: "Редактировать",
         en: "Edit"
     },
+    deleteAccountBtn: {
+        ru: "Удалить аккаунт",
+        en: "Delete account"
+    },
     savedSuccess: {
         ru: "Сохранено",
         en: "Saved"

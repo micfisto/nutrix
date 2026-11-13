@@ -1,0 +1,37 @@
+import {useState} from "react";
+
+export default function UserProfileFolder() {
+
+    const [activeTab, setActiveTab] = useState('meals');
+
+    const modifier = ["active", "hidden"];
+
+    return (
+        <div className="profile-page__folder-wrapper">
+            <div className={`folder__my-meal-plan ${activeTab === 'meals'? 'active' : 'hidden'}`}>
+                <button className="bookmark-plate-btn" type="button"
+                        onClick={() => {
+                            setActiveTab('meals')
+                        }}></button>
+                <div className="folder-data-container">
+                    <div className="my-meals-wrapper">
+                        <div className="folder-btn-group"></div>
+                    </div>
+                </div>
+            </div>
+            <div className={`folder__my-allergens ${activeTab === 'allergens' ? 'active' : 'hidden'}`}>
+                <button className="bookmark-plate-btn" type="button" onClick={() => {setActiveTab('allergens')}}></button>
+                <div className="folder-data-container">
+                    <div className="my-allergens-wrapper">
+                        <div className="user-selected-allergens">
+
+                        </div>
+                        <div className="user-available-allergens">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}

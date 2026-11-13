@@ -1,7 +1,17 @@
 import UserProfileBlock from "./UserProfileBlock.jsx";
 import UserProfileFolder from "./UserProfileFolder.jsx";
+import {translations} from "../../locales/translations.js";
+import "../../styles/useProfilePage/UserProfileBlock.css";
+import "../../styles/useProfilePage/UserProfileFolder.css";
+import "../../styles/useProfilePage/UserProfile.css";
 
-export default function ProfilePage({lang, setCurrentRoute}) {
+export default function UserProfilePage({lang, setCurrentRoute, isLoggedIn}) {
+    const t = translations;
+
+    const savedData = isLoggedIn ? JSON.parse(localStorage.getItem('userData') || '{}') : {};
+
+    // const handlerSaveUserData =
+
     return (
         <div className="profile-page">
             <div className="profile-page-wrapper">

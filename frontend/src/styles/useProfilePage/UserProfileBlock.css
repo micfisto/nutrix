@@ -1,2 +1,155 @@
 @import "../Global.css";
 
+.profile-page__user-profile-block {
+    width: 100%;
+    max-width: 418px;
+    height: 100%;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-brown);
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.profile-page__block-wrapper {
+    width: 100%;
+    max-width: 388px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-page__top-background-plate {
+    background-color: var(--color-brown);
+    width: 100%;
+    height: 135px;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.profile-page__user-photo {
+    z-index: 2;
+    border-radius: 50px;
+    height: 90px;
+    width: 90px;
+    background-color: var(--color-dark-brown);
+    border: 5px solid var(--color-cream);
+    margin-top: -45px;
+    margin-bottom: 20px
+}
+
+.user-content__user-data {
+    margin-bottom: 20px;
+    width: 100%;
+    gap: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-content__user-data-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+}
+
+.user-content__user-data-main input {
+    text-align: center;
+}
+
+.user-content__name, .user-content__email, .user-content__birth-date {
+    color: var(--color-dark-brown);
+    outline: none;
+    border: none;
+    text-decoration: none;
+    background-color: transparent;
+    width: 100%;
+}
+
+.user-content__name {
+    font-family: var(--font-main-semibold), sans-serif;
+    font-size: 16px;
+}
+
+.user-content__email, .user-content__birth-date {
+    font-family: var(--font-main-regular), sans-serif;
+    font-size: 14px;
+}
+
+.user-content__email::placeholder, .user-content__birth-date::placeholder {
+    color: var(--color-dark-brown);
+}
+
+.user-content__name:focus,
+.user-content__email:focus,
+.user-content__birth-date:focus {
+    text-decoration: underline;
+}
+
+.user-content__user-data-additional {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--color-brown);
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.additional-data-wrapper-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 120px 1px 120px 1px 120px;
+    align-items: center;
+    justify-content: center;
+}
+
+.data-block {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.user-content__gender-dropdown-container, .user-content__user-data-additional-input {
+    width: 100%;
+    border: none;
+    background-color: transparent;
+    outline: none;
+}
+
+.line {
+    height: 40px;
+    background-color: var(--color-brown);
+    width: 1px;
+}
+
+.edit-profile-btn, .delete-profile-btn {
+    width: 100%;
+    font-size: 12px;
+    font-family: var(--font-main-regular), sans-serif;
+    padding: 10px;
+    border-radius: 50px;
+}
+
+.edit-profile-btn {
+    color: var(--color-cream);
+    background-color: var(--color-brown);
+    border: 1px solid var(--color-brown);
+    margin-bottom: 10px;
+}
+
+.delete-profile-btn {
+    color: var(--color-red);
+    background: transparent;
+    border: 1px solid var(--color-red);
+}

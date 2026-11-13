@@ -11,7 +11,7 @@ import {
     validateHeight,
     validateWeight, validateAge
 } from "../../utils/validators.js";
-import '../../styles/Auth.css';
+import '../../styles/authPage/Auth.css';
 
 export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn}) {
     const [step, setStep] = useState('login');

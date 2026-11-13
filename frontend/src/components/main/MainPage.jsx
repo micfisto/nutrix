@@ -1,8 +1,8 @@
 import React, {useEffect, useRef, useState} from "react";
-import "../../styles/MainPage.css";
-import "../../styles/Calculator.css"
-import "../../styles/GoalSectionMein.css";
-import "../../styles/RationSelection.css";
+import "../../styles/mainPage/MainPage.css";
+import "../../styles/mainPage/Calculator.css"
+import "../../styles/mainPage/GoalSectionMain.css";
+import "../../styles/mainPage/RationSelection.css";
 import {translations} from "../../locales/translations.js";
 import {mainContent} from "../../locales/mainContent.js";
 import GoalCarousel from "./GoalCarousel.jsx";

@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from "react";
 import {levels, activityInfoContent} from "../locales/activityInfoContent.js";
-import '../styles/ActivityInfoPage.css';
+import '../styles/activityInfoPage/ActivityInfoPage.css';
 import CircleArrowIcon from '../assets/icons/arrow_circle_right.svg?react';
 import CarouselArrowBtnLeft from '../assets/icons/carousel_arrow_left.svg?react';
 import CarouselArrowBtnRight from '../assets/icons/carousel_arrow_right.svg?react';

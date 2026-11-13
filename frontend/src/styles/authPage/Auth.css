@@ -1,4 +1,4 @@
-@import "Global.css";
+@import "../Global.css";
 
 .auth-page {
     background-color: var(--color-dark-green);
@@ -277,7 +277,7 @@
     }
 
     .auth-page__form, .auth-page__form-register-step2 {
-        max-width: 340px;
+        max-width: 460px;
         width: 100%;
     }
 

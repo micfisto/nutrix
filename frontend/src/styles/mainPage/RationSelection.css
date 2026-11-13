@@ -1,5 +1,5 @@
-@import "Global.css";
-@import "MainPage.css";
+@import "../Global.css";
+@import "../mainPage/MainPage.css";
 
 .main-page__ration-selection-section {
     background-color: var(--color-brown);

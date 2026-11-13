@@ -1,4 +1,4 @@
-@import "Global.css";
+@import "../Global.css";
 
 .main-page__goal-section {
     background-color: var(--color-cream);
@@ -103,7 +103,7 @@
     }
 
     .goals__carousel-wrapper {
-        max-width: 340px;
+        max-width: 460px;
     }
 
     .goals__title {

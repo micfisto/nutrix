@@ -1,4 +1,4 @@
-@import "Global.css";
+@import "../Global.css";
 
 .activity-info-page {
     background-color: var(--color-cream);
@@ -183,50 +183,71 @@
 
 @media (max-width: 480px) {
 
-    .main-page__goal-section {
+    .activity-info-page__hero-section {
         padding: 0 20px;
     }
 
-    .goals__carousel-wrapper {
-        max-width: 340px;
+    .activity-info-page__hero-wrapper {
+        max-width: 460px;
     }
 
-    .goals__title {
-        font-size: 18px;
+    .activity-info-page__hero-content {
+        margin-top: 470px;
+        max-width: 460px;
+        width: 100%;
     }
 
-    .goals__carousel {
-        gap: 10px;
+    .activity-info-page__hero-content h1 {
+        font-size: 22px;
     }
 
-    .carousel-arrow-btn-left,
-    .carousel-arrow-btn-right {
-        display: none;
+    .activity-info-page__hero-description {
+        font-size: 12px;
     }
 
-    .goals__cards-container {
-        gap: 20px;
+    .activity-info-page__cards-section {
+        padding: 40px 0;
     }
 
-    .card {
-        border-radius: 20px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        align-items: center;
-        box-sizing: border-box;
-        cursor: pointer;
-        transition: all 0.3s ease-in-out;
-    }
-
-    .card.goal-card--active, .card.goal-card--side {
+    .card.activity-card--side, .card.activity-card--active {
         padding: 30px;
         height: 290px;
         width: 255px;
-        transform: scale(1);
+        flex-shrink: 0;
     }
 
-    .goal__card-title {
+    .card.activity-card--side, .card.activity-card--active .activity-card__title {
         font-size: 14px;
+    }
+
+    .activity-card__text, .card.activity-card--active .activity-card__text {
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .activity-info-page__continue-section {
+        padding: 30px 20px;
+    }
+
+    .activity-info-page__continue-wrapper {
+        max-width: 480px;
+    }
+
+    .activity-info-page__continue-title {
+        font-size: 20px;
+    }
+
+    .activity-info-page__continue-description {
+        font-size: 12px;
+    }
+
+    .activity-info-page__continue-btn {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    .activity-info-page__continue-btn-icon {
+        height: 16px;
+        width: 100%;
     }
 }

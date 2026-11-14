@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useState} from 'react';
 import Header from '../src/components/Header.jsx';
 import MainPage from './components/main/MainPage.jsx';
 import ActivityInfoPage from '../src/components/ActivityInfoPage.jsx';
@@ -84,6 +84,7 @@ export default function App() {
                 />}
                 {currentRoute === 'recipes' &&
                     <RecipePage/>}
+                {currentRoute === 'calculations-info'}
             </main>
             <Footer lang={lang} setLang={setLang}/>
         </div>

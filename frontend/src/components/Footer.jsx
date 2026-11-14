@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import "../styles/Footer.css";
+import "../styles/compoments/Footer.css";
 import TranslateIcon from "../assets/icons/translate.svg?react";
 import ArrowUpIcon from "../assets/icons/arrow_drop_up.svg?react";
 import ArrowDownIcon from "../assets/icons/arrow_drop_down.svg?react";

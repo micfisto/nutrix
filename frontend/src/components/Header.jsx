@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from "react";
 import {translations} from "../locales/translations.js";
-import "../styles/Header.css";
+import "../styles/compoments/Header.css";
 import LoginBtnIcon from "../assets/icons/login.svg?react";
 import LogoutBtnIcon from "../assets/icons/logout.svg?react";
 import ProfileBtnIcon from "../assets/icons/person.svg?react";
@@ -125,7 +125,7 @@ export default function Header({
                                         </button>
                                     </>
                                 ) : (
-                                    <button onClick={() => setCurrentRoute('auth')} className="header__mobile-menu-btn"
+                                    <button onClick={() => setCurrentRoute('auth')} className="header__mobile-auth-btn"
                                             aria-label={t.loginLabel[lang]}>
                                         <LoginBtnIcon className="header__mobile-menu-btn-icon"/>
                                     </button>

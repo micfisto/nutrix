@@ -1,5 +1,5 @@
 import React from 'react';
-import "../styles/RecipesPage.css";
+import "../styles/recipecPage/RecipesPage.css";
 
 export default function RecipePage(){
     return(

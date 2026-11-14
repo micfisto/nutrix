@@ -18,13 +18,16 @@ export default function UserProfilePage({lang, setCurrentRoute, isLoggedIn}) {
                 <section className="profile-page__user-profile-block">
                     <UserProfileBlock
                         lang={lang}
-                        setCurrentRoute={{setCurrentRoute}}
+                        setCurrentRoute={setCurrentRoute}
+                        t = {t}
                     />
                 </section>
                 <section className="profile-page__user-profile-folder">
                     <UserProfileFolder
                         lang={lang}
-                        setCurrentRoute={{setCurrentRoute}}/>
+                        setCurrentRoute={setCurrentRoute}
+                        t = {t}
+                    />
                 </section>
             </div>
         </div>

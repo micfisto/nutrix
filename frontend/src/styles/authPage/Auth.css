@@ -1,4 +1,4 @@
-@import "../Global.css";
+@import "../global/Global.css";
 
 .auth-page {
     background-color: var(--color-dark-green);
@@ -227,6 +227,7 @@
     border-radius: 50px;
     background: transparent;
     transition: all var(--transition-speed) ease-in-out;
+    text-align: center;
 }
 
 .auth-page__allergens-hint {
@@ -311,17 +312,17 @@
     }
 
     .auth-page__label {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .pill-btn {
         padding: 10px;
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .auth-page__input-step2,
     .auth-page__date-picker {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .auth-page__allergens-hint {
@@ -329,7 +330,7 @@
     }
 
     .auth-page__grid.auth-page__grid--inputs {
-        grid-template-columns: 1.5fr 1fr 1fr;
+        grid-template-columns: 2fr 1fr 1fr;
         gap: 0 6px;
     }
 }

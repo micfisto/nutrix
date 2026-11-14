@@ -1,4 +1,4 @@
-@import "../Global.css";
+@import "../global/Global.css";
 
 .profile-page__user-profile-folder {
     width: 100%;
@@ -31,9 +31,8 @@
     align-items: center;
     position: absolute;
     justify-self: left;
-    transition:
-            background-color 0.6s ease-out,
-            transform 0.4s ease-in-out;
+    transition: background-color 0.6s ease-out,
+    transform 0.4s ease-in-out;
 }
 
 .folder__my-meal-plan.active, .folder__my-allergens.active {
@@ -43,17 +42,17 @@
 
 .folder__my-meal-plan.hidden, .folder__my-allergens.hidden {
     z-index: 1;
-    transform: translateY(-5px) translateX(5px);
+    transform: translateY(-5px);
     pointer-events: none;
 }
 
 .folder__my-meal-plan.active .folder-data-container,
-.folder__my-allergens.active .folder-data-container{
+.folder__my-allergens.active .folder-data-container {
     background-color: var(--color-cream);
 }
 
 .folder__my-meal-plan.hidden .folder-data-container,
-.folder__my-allergens.hidden .folder-data-container{
+.folder__my-allergens.hidden .folder-data-container {
     background-color: var(--color-brown);
 }
 
@@ -100,12 +99,13 @@
     border-radius: 20px 20px 0 0;
     height: 40px;
     width: 200px;
-    font-size: 14px;
-    font-family: var(--font-main-regular), sans-serif;
+    font-size: 12px;
+    font-family: var(--font-main-semibold), sans-serif;
     color: var(--color-cream);
     outline: none;
     border: none;
     cursor: pointer;
+    text-transform: uppercase;
 }
 
 .folder-data-container {
@@ -113,4 +113,75 @@
     overflow-y: scroll;
     justify-content: space-between;
     align-items: center;
+}
+
+@media (max-width: 460px) {
+
+    .profile-page__user-profile-folder {
+        max-width: 460px;
+    }
+
+    .profile-page__folder-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .folder__my-meal-plan.active, .folder__my-allergens.active,
+    .folder__my-meal-plan.hidden, .folder__my-allergens.hidden {
+        max-width: 460px;
+        justify-self: center;
+        z-index: 1;
+        pointer-events: none;
+        position: relative;
+    }
+
+    .folder__my-meal-plan.active .folder-data-container,
+    .folder__my-allergens.active .folder-data-container,
+    .folder__my-meal-plan.hidden .folder-data-container,
+    .folder__my-allergens.hidden .folder-data-container {
+        background-color: var(--color-cream);
+        transition: none !important;
+    }
+
+    .folder__my-meal-plan.hidden .bookmark-plate-btn,
+    .folder__my-allergens.hidden .bookmark-plate-btn {
+        pointer-events: auto;
+    }
+
+    .folder__my-allergens .folder-data-container,
+    .folder__my-meal-plan .folder-data-container {
+        border: 1px solid var(--color-brown);
+        max-height: 426px;
+        height: 100%;
+        width: 100%;
+        border-radius: 0 0 20px 20px;
+        transition: none;
+    }
+
+    .folder__my-meal-plan .bookmark-plate-btn,
+    .folder__my-meal-plan .bookmark-plate-btn:hover {
+        background-color: var(--color-light-green);
+        align-self: center;
+    }
+
+    .folder__my-allergens .bookmark-plate-btn,
+    .folder__my-allergens .bookmark-plate-btn:hover {
+        background-color: var(--color-orange);
+        align-self: center;
+    }
+
+    .bookmark-plate-btn {
+        width: 100%;
+        font-size: 12px;
+        cursor: none;
+    }
+
+    .folder-data-container {
+        padding: 20px;
+        overflow-y: scroll;
+        justify-content: space-between;
+        align-items: center;
+    }
+
 }

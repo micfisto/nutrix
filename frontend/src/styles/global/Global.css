@@ -3,7 +3,7 @@
     font-family: 'DelaGothicOne';
     font-style: normal;
     font-weight: 400;
-    src: url('../assets/fonts/dela-gothic-one-v19-cyrillic_latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    src: url('../../assets/fonts/dela-gothic-one-v19-cyrillic_latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
 @font-face {
@@ -11,7 +11,7 @@
     font-family: 'MontserratLight';
     font-style: normal;
     font-weight: 300;
-    src: url('../assets/fonts/montserrat-v31-cyrillic_latin-300.woff2') format('woff2');
+    src: url('../../assets/fonts/montserrat-v31-cyrillic_latin-300.woff2') format('woff2');
 }
 
 @font-face {
@@ -19,7 +19,7 @@
     font-family: 'MontserratRegular';
     font-style: normal;
     font-weight: 400;
-    src: url('../assets/fonts/montserrat-v31-cyrillic_latin-regular.woff2') format('woff2');
+    src: url('../../assets/fonts/montserrat-v31-cyrillic_latin-regular.woff2') format('woff2');
 }
 
 @font-face {
@@ -27,7 +27,7 @@
     font-family: 'MontserratSemiBold';
     font-style: normal;
     font-weight: 600;
-    src: url('../assets/fonts/montserrat-v31-cyrillic_latin-600.woff2') format('woff2');
+    src: url('../../assets/fonts/montserrat-v31-cyrillic_latin-600.woff2') format('woff2');
 }
 
 @font-face {
@@ -35,7 +35,7 @@
     font-family: 'MontserratBold';
     font-style: normal;
     font-weight: 700;
-    src: url('../assets/fonts/montserrat-v31-cyrillic_latin-700.woff2') format('woff2');
+    src: url('../../assets/fonts/montserrat-v31-cyrillic_latin-700.woff2') format('woff2');
 }
 
 
@@ -44,11 +44,12 @@
     --color-light-green: #5B893C;
     --color-light-green-hover: #679c44;
     --color-red: #C94B3D;
+    --color-red-hover: #d35041;
     --color-light-orange: #FC7F3E;
     --color-orange: #EA6520;
     --color-cream: #FFFFEB;
     --color-brown: #A4937F;
-    --color-brown-hover: #AF9F8C;
+    --color-brown-hover: #b5a591;
     --color-dark-brown: #29231F;
     --color-dark-brown-hover: #4c3d33;
 
@@ -113,5 +114,4 @@ html, body {
 .carousel-arrow-btn-left:hover path, .carousel-arrow-btn-right:hover path {
     fill: var(--color-brown-hover);
     transition: all 0.3s ease-in-out;
-
 }

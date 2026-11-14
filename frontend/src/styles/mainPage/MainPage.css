@@ -1,4 +1,4 @@
-@import "../Global.css";
+@import "../global/Global.css";
 
 .main-page {
     background-color: var(--color-cream);
@@ -67,6 +67,7 @@
     font-size: 14px;
     font-family: var(--font-main-regular), sans-serif;
     margin-top: 15px;
+    text-align: justify;
 }
 
 .main-page__hero-illustration {
@@ -116,14 +117,14 @@
         font-family: var(--font-logo), sans-serif;
     }
 
-    .accent-text {
+    .main-page__hero-content h1 .accent-text{
         display: block;
-        color: var(--color-orange);
+        line-height: 1;
     }
 
     .main-page__hero-description {
         color: var(--color-cream);
-        font-size: 14px;
+        font-size: 13px;
         font-family: var(--font-main-regular), sans-serif;
         margin-top: 15px;
     }

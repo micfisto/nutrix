@@ -1,4 +1,4 @@
-@import "../Global.css";
+@import "../global/Global.css";
 
 .activity-info-page {
     background-color: var(--color-cream);
@@ -192,7 +192,7 @@
     }
 
     .activity-info-page__hero-content {
-        margin-top: 470px;
+        margin-top: 450px;
         max-width: 460px;
         width: 100%;
     }
@@ -202,7 +202,7 @@
     }
 
     .activity-info-page__hero-description {
-        font-size: 12px;
+        font-size: 13px;
     }
 
     .activity-info-page__cards-section {
@@ -238,7 +238,7 @@
     }
 
     .activity-info-page__continue-description {
-        font-size: 12px;
+        font-size: 13px;
     }
 
     .activity-info-page__continue-btn {

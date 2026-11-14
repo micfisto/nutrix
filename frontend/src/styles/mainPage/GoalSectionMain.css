@@ -1,4 +1,4 @@
-@import "../Global.css";
+@import "../global/Global.css";
 
 .main-page__goal-section {
     background-color: var(--color-cream);
@@ -141,7 +141,7 @@
         transform: scale(1);
     }
 
-    .goal__card-title {
+    .card.goal-card--active .goal__card-title, .card.goal-card--side .goal__card-title {
         font-size: 14px;
     }
 }

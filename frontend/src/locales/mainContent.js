@@ -1,7 +1,7 @@
 export const mainContent = {
     heroContentTitle: {
-        ru: {textBlock1:"Твой персональный гид", textBlock2: "по здоровому питанию и балансу"},
-        en: {textBlock1:"Your personal guide", textBlock2: "to healthy eating and balance"}
+        ru: {textBlock1:"Твой персональный гид", textBlock2: "по здоровому питанию", textBlock3: "и балансу"},
+        en: {textBlock1:"Your personal guide", textBlock2: "to healthy eating", textBlock3: "and balance"}
     },
     heroContentDescription: {
         ru: "Достигай целей легко: рассчитай точную норму калорий, выбери идеальную стратегию питания и управляй своим рационом в несколько кликов.",

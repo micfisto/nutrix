@@ -1,7 +1,7 @@
 export const aboutContent = {
     heroContentTitle: {
-        ru: "Что такое Nutrix?",
-        en: "What is Nutrix?"
+        ru: {textBlock1: "Что такое ", textBlock2: "Nutrix?"},
+        en: {textBlock1: "What is ", textBlock2: "Nutrix?"}
     },
     heroContentDescription: {
         ru: "Здесь нет строгих запретов и голодовок. Только точные цифры, наука и комфортный подход к питанию, который подстраивается под твой ритм жизни.",

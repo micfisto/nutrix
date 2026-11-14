@@ -1,0 +1,208 @@
+@import "../global/Global.css";
+
+.about-page {
+    background-color: var(--color-cream);
+}
+
+.about-page__hero-section {
+    min-height: calc(100vh - 100px);
+    width: 100%;
+    margin: 0 auto;
+    background-color: var(--color-dark-green);
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+
+.about-page__hero-wrapper {
+    max-width: 1143px;
+    width: 100%;
+}
+
+.about-page__hero-content {
+    margin-top: 275px;
+    gap: 20px;
+    max-width: 355px;
+    width: 100%;
+}
+
+.about-page__discover-btn {
+    display: flex;
+    flex-direction: row;
+    padding: 15px;
+    border-radius: 50px;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-cream);
+    font-family: var(--font-main-regular), sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    background: var(--color-orange);
+    transition: all var(--transition-speed) ease-in-out;
+    border: 1px solid var(--color-light-orange);
+}
+
+.about-page__discover-btn:hover {
+    background-color: var(--color-light-orange);
+}
+
+.about-page__discover-btn-icon {
+    fill: var(--color-cream);
+    height: 20px;
+}
+
+.about-page__hero-wrapper h1 {
+    font-family: var(--font-logo), sans-serif;
+    color: var(--color-cream);
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about-page__hero-wrapper p {
+    text-align: justify;
+    font-size: 14px;
+    font-family: var(--font-main-regular), sans-serif;
+    color: var(--color-cream);
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.about-page__about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(2, 1fr);
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-page__about-section h3,
+.about-page__about-section p {
+    color: var(--color-cream);
+    max-width: 280px;
+    width: 100%;
+    text-align: center;
+}
+
+.about-page__about-section h3 {
+    font-family: var(--font-main-semibold), sans-serif;
+    font-size: 14px;
+}
+
+.about-page__about-section p {
+    font-family: var(--font-main-regular), sans-serif;
+    font-size: 12px;
+}
+
+.about-page__info-block-light, .about-page__info-block-dark {
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.about-page__info-block-light {
+    background-color: var(--color-light-green);
+}
+
+.about-page__info-block-dark {
+    background-color: var(--color-dark-green);
+}
+
+.illustration {
+    height: 200px;
+    max-width: 200px;
+    width: 100%;
+    background-color: var(--color-cream);
+    opacity: 0.2;
+}
+
+@media (max-width: 480px) {
+
+    .about-page__hero-section {
+        padding: 0 20px;
+    }
+
+    .about-page__hero-wrapper {
+        max-width: 460px;
+        width: 100%;
+    }
+
+    .about-page__hero-content {
+        margin-top: 370px;
+        gap: 20px;
+    }
+
+    .about-page__discover-btn {
+        font-size: 13px;
+    }
+
+    .about-page__discover-btn-icon {
+        height: 18px;
+    }
+
+    .about-page__hero-wrapper h1{
+        font-size: 24px;
+    }
+
+    .about-page__hero-wrapper p {
+        font-size: 13px;
+    }
+
+    .about-page__about-section {
+        display: grid;
+
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, 1fr);
+    }
+
+    .about-page__about-section > *:nth-child(3){
+        order: 4;
+    }
+
+    .about-page__about-section > *:nth-child(4){
+        order: 3;
+    }
+
+    .about-page__about-section h3,
+    .about-page__about-section p {
+        color: var(--color-cream);
+        max-width: 280px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .about-page__about-section h3 {
+        font-family: var(--font-main-semibold), sans-serif;
+        font-size: 14px;
+    }
+
+    .about-page__about-section p {
+        font-family: var(--font-main-regular), sans-serif;
+        font-size: 12px;
+    }
+
+    .about-page__info-block-light, .about-page__info-block-dark {
+        padding: 50px 20px;
+    }
+
+    .about-page__info-block-light {
+        background-color: var(--color-light-green);
+    }
+
+    .about-page__info-block-dark {
+        background-color: var(--color-dark-green);
+    }
+
+    .illustration {
+        height: 200px;
+        max-width: 200px;
+        width: 100%;
+        background-color: var(--color-cream);
+        opacity: 0.2;
+    }
+}

@@ -135,6 +135,17 @@ export const translations = {
         ru: "Выберите аллергены",
         en: "Select allergens"
     },
+
+    myMealPlans: {
+        ru: "Мои планы",
+        en: "My meal plans"
+    },
+
+    myAllergens: {
+        ru: "Мои аллергены",
+        en: "My allergens"
+    },
+
     allergensHint: {
         ru: "Больше вариантов можно настроить в профиле",
         en: "More options can be configured in the profile"
@@ -197,7 +208,6 @@ export const translations = {
         ru: "РАССЧИТАТЬ ЗАНОВО",
         en: "RECALCULATE"
     },
-    //Mobile content
     menuLabel: {
         ru: "Меню",
         en: "Menu"

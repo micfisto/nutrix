@@ -200,6 +200,15 @@ export const translations = {
         ru: "ТВОЯ СУТОЧНАЯ НОРМА",
         en: "YOUR DAILY CALORIE ALLOWANCE"
     },
+    summaryDailyCalorieTitle: {
+        ru: "Твоя суточная норма с учетом цели",
+        en: "Your daily calorie target based on your goal"
+    },
+
+    summaryWeekCalorieTitle: {
+        ru: "Недельная норма с учетом цели",
+        en: "Weekly calorie target"
+    },
     kcal: {
         ru: "ККАЛ",
         en: "KCAL"

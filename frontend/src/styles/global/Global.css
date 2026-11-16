@@ -1,9 +1,9 @@
 @font-face {
-    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-display: swap;
     font-family: 'DelaGothicOne';
     font-style: normal;
     font-weight: 400;
-    src: url('../../assets/fonts/dela-gothic-one-v19-cyrillic_latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    src: url('../../assets/fonts/dela-gothic-one-v19-cyrillic_latin-regular.woff2') format('woff2');
 }
 
 @font-face {
@@ -41,6 +41,7 @@
 
 :root {
     --color-dark-green: #224B2B;
+    --color-dark-green-hover: #2F663B;
     --color-light-green: #5B893C;
     --color-light-green-hover: #679c44;
     --color-red: #C94B3D;

@@ -34,22 +34,22 @@ export default function AboutPage({lang = 'ru', setCurrentRoute}) {
                 </div>
             </section>
             <section className="about-page__about-section">
-                <div className="about-page__info-block-light">
+                <div className="about-page__info-block-dark">
                     <div className="illustration"></div>
                     <h3>{blocks.block1.title[lang]}</h3>
                     <p>{blocks.block1.text[lang]}</p>
                 </div>
-                <div className="about-page__info-block-dark">
+                <div className="about-page__info-block-light">
                     <div className="illustration"></div>
                     <h3>{blocks.block2.title[lang]}</h3>
                     <p>{blocks.block2.text[lang]}</p>
                 </div>
-                <div className="about-page__info-block-dark">
+                <div className="about-page__info-block-light">
                     <div className="illustration"></div>
                     <h3>{blocks.block3.title[lang]}</h3>
                     <p>{blocks.block3.text[lang]}</p>
                 </div>
-                <div className="about-page__info-block-light">
+                <div className="about-page__info-block-dark">
                     <div className="illustration"></div>
                     <h3>{blocks.block4.title[lang]}</h3>
                     <p>{blocks.block4.text[lang]}</p>

@@ -1,7 +1,7 @@
 @import "../global/Global.css";
 @import "../mainPage/MainPage.css";
 
-.main-page__ration-selection-section {
+.main-page__meal-builder-section {
     background-color: var(--color-brown);
     height: 200px;
     width: 100%;

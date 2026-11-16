@@ -7,6 +7,9 @@ import {translations} from "../../locales/translations.js";
 import {mainContent} from "../../locales/mainContent.js";
 import GoalCarousel from "./GoalCarousel.jsx";
 import CaloriesCalculator from "./CaloriesCalculator.jsx";
+import CalculationSummary from "./CalculationSummary.jsx";
+import MealBuilder from "./MealBuilder.jsx";
+import {goals} from "../../constants/GoalType.js";
 
 export default function MainPage({
                                      lang = 'ru',
@@ -30,13 +33,20 @@ export default function MainPage({
 
     const savedData = isLoggedIn ? JSON.parse(localStorage.getItem('userData') || '{}') : {};
 
+    const [baseCalories, setBaseCalories] = useState(savedData.baseCalories || 0)
     const [goalIndex, setGoalIndex] = useState(savedData.goalIndex || 1);
+
+    const currentGoal = goals[goalIndex];
+    const finalDailyCalories = baseCalories ? Math.round(baseCalories * currentGoal.factor) : 0;
+    const finalWeekCalories = finalDailyCalories ? finalDailyCalories * 7 : 0;
+
 
     const handlerSaveUserData = (calcData) => {
         if (isLoggedIn) {
             const dataToSave = {
                 ...calcData,
-                goalIndex
+                goalIndex,
+                baseCalories
             };
             localStorage.setItem('userData', JSON.stringify(dataToSave));
         }
@@ -70,12 +80,28 @@ export default function MainPage({
                     savedData={savedData}
                     setCurrentRoute={setCurrentRoute}
                     onSaveUserData={handlerSaveUserData}
+                    onCalculate={(result) => setBaseCalories(result)}
                 />
             </section>
             <section className="main-page__goal-section">
                 <GoalCarousel goalIndex={goalIndex} setGoalIndex={setGoalIndex} lang={lang}/>
             </section>
-            <section className="main-page__ration-selection-section">
+            <section className="calculation-summary__section">
+                <CalculationSummary
+                    lang={lang}
+                    content={content}
+                    t={t}
+                    finalDailyCalories={finalDailyCalories}
+                    finalWeekCalories={finalWeekCalories}
+                    setCurrentRoute={setCurrentRoute}
+                />
+            </section>
+            <section className="main-page__meal-builder-section">
+                <MealBuilder
+                    lang={lang}
+                    content={content}
+                    t={t}
+                    finalWeekCalories={finalWeekCalories}/>
             </section>
         </div>
     );

@@ -11,7 +11,8 @@ export default function CaloriesCalculator({
                                                content,
                                                savedData = {},
                                                setCurrentRoute,
-                                               onSaveUserData
+                                               onSaveUserData,
+                                               onCalculate
                                            }) {
     const initialAge = savedData.birthDate ? calculateAge(savedData.birthDate) : (Number(savedData.age) || "");
 
@@ -49,8 +50,11 @@ export default function CaloriesCalculator({
         if (onSaveUserData) {
             onSaveUserData({
                 gender, age, height, weight, activityLevel: currentlyActivity.value
-            })
+            });
         }
+
+        if (onCalculate)
+            onCalculate(result);
     };
 
     const handleResetCalculation = () => {

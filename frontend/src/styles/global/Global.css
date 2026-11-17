@@ -40,6 +40,8 @@
 
 
 :root {
+    --color-blue: #435A86;
+    --color-blue-hover: #506B9E;
     --color-dark-green: #224B2B;
     --color-dark-green-hover: #2F663B;
     --color-light-green: #5B893C;

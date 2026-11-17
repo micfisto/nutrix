@@ -34,5 +34,50 @@ export const mainContent = {
     rationSelectionTitle: {
         ru: "СОБЕРИ РАЦИОН",
         en: "COLLECT THE RATION"
+    },
+    rationBuilderDescription: {
+        ru: "Пара штрихов — и Nutrix настроит рацион так, чтобы тебе было максимально комфортно достигать цели",
+        en: ""
+    },
+    rationBuilderCheckBoxes: {
+        breakfast: {ru: "завтрак", en: "breakfast"},
+        lunch: {ru: "обед", en: "lunch"},
+        dinner: {ru: "ужин", en: "dinner"},
+        snack: {ru: "перекус", en: "snack"},
+        numbersOfSnack: {ru: "Количество перекусов", en: "The number of snacks"},
+        cookingForFewDay: {ru: "Готовлю на несколько дней", en: "I'm cooking for a few days"}
+    },
+    selectMenuBtn: {
+        ru: "Подобрать меню",
+        en: "Select a menu"
+    },
+    daysOfWeek: {
+        monday: {ru: "понедельник", en: "monday"},
+        tuesday: {ru: "вторник", en: "tuesday"},
+        wednesday: {ru: "среда", en: "wednesday"},
+        thursday: {ru: "четверг", en: "thursday"},
+        friday: {ru: "пятница", en: "friday"},
+        saturday: {ru: "суббота", en: "saturday"},
+        sunday: {ru: "воскресенье", en: "sunday"}
+    },
+    ingredients: {
+        ru: "Ингредиенты",
+        en: "Ingredients"
+    },
+    total: {
+        ru: "Всего",
+        en: "Total"
+    },
+    downloadBtn: {
+        ru: "Скачать",
+        en: "Download"
+    },
+    saveBtn: {
+        ru: "Сохранить",
+        en: "Save"
+    },
+    weeklyNorm: {
+        ru: "% от недельной нормы",
+        en: "% of the weekly norm"
     }
 };

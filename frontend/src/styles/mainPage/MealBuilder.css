@@ -1,0 +1,258 @@
+@import "../global/Global.css";
+
+.main-page__meal-builder-section {
+    background-color: var(--color-cream);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.meal-builder__wrapper {
+    width: 100%;
+    max-width: 1148px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    box-sizing: border-box;
+}
+
+.meal-builder__title {
+    font-family: var(--font-logo), sans-serif;
+    font-size: 28px;
+    color: var(--color-dark-brown);
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.meal-builder__settings {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.meal-builder__settings_description {
+    text-align: center;
+    font-size: 16px;
+    font-family: var(--font-main-regular), sans-serif;
+    text-transform: uppercase;
+    max-width: 565px;
+    margin-bottom: 40px;
+}
+
+.meal-builder__setting-checkboxes {
+    max-width: 1148px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto auto auto auto auto;
+    margin-bottom: 20px;
+    gap: 20px;
+}
+
+.meal-builder__checkbox-block, .meal-builder__snacks-count-container {
+    gap: 5px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.meal-builder__label, .meal-builder__label-snacks {
+    font-family: var(--font-main-semibold), sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.meal-builder__label {
+    cursor: pointer;
+}
+
+.meal-builder__native-checkbox {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.meal-builder__checkbox {
+    height: 20px;
+    width: 20px;
+    background-color: transparent;
+    border: 1px solid var(--color-brown);
+    border-radius: 5px;
+    display: inline-block;
+    position: relative;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.meal-builder__checkbox::after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 6px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid var(--color-dark-brown);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.meal-builder__native-checkbox:checked + .meal-builder__checkbox::after {
+    display: block;
+}
+
+.meal-builder__snacks-input {
+    height: 20px;
+    padding: 5px;
+    background-color: transparent;
+    border: 1px solid var(--color-brown);
+    border-radius: 5px;
+    display: inline-block;
+    position: relative;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-main-semibold), sans-serif;
+    font-size: 12px;
+}
+
+.meal-builder__submit-btn, .meal-builder__save-btn {
+    width: 100%;
+    padding: 14px 25px;
+    border-radius: 50px;
+    text-align: center;
+    color: var(--color-light-green);
+    font-family: var(--font-main-semibold), sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    background: var(--color-cream);
+    transition: all var(--transition-speed) ease-in-out;
+    border: 1px solid var(--color-light-green);
+    text-transform: uppercase;
+}
+
+.meal-builder__submit-btn {
+    max-width: 275px;
+    margin-bottom: 40px;
+}
+
+.meal-builder__submit-btn:hover, .meal-builder__save-btn:hover {
+    background-color: var(--color-light-green);
+    color: var(--color-cream);
+}
+
+.meal-builder__builder-section {
+    max-width: 1148px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.meal-builder__day-of-week {
+    width: 100%;
+    border-radius: 50px;
+    height: 50px;
+    border: 1px solid var(--color-brown);
+    padding: 10px;
+    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.meal-builder__day-btn {
+    height: 100%;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    font-family: var(--font-main-semibold), sans-serif;
+    color: var(--color-cream);
+    background-color: var(--color-brown);
+    text-transform: uppercase;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+.meal-builder__day-btn.active {
+    background-color: var(--color-dark-brown);
+}
+
+.meal-builder__meal-day-plan-container {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+}
+
+.meal-builder__meal-day-plan-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.meal-builder__add-btn {
+    border-radius: 20px;
+    border: 1px solid var(--color-brown);
+    width: 272px;
+    height: 387px;
+    background-color: var(--color-cream);
+    cursor: pointer;
+}
+
+.meal-builder__ingredients-wrapper {
+    width: 100%;
+    max-width: 1148px;
+    margin-bottom: 40px;
+}
+
+.meal-builder__ingredients-title-plate {
+    background-color: var(--color-brown);
+    border: 1px solid var(--color-brown);
+    border-radius: 20px 20px 0 0;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.meal-builder__ingredients-title {
+    color: var(--color-cream);
+    font-family: var(--font-main-semibold), sans-serif;
+    font-size: 14px;
+}
+
+.meal-builder__ingredients-container {
+    border-radius: 0 0 20px 20px;
+    padding: 20px;
+    border: 1px solid var(--color-brown);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+}
+
+.meal-builder__meal-progress-bar-wrapper {
+    width: 100%;
+    border: 1px solid var(--color-brown);
+    background-color: var(--color-cream);
+    border-radius: 50px;
+    height: 50px;
+    margin-bottom: 40px;
+    padding: 5px;
+}

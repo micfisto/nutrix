@@ -2,7 +2,8 @@ import React, {useEffect, useRef, useState} from "react";
 import "../../styles/mainPage/MainPage.css";
 import "../../styles/mainPage/Calculator.css"
 import "../../styles/mainPage/GoalSectionMain.css";
-import "../../styles/mainPage/RationSelection.css";
+import "../../styles/mainPage/CalculationSummary.css";
+import "../../styles/mainPage/MealBuilder.css";
 import {translations} from "../../locales/translations.js";
 import {mainContent} from "../../locales/mainContent.js";
 import GoalCarousel from "./GoalCarousel.jsx";
@@ -86,7 +87,7 @@ export default function MainPage({
             <section className="main-page__goal-section">
                 <GoalCarousel goalIndex={goalIndex} setGoalIndex={setGoalIndex} lang={lang}/>
             </section>
-            <section className="calculation-summary__section">
+            <section className="main-page__calculation-summary-section">
                 <CalculationSummary
                     lang={lang}
                     content={content}
@@ -101,7 +102,10 @@ export default function MainPage({
                     lang={lang}
                     content={content}
                     t={t}
-                    finalWeekCalories={finalWeekCalories}/>
+                    finalWeekCalories={finalWeekCalories}
+                    currentGoal={currentGoal}
+                    savedData={savedData}
+                />
             </section>
         </div>
     );

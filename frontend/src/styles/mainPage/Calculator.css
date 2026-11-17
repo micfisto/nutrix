@@ -1,5 +1,4 @@
 @import "../global/Global.css";
-@import "../mainPage/MainPage.css";
 
 .main-page__calculator-section {
     background-color: var(--color-light-green);
@@ -9,8 +8,7 @@
     align-items: center;
     justify-content: center;
     position: relative;
-    padding-bottom: 35px;
-    z-index: 3;
+    z-index: 5;
 }
 
 .main-page__calculator-section::after {
@@ -33,7 +31,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 60px 20px;
+    padding: 80px 20px;
     box-sizing: border-box;
 }
 

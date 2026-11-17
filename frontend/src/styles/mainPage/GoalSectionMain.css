@@ -8,8 +8,7 @@
     align-items: center;
     justify-content: center;
     position: relative;
-    padding-bottom: 35px;
-    z-index: 2;
+    z-index: 4;
 }
 
 .main-page__goal-section::after {
@@ -22,12 +21,12 @@
     height: 35px;
     background-color: var(--color-cream);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
-    z-index: 15;
+    z-index: 14;
 }
 
 .goals__carousel-wrapper {
     width: 100%;
-    max-width: 1143px;
+    max-width: 1148px;
     display: flex;
     flex-direction: column;
     align-items: center;

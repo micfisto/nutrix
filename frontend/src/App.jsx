@@ -84,7 +84,7 @@ export default function App() {
                 />}
                 {currentRoute === 'recipes' &&
                     <RecipePage/>}
-                {currentRoute === 'calculations-info'}
+                {currentRoute === 'calculate-info'}
             </main>
             <Footer lang={lang} setLang={setLang}/>
         </div>

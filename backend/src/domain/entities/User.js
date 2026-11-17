@@ -2,7 +2,6 @@ import {UserRole} from "../enums/UserRole.js";
 import {UserStatus} from "../enums/UserStatus.js";
 import {DomainError} from "../errors/DomainError.js";
 import {UserErrors} from "../errors/UserErrors.js";
-import validator from 'validator';
 
 export class User {
     #id;

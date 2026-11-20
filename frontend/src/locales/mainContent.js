@@ -37,7 +37,7 @@ export const mainContent = {
     },
     rationBuilderDescription: {
         ru: "Пара штрихов — и Nutrix настроит рацион так, чтобы тебе было максимально комфортно достигать цели",
-        en: ""
+        en: "A few touches — and Nutrix will tailor your meal plan so you can reach your goal comfortably"
     },
     rationBuilderCheckBoxes: {
         breakfast: {ru: "завтрак", en: "breakfast"},
@@ -60,6 +60,12 @@ export const mainContent = {
         saturday: {ru: "суббота", en: "saturday"},
         sunday: {ru: "воскресенье", en: "sunday"}
     },
+    mealTags:{
+        breakfast: {ru: "завтрак", en: "breakfast"},
+        lunch: {ru: "обед", en: "lunch"},
+        dinner: {ru: "ужин", en: "dinner"},
+        snack: {ru: "перекус", en: "snack"},
+    },
     ingredients: {
         ru: "Ингредиенты",
         en: "Ingredients"
@@ -79,5 +85,48 @@ export const mainContent = {
     weeklyNorm: {
         ru: "% от недельной нормы",
         en: "% of the weekly norm"
+    },
+    nutrients: {
+        kcal: {ru: "ккал", en: "kcal"},
+        proteins: {ru: "белки", en: "proteins"},
+        fats: {ru: "жиры", en: "fats"},
+        carbs: {ru: "углеводы", en: "carbs"}
+    },
+    noMeals: {
+        ru: "Нет блюд",
+        en: "No meals"
+    },
+    repeatMealTitle: {
+        ru: "Рецепт повторяется в рационе",
+        en: "Recipe is repeated in the meal plan"
+    },
+    replaceMealTitle: {
+        ru: "Заменить рецепт",
+        en: "Replace recipe"
+    },
+    deleteMealTitle: {
+        ru: "Удалить приём пищи",
+        en: "Delete meal"
+    },
+    weeklyTotalLabel: {
+        ru: "Всего за неделю",
+        en: "Weekly total"
+    },
+    dailyAverageLabel: {
+        ru: "Среднее в сутки",
+        en: "Daily average"
+    },
+    loadingPlan: {
+        ru: "Подбираем план ... ",
+        en: "Selecting a plan ... "
+    },
+    noCalculatedCaloriesError: {
+        ru: "Сначала рассчитайте норму калорий в калькуляторе",
+        en: "Please calculate your calorie intake in the calculator first"
+    },
+    ingredientUnits: {
+        gram: {ru: "г", en: "g"},
+        milliliter: {ru: "мл", en: "ml"},
+        piece: {ru: "шт", en: "pcs"}
     }
 };

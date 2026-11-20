@@ -74,20 +74,24 @@ export default function App() {
                         setCurrentRoute={changeRoute}
                         isLoggedIn={isLoggedIn}
                         shouldScrollToCalculator={shouldScrollToCalc}
+                        onNavigateToCalculator={handlerNavigateToCalculator}
                         resetScrollToCalc={() => setShouldScrollToCalc(false)}
                     />}
                 {currentRoute === 'auth' &&
                     <AuthModal lang={lang} setCurrentRoute={changeRoute} setIsLoggedIn={setIsLoggedIn}/>}
-                {currentRoute === 'activity-info' && <ActivityInfoPage
-                    lang={lang}
-                    setCurrentRoute={changeRoute}
-                    onNavigateToCalculator={handlerNavigateToCalculator}/>}
-                {currentRoute === 'about' && <AboutPage lang={lang} setCurrentRoute={changeRoute}/>}
-                {currentRoute === 'profile' && <UserProfilePage
-                    lang={lang}
-                    setCurrentRoute={changeRoute}
-                    isLoggedIn={isLoggedIn}
-                />}
+                {currentRoute === 'activity-info' &&
+                    <ActivityInfoPage
+                        lang={lang}
+                        setCurrentRoute={changeRoute}
+                        onNavigateToCalculator={handlerNavigateToCalculator}/>}
+                {currentRoute === 'about'
+                    && <AboutPage lang={lang} setCurrentRoute={changeRoute}/>}
+                {currentRoute === 'profile' &&
+                    <UserProfilePage
+                        lang={lang}
+                        setCurrentRoute={changeRoute}
+                        isLoggedIn={isLoggedIn}
+                    />}
                 {currentRoute === 'recipes' &&
                     <RecipePage/>}
                 {currentRoute === 'calculate-info'}

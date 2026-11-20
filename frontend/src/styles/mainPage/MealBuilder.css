@@ -126,29 +126,22 @@
     font-size: 12px;
 }
 
-.meal-builder__submit-btn, .meal-builder__save-btn {
+.meal-builder__submit-btn, .meal-builder__save-btn, .meal-builder__pdf-btn {
     width: 100%;
     padding: 14px 25px;
     border-radius: 50px;
     text-align: center;
-    color: var(--color-light-green);
     font-family: var(--font-main-semibold), sans-serif;
     font-size: 14px;
     cursor: pointer;
-    background: var(--color-cream);
     transition: all var(--transition-speed) ease-in-out;
-    border: 1px solid var(--color-light-green);
     text-transform: uppercase;
+    background: var(--color-cream);
 }
 
 .meal-builder__submit-btn {
     max-width: 275px;
     margin-bottom: 40px;
-}
-
-.meal-builder__submit-btn:hover, .meal-builder__save-btn:hover {
-    background-color: var(--color-light-green);
-    color: var(--color-cream);
 }
 
 .meal-builder__builder-section {
@@ -195,25 +188,238 @@
 
 .meal-builder__meal-day-plan-container {
     display: grid;
-    gap: 10px;
+    gap: 20px;
     grid-template-columns: repeat(4, 1fr);
     grid-template-rows: repeat(2, 1fr);
-}
-
-.meal-builder__meal-day-plan-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     margin-bottom: 40px;
 }
+
+.meal-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+}
+
+.meal-card__header--breakfast,
+.meal-card__header--lunch,
+.meal-card__header--dinner,
+.meal-card__header--snack {
+    border-radius: 20px 20px 0 0;
+    width: 100%;
+    height: 45px;
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: 30px auto 30px;
+}
+
+.meal-card__header--breakfast {
+    background-color: var(--color-light-green);
+}
+
+.meal-card__header--lunch {
+    background-color: var(--color-orange);
+}
+
+.meal-card__header--dinner {
+    background-color: var(--color-blue);
+}
+
+.meal-card__header--snack {
+    background-color: var(--color-dark-brown);
+}
+
+.meal-card__actions {
+    justify-self: left;
+    gap: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.meal-card__action-btn {
+    border: none;
+    outline: none;
+    background: none;
+    cursor: pointer;
+    justify-self: right;
+}
+
+.meal-card__action-btn path {
+    fill: var(--color-cream);
+    align-self: center;
+    justify-self: center;
+    height: 10px;
+    width: 100%;
+}
+
+.meal-card__tag {
+    color: var(--color-cream);
+    font-size: 14px;
+    font-family: var(--font-main-semibold), sans-serif;
+    justify-self: center;
+}
+
+.meal-card__repeat-icon {
+    visibility: hidden;
+    height: 14px;
+    width: 100%;
+    justify-self: left;
+}
+
+.meal-card__repeat-icon--active {
+    visibility: visible !important;
+}
+
+.meal-card__repeat-icon--active--breakfast,
+.meal-card__repeat-icon--active--breakfast path {
+    fill: var(--color-light-green-hover);
+}
+
+.meal-card__repeat-icon--active--lunch,
+.meal-card__repeat-icon--active--lunch path {
+    fill: var(--color-light-orange);
+}
+
+.meal-card__repeat-icon--active--dinner,
+.meal-card__repeat-icon--active--dinner path {
+    fill: var(--color-blue-hover);
+}
+
+.meal-card__repeat-icon--active--snack,
+.meal-card__repeat-icon--active--snack path {
+    fill: var(--color-dark-brown-hover);
+}
+
+.meal-card__body {
+    border-radius: 0 0 20px 20px;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--color-brown);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.meal-card__image {
+    border-radius: 10px;
+    height: 115px;
+    width: 100%;
+    background-color: var(--color-brown);
+    margin-bottom: 10px;
+}
+
+.meal-card__title, .meal-card__ingredients-block {
+    margin-bottom: 10px;
+}
+
+.meal-card__title, .meal-card__ingredients-title, .meal-card__ingredients-block {
+    font-size: 12px;
+    color: var(--color-dark-brown);
+}
+
+.meal-card__title, .meal-card__ingredients-title {
+    font-family: var(--font-main-semibold), sans-serif;
+    text-transform: uppercase;
+}
+
+.meal-card__ingredients {
+    font-family: var(--font-main-regular), sans-serif;
+    text-transform: lowercase;
+}
+
 
 .meal-builder__add-btn {
     border-radius: 20px;
     border: 1px solid var(--color-brown);
-    width: 272px;
-    height: 387px;
+    min-width: 259px;
+    width: 100%;
+    height: 100%;
+    min-height: 348px;
     background-color: var(--color-cream);
     cursor: pointer;
+}
+
+.meal-card__nutrients {
+    margin-top: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.meal-card__kcal-block {
+    justify-content: left;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.meal-card__macros-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.meal-card__macro-item {
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+}
+
+.meal-card__nutrient-label {
+    color: var(--color-brown);
+    font-size: 10px;
+    font-family: var(--font-main-regular), sans-serif;
+    text-transform: uppercase;
+}
+
+.meal-card__pill {
+    border-radius: 20px;
+    background: var(--color-cream);
+    padding: 5px;
+    justify-content: center;
+    align-items: center;
+    max-width: 67px;
+    width: 100%;
+    font-family: var(--font-main-semibold), sans-serif;
+    font-size: 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.meal-card__pill--kcal {
+    border: 1px solid var(--color-dark-brown);
+    color: var(--color-dark-brown);
+}
+
+.meal-card__pill--proteins {
+    border: 1px solid var(--color-light-green);
+    color: var(--color-light-green);
+}
+
+.meal-card__pill--fats {
+    border: 1px solid var(--color-blue);
+    color: var(--color-blue);
+}
+
+.meal-card__pill--carbs {
+    border: 1px solid var(--color-orange);
+    color: var(--color-orange);
+}
+
+/*     INGREDIENTS    */
+
+.meal-builder__ingredients-section{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .meal-builder__ingredients-wrapper {
@@ -224,7 +430,6 @@
 
 .meal-builder__ingredients-title-plate {
     background-color: var(--color-brown);
-    border: 1px solid var(--color-brown);
     border-radius: 20px 20px 0 0;
     height: 45px;
     display: flex;
@@ -236,15 +441,127 @@
     color: var(--color-cream);
     font-family: var(--font-main-semibold), sans-serif;
     font-size: 14px;
+    text-transform: uppercase;
 }
 
 .meal-builder__ingredients-container {
     border-radius: 0 0 20px 20px;
     padding: 20px;
     border: 1px solid var(--color-brown);
+    background-color: var(--color-cream);
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(2, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.ingredients-day-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-cream);
+}
+
+.ingredients-day-card__header {
+    border-radius: 10px 10px 0 0;
+    height: 42px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-blue);
+}
+
+.ingredients-day-card__header--weekend {
+    background-color: var(--color-orange);
+}
+
+.ingredients-day-card__header--summary {
+    background-color: var(--color-brown);
+}
+
+.ingredients-day-card__title {
+    color: var(--color-cream);
+    font-family: var(--font-main-semibold), sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.ingredients-day-card__body, .ingredients-summary-card__body {
+    border-radius: 0 0 10px 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-brown);
+    overflow: hidden;
+}
+
+.ingredients-day-card__list {
+    list-style: none;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.ingredients-day-card__item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+
+}
+
+.ingredients-day-card__item:nth-child(even) {
+    background-color: rgba(181, 165, 145, 0.25);
+}
+
+.ingredients-day-card__name, .ingredients-day-card__amount {
+    font-size: 12px;
+    font-family: var(--font-main-regular), sans-serif;
+    color: var(--color-dark-brown);
+    margin: 5px 20px;
+}
+
+.ingredients-day-card__name {
+    word-break: break-word;
+}
+
+.ingredients-day-card__amount {
+    white-space: nowrap;
+}
+
+.ingredients-day-card__empty-list {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.ingredients-day-card__empty-list p {
+    font-size: 12px;
+    font-family: var(--font-main-regular), sans-serif;
+    color: var(--color-brown);
+    margin: 0;
+}
+
+/*     INGREDIENTS    */
+
+ /*      SUMMARY      */
+
+.meal-builder__summary-section{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.meal-builder__totals-summary{
+    color: var(--color-brown);
+    font-size: 14px;
+    font-family: var(--font-main-semibold), sans-serif;
+    margin-bottom: 10px;
 }
 
 .meal-builder__meal-progress-bar-wrapper {
@@ -255,4 +572,82 @@
     height: 50px;
     margin-bottom: 40px;
     padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.meal-progress-bar {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.meal-progress-bar__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    border-radius: 50px;
+    background-color: var(--color-light-green);
+    transition: width 0.25s ease, clip-path 0.25s ease;
+}
+
+.meal-progress-bar__label {
+    white-space: nowrap;
+    font-family: var(--font-main-semibold), sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.meal-progress-bar__label--base {
+    position: relative;
+    z-index: 1;
+    color: var(--color-brown);
+}
+
+.meal-progress-bar__label--overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-cream);
+    pointer-events: none;
+    transition: clip-path 0.25s ease;
+}
+
+/*    PROGRESS BAR   */
+.meal-builder__buttons-container {
+    max-width: 556px;
+    width: 100%;
+    gap: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.meal-builder__submit-btn, .meal-builder__save-btn {
+    color: var(--color-light-green);
+    border: 1px solid var(--color-light-green);
+}
+
+.meal-builder__pdf-btn {
+    color: var(--color-orange);
+    border: 1px solid var(--color-orange);
+}
+
+.meal-builder__submit-btn:hover, .meal-builder__save-btn:hover {
+    background-color: var(--color-light-green);
+    color: var(--color-cream);
+}
+
+.meal-builder__pdf-btn:hover {
+    background-color: var(--color-orange);
+    color: var(--color-cream);
 }

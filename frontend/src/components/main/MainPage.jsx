@@ -17,7 +17,8 @@ export default function MainPage({
                                      setCurrentRoute,
                                      isLoggedIn = false,
                                      resetScrollToCalc,
-                                     shouldScrollToCalculator
+                                     shouldScrollToCalculator,
+                                     onNavigateToCalculator
                                  }) {
     const t = translations;
     const content = mainContent;
@@ -40,7 +41,6 @@ export default function MainPage({
     const currentGoal = goals[goalIndex];
     const finalDailyCalories = baseCalories ? Math.round(baseCalories * currentGoal.factor) : 0;
     const finalWeekCalories = finalDailyCalories ? finalDailyCalories * 7 : 0;
-
 
     const handlerSaveUserData = (calcData) => {
         if (isLoggedIn) {
@@ -105,6 +105,7 @@ export default function MainPage({
                     finalWeekCalories={finalWeekCalories}
                     currentGoal={currentGoal}
                     savedData={savedData}
+                    onNavigateToCalculator={onNavigateToCalculator}
                 />
             </section>
         </div>

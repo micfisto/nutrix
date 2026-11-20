@@ -1,8 +1,8 @@
 export const translations = {
     // --- Шапка и Навигация ---
     rationSelection: {
-        ru: "ПОДБОР РАЦИОНА",
-        en: "RATION SELECTION"
+        ru: "СОБРАТЬ МЕНЮ",
+        en: "BUILD MENU"
     },
     recipes: {
         ru: "РЕЦЕПТЫ",

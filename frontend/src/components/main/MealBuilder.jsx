@@ -1,42 +1,332 @@
-import {useState} from "react";
-import AddMealBtnIcon from "../../assets/icons/add_meal.svg?react";
+import {useEffect, useState} from "react";
+import {
+    MEAL_KEYS,
+    DAYS_OF_WEEK,
+    MEAL_TYPES,
+    MAX_MEALS_PER_DAY,
+    SNACKS_LIMITS,
+    DAYS_ORDER,
+    INGREDIENT_UNITS
+} from "../../constants/MealBuilder.constants.js";
+import {createMealPLanRequestDto} from "../../dtos/mealPlanRequest.dto.js";
+import {createMealPlanResponseDto, mapRecipeToCardDto} from "../../dtos/mealPlanResponse.dto.js";
+import {mockRawMealPlanResponse, mockAlternativeRecipes} from "../../mocks/mealPlan.mock.js";
+import Ingredients from "./mealBuilderComponents/Ingredients.MealBuilderComponent.jsx";
+import MealPlans from "./mealBuilderComponents/MealPlans.MealBuilderComponent.jsx";
 
-export default function MealBuilder({lang, t, content, finalWeekCalories, savedData, currentGoal}) {
+function recalculateRepeats(entries) {
+    const counts = {};
+    for (const entry of entries)
+        for (const meal of entry.meals)
+            counts[meal.recipeId] = (counts[meal.recipeId] || 0) + 1;
+
+    const repeatedIds = [];
+    for (const recipeId of Object.keys(counts))
+        if (counts[recipeId] > 1)
+            repeatedIds.push(recipeId)
+
+    const result = [];
+    for (const entry of entries) {
+        const updatedMeals = [];
+        for (const meal of entry.meals) {
+            updatedMeals.push({
+                ...meal,
+                isRepeated: repeatedIds.includes(meal.recipeId),
+            });
+        }
+        result.push({
+            ...entry,
+            meals: updatedMeals,
+        });
+    }
+
+    return result;
+}
+
+// TODO: вынести в utils/mealPlan.utils.js
+function getNextMealTypeForDay(dayMeals, mealsConfig) {
+    const existingTypes = new Set(dayMeals.map((meal) => meal.mealType));
+
+    if (mealsConfig[MEAL_KEYS.BREAKFAST] && !existingTypes.has(MEAL_TYPES.BREAKFAST)) {
+        return MEAL_TYPES.BREAKFAST;
+    }
+    if (mealsConfig[MEAL_KEYS.LUNCH] && !existingTypes.has(MEAL_TYPES.LUNCH)) {
+        return MEAL_TYPES.LUNCH;
+    }
+    if (mealsConfig[MEAL_KEYS.DINNER] && !existingTypes.has(MEAL_TYPES.DINNER)) {
+        return MEAL_TYPES.DINNER;
+    }
+
+    return MEAL_TYPES.SNACK;
+}
+
+// TODO: вынести в utils/mealPlan.utils.js
+function getMealTagText(mealType, content, lang) {
+    const key = content.mealTags[mealType] ? mealType : MEAL_TYPES.SNACK;
+    return content.mealTags[key][lang].toUpperCase();
+}
+
+export default function MealBuilder({
+                                        lang,
+                                        t,
+                                        content,
+                                        finalWeekCalories,
+                                        savedData,
+                                        currentGoal,
+                                        onNavigateToCalculator
+                                    }) {
     const [targetCalories, setTargetCalories] = useState(finalWeekCalories);
     const [goal, setGoal] = useState(currentGoal);
     const [mealsConfig, setMealsConfig] = useState({
-        breakfast: true,
-        lunch: true,
-        dinner: true,
-        snacks: 0,
-        cookingForFewDay: true
+        [MEAL_KEYS.BREAKFAST]: true,
+        [MEAL_KEYS.LUNCH]: true,
+        [MEAL_KEYS.DINNER]: true,
+        [MEAL_KEYS.SNACKS]: SNACKS_LIMITS.DEFAULT,
+        [MEAL_KEYS.COOKING_FOR_FEW_DAYS]: true
     });
 
-    const [selectedDay, setSelectedDay] = useState('monday');
-    const daysList = [
-        {key: 'monday', label: content.daysOfWeek.monday[lang]},
-        {key: 'tuesday', label: content.daysOfWeek.tuesday[lang]},
-        {key: 'wednesday', label: content.daysOfWeek.wednesday[lang]},
-        {key: 'thursday', label: content.daysOfWeek.thursday[lang]},
-        {key: 'friday', label: content.daysOfWeek.friday[lang]},
-        {key: 'saturday', label: content.daysOfWeek.saturday[lang]},
-        {key: 'sunday', label: content.daysOfWeek.sunday[lang]},
-    ];
+    useEffect(() => {
+        if (finalWeekCalories > 0) {
+            setTargetCalories(finalWeekCalories);
+        }
+    }, [finalWeekCalories]);
 
+    useEffect(() => {
+        setGoal(currentGoal)
+    }, [currentGoal]);
 
-    const [mealPlan, setMEalPlan] = useState(null);
+    const [selectedDay, setSelectedDay] = useState(DAYS_OF_WEEK.MONDAY);
+    const daysList = DAYS_ORDER.map((dayKey) => ({
+        key: dayKey,
+        label: content.daysOfWeek[dayKey][lang]
+    }));
+
+    const [mealPlan, setMealPlan] = useState(null);
+    const [hasGeneratedPlan, setHasGeneratedPlan] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const [selectedRecipeForModal, setSelectedRecipeForModal] = useState(null);
 
     const handleCheckboxChange = (mealSettingName) => {
         setMealsConfig(prev => ({...prev, [mealSettingName]: !prev[mealSettingName]}));
-    }
+    };
+
+    const handleGenerateMenu = async (e) => {
+        e.preventDefault();
+
+        if(!targetCalories || targetCalories <= 0){
+            onNavigateToCalculator?.();
+            return;
+        }
+
+        const requestDto = createMealPLanRequestDto({
+            userId: null,
+            goal,
+            targetCalories,
+            mealsConfig,
+            isBatchCooking: mealsConfig[MEAL_KEYS.COOKING_FOR_FEW_DAYS]
+        });
+
+        try {
+            setIsLoading(true);
+            console.log("Request DTO:", requestDto);
+            const mappedPlan = createMealPlanResponseDto(mockRawMealPlanResponse);
+            setMealPlan({
+                ...mappedPlan,
+                entries: recalculateRepeats(mappedPlan.entries),
+            });
+            setHasGeneratedPlan(true);
+        } catch (err) {
+            console.error("Ошибка загрузки плана: ", err);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const currentDayEntry = mealPlan?.entries?.find((entry) => entry.day === selectedDay);
+    const dayMeals = currentDayEntry ? currentDayEntry.meals : [];
+
+    const handleReplaceMeal = (e, slotId, currentMeal) => {
+        e.stopPropagation();
+
+        const candidates = mockAlternativeRecipes.filter((recipe) => recipe.recipeId !== currentMeal.recipeId);
+
+        const randomIndex = candidates.length > 0
+            ? Math.floor(Math.random() * candidates.length) : 0;
+        const replacementRaw = candidates[randomIndex] || mockAlternativeRecipes[0];
+
+        const replacementCard = mapRecipeToCardDto({
+            ...replacementRaw,
+            slotId: slotId,
+            mealType: currentMeal.mealType,
+            primaryTag: currentMeal.primaryTag
+        });
+
+        if (!replacementCard) return;
+
+        setMealPlan((prev) => {
+            if (!prev) return prev;
+
+            const updatedEntries = prev.entries.map((entry) => {
+                if (entry.day !== selectedDay) return entry;
+
+                const updatedMeals = entry.meals.map((meal) => {
+                    if (meal.slotId === slotId) return replacementCard;
+                    return meal;
+                });
+
+                return {
+                    ...entry,
+                    meals: updatedMeals
+                };
+            });
+            return {
+                ...prev,
+                entries: recalculateRepeats(updatedEntries)
+            };
+        });
+    };
+
+    const handleDeleteMeal = (e, slotId) => {
+        e.stopPropagation();
+
+        setMealPlan((prev) => {
+            if (!prev) return prev;
+
+            const updateEntries = prev.entries.map((entry) => {
+                if (entry.day !== selectedDay)
+                    return entry;
+                const filteredMeals = entry.meals.filter((meal) => meal.slotId !== slotId);
+
+                return {
+                    ...entry,
+                    meals: filteredMeals
+                };
+            });
+
+            return {
+                ...prev,
+                entries: recalculateRepeats(updateEntries),
+            }
+        })
+    };
+
+    const handleAddMeal = () => {
+        if (dayMeals.length >= MAX_MEALS_PER_DAY) return;
+
+        const nextMealType = getNextMealTypeForDay(dayMeals, mealsConfig);
+        const matchingCandidates = mockAlternativeRecipes.filter((recipe) => recipe.mealType === nextMealType);
+        const pool = matchingCandidates.length > 0 ? matchingCandidates : mockAlternativeRecipes;
+        const randomRecipe = pool[dayMeals.length % pool.length];
+
+        const newCard = mapRecipeToCardDto({
+            ...randomRecipe,
+            slotId: `${selectedDay}-${Date.now()}`,
+            mealType: nextMealType,
+            primaryTag: getMealTagText(nextMealType, content, lang),
+        });
+
+        if (!newCard) return;
+
+        setMealPlan((prev) => {
+            if (!prev) return prev;
+            const updatedEntries = prev.entries.map((entry) => {
+                if (entry.day !== selectedDay) return entry;
+                return {
+                    ...entry,
+                    meals: [...entry.meals, newCard],
+                };
+            });
+            return {
+                ...prev,
+                entries: recalculateRepeats(updatedEntries),
+            };
+        });
+    };
+// TODO: вынести в utils/mealPlan.utils.js
+    const weekTotals = {
+        calories: 0,
+        proteins: 0,
+        fats: 0,
+        carbs: 0
+    };
+
+    const weeklyIngredientsMap = {};
+// TODO: вынести в utils/mealPlan.utils.js
+    const dailyIngredientsList = DAYS_ORDER.map((dayKey) => {
+        const entry = mealPlan?.entries?.find((item) => item.day === dayKey);
+        const meals = entry ? entry.meals : [];
+        const aggregatedMap = {};
+
+        for (const meal of meals) {
+            if (meal.nutrients) {
+                weekTotals.calories += meal.nutrients.calories;
+                weekTotals.proteins += meal.nutrients.proteins;
+                weekTotals.fats += meal.nutrients.fats;
+                weekTotals.carbs += meal.nutrients.carbs;
+            }
+
+            if (meal.ingredients) {
+                for (const ing of meal.ingredients) {
+                    const amount = ing.amount ?? ing.amountInGrams ?? 0;
+                    const unit = ing.unit || INGREDIENT_UNITS.GRAM;
+                    const key = `${ing.name.toLowerCase()}__${unit}`;
+
+                    if (!aggregatedMap[key]) {
+                        aggregatedMap[key] = {
+                            name: ing.name,
+                            amount: 0,
+                            unit,
+                        };
+                    }
+                    aggregatedMap[key].amount += amount;
+
+                    if (!weeklyIngredientsMap[key]) {
+                        weeklyIngredientsMap[key] = {
+                            name: ing.name,
+                            amount: 0,
+                            unit,
+                        };
+                    }
+                    weeklyIngredientsMap[key].amount += amount;
+                }
+            }
+        }
+
+        return {
+            dayKey,
+            dayLabel: content.daysOfWeek[dayKey][lang],
+            ingredients: Object.values(aggregatedMap),
+        };
+    });
+
+    const weeklyIngredientsList = Object.values(weeklyIngredientsMap);
+// TODO: вынести в utils/mealPlan.utils.js
+    const dailyAverage = {
+        calories: Math.round(weekTotals.calories / 7),
+        proteins: Math.round(weekTotals.proteins / 7),
+        fats: Math.round(weekTotals.fats / 7),
+        carbs: Math.round(weekTotals.carbs / 7),
+    };
+
+    const progressPercent = targetCalories > 0
+        ? Math.round((weekTotals.calories / targetCalories) * 100)
+        : 0;
+    const fillWidthPercent = Math.min(progressPercent, 100);
+
+    const handleSavePlan = () => {
+        console.log("Сохранение плана в профиль:", mealPlan);
+    };
+
+    const handleDownloadPdf = () => {
+        console.log("Скачивания плана в pdf:", mealPlan);
+    };
 
     return (
         <div className={"meal-builder__wrapper"}>
             <h2 className={"meal-builder__title"}>
                 {content.rationSelectionTitle[lang]}
             </h2>
-            <div className={"meal-builder__settings"}>
+            <form className={"meal-builder__settings"} onSubmit={handleGenerateMenu}>
                 <p className={"meal-builder__settings_description"}>
                     {content.rationBuilderDescription[lang]}
                 </p>
@@ -47,7 +337,7 @@ export default function MealBuilder({lang, t, content, finalWeekCalories, savedD
                             type={"checkbox"}
                             className={"meal-builder__native-checkbox"}
                             checked={mealsConfig.breakfast}
-                            onChange={() => handleCheckboxChange('breakfast')}/>
+                            onChange={() => handleCheckboxChange(MEAL_KEYS.BREAKFAST)}/>
                         <span className={"meal-builder__checkbox"}></span>
                     </label>
                     <label className={"meal-builder__checkbox-block"}>
@@ -56,7 +346,7 @@ export default function MealBuilder({lang, t, content, finalWeekCalories, savedD
                             type={"checkbox"}
                             className={"meal-builder__native-checkbox"}
                             checked={mealsConfig.lunch}
-                            onChange={() => handleCheckboxChange('lunch')}/>
+                            onChange={() => handleCheckboxChange(MEAL_KEYS.LUNCH)}/>
                         <span className={"meal-builder__checkbox"}></span>
                     </label>
                     <label className={"meal-builder__checkbox-block"}>
@@ -65,21 +355,22 @@ export default function MealBuilder({lang, t, content, finalWeekCalories, savedD
                             type={"checkbox"}
                             className={"meal-builder__native-checkbox"}
                             checked={mealsConfig.dinner}
-                            onChange={() => handleCheckboxChange('dinner')}/>
+                            onChange={() => handleCheckboxChange(MEAL_KEYS.DINNER)}/>
                         <span className={"meal-builder__checkbox"}></span>
                     </label>
                     <div className={"meal-builder__snacks-count-container"}>
                         <span
                             className={"meal-builder__label-snacks"}>{content.rationBuilderCheckBoxes.numbersOfSnack[lang]}</span>
                         <input
+                            // TODO: сделать красивые кнопки "увеличит/уменьшить"
                             type={"number"}
                             className={"meal-builder__snacks-input"}
-                            min={"0"}
-                            max={"5"}
+                            min={SNACKS_LIMITS.MIN}
+                            max={SNACKS_LIMITS.MAX}
                             value={mealsConfig.snacks}
                             onChange={(e) => {
                                 let val = parseInt(e.target.value, 10);
-                                const validValue = isNaN(val) ? 0 : Math.max(0, Math.min(5, val));
+                                const validValue = isNaN(val) ? SNACKS_LIMITS.DEFAULT : Math.max(SNACKS_LIMITS.MIN, Math.min(SNACKS_LIMITS.MAX, val));
                                 setMealsConfig(prev => ({...prev, snacks: validValue}));
                             }}/>
                     </div>
@@ -89,50 +380,93 @@ export default function MealBuilder({lang, t, content, finalWeekCalories, savedD
                         <input
                             type={"checkbox"}
                             className={"meal-builder__native-checkbox"}
-                            checked={mealsConfig.cookingForFewDay}
-                            onChange={() => handleCheckboxChange('cookingForFewDay')}/>
+                            checked={mealsConfig[MEAL_KEYS.COOKING_FOR_FEW_DAYS]}
+                            onChange={() => handleCheckboxChange(MEAL_KEYS.COOKING_FOR_FEW_DAYS)}/>
                         <span className={"meal-builder__checkbox"}></span>
                     </label>
                 </div>
                 <button type={"submit"} className={"meal-builder__submit-btn"}>
                     {content.selectMenuBtn[lang]}
                 </button>
-            </div>
-            <section className={"meal-builder__builder-section"}>
-                <div className={"meal-builder__day-of-week"}>
-                    {daysList.map((day) => (
-                        <button key={day.key}
+            </form>
+            {isLoading && (
+                <p className={"meal-builder__loading-text"}>
+                    {content.loadingPlan[lang]}
+                </p>
+            )}
+
+            {!isLoading && hasGeneratedPlan && mealPlan && (
+                <>
+                    <section className={"meal-builder__builder-section"}>
+                        <MealPlans
+                            lang={lang}
+                            content={content}
+                            daysList={daysList}
+                            selectedDay={selectedDay}
+                            onSelectDay={setSelectedDay}
+                            dayMeals={dayMeals}
+                            onSelectMeal={setSelectedRecipeForModal}
+                            onReplaceMeal={handleReplaceMeal}
+                            onDeleteMeal={handleDeleteMeal}
+                            onAddMeal={handleAddMeal}
+                        />
+                    </section>
+                    <section className={"meal-builder__ingredients-section"}>
+                        <Ingredients
+                            lang={lang}
+                            content={content}
+                            dailyIngredientsList={dailyIngredientsList}
+                            weeklyIngredientsList={weeklyIngredientsList}/>
+                    </section>
+                    <section className={"meal-builder__summary-section"}>
+                        <p className={"meal-builder__totals-summary"}>
+                            {content.weeklyTotalLabel[lang]}: {weekTotals.calories} {content.nutrients.kcal[lang]} ·{" "}
+                            {content.nutrients.proteins[lang]} {weekTotals.proteins} ·{" "}
+                            {content.nutrients.fats[lang]} {weekTotals.fats} ·{" "}
+                            {content.nutrients.carbs[lang]} {weekTotals.carbs} |{" "}
+                            {content.dailyAverageLabel[lang]}: {dailyAverage.calories} {content.nutrients.kcal[lang]} ·{" "}
+                            {content.nutrients.proteins[lang]} {dailyAverage.proteins} ·{" "}
+                            {content.nutrients.fats[lang]} {dailyAverage.fats} ·{" "}
+                            {content.nutrients.carbs[lang]} {dailyAverage.carbs}
+                        </p>
+                        <div className={"meal-builder__meal-progress-bar-wrapper"}>
+                            <div className={"meal-progress-bar"}>
+                                <div
+                                    className={"meal-progress-bar__fill"}
+                                    style={{width: `${fillWidthPercent}%`}}
+                                />
+                                <span className={"meal-progress-bar__label meal-progress-bar__label--base"}>
+                        {progressPercent}{content.weeklyNorm[lang]}
+                    </span>
+
+                                <span
+                                    className={"meal-progress-bar__label meal-progress-bar__label--overlay"}
+                                    style={{clipPath: `inset(0 ${100 - fillWidthPercent}% 0 0)`}}
+                                    aria-hidden="true"
+                                >
+                        {progressPercent}{content.weeklyNorm[lang]}
+                    </span>
+                            </div>
+                        </div>
+                        <div className={"meal-builder__buttons-container"}>
+                            <button
                                 type={"button"}
-                                className={`meal-builder__day-btn ${selectedDay === day.key ? 'active' : ''}`}
-                                onClick={() => setSelectedDay(day.key)}>
-                            {day.label}
-                        </button>
-                    ))}
-                </div>
-                <div className={"meal-builder__meal-day-plan-container"}>
-                    <button type={"button"} className={"meal-builder__add-btn"}>
-                        <AddMealBtnIcon className={"meal-builder__add-btn-icon"}/>
-                    </button>
-                </div>
-            </section>
-            <div className={"meal-builder__ingredients-wrapper"}>
-                <div className={"meal-builder__ingredients-title-plate"}>
-                    <h4 className={"meal-builder__ingredients-title"}>
-                        {content.ingredients[lang]}
-                    </h4>
-                </div>
-                <div className={"meal-builder__ingredients-container"}>
-
-                </div>
-            </div>
-            <div className={"meal-builder__meal-progress-bar-wrapper"}>
-
-            </div>
-            <div className={"meal-builder__buttons-container"}>
-                <button type={"button"} className={"meal-builder__save-btn"}>
-                    {content.saveBtn[lang]}
-                </button>
-            </div>
+                                className={"meal-builder__save-btn"}
+                                onClick={handleSavePlan}
+                            >
+                                {content.saveBtn[lang]}
+                            </button>
+                            <button
+                                type={"button"}
+                                className={"meal-builder__pdf-btn"}
+                                onClick={handleDownloadPdf}
+                            >
+                                {content.downloadBtn[lang]}
+                            </button>
+                        </div>
+                    </section>
+                </>
+            )}
         </div>
     );
 }

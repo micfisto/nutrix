@@ -79,6 +79,7 @@ html, body {
     background-color: var(--color-cream);
     overflow-x: hidden;
     overscroll-behavior-y: none;
+    overflow-anchor: none;
 }
 
 .error-message {

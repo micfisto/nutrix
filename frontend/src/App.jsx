@@ -38,8 +38,14 @@ export default function App() {
     const changeRoute = (route) => {
         setCurrentRoute(route);
         setShouldScrollToCalc(false);
-        window.scrollTo({top: 0, behavior: 'smooth'});
     };
+
+    useEffect(() => {
+        if (shouldScrollToCalc) return;
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+    }, [currentRoute]);
 
     const handlerLogout = () => {
 

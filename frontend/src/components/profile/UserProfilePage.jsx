@@ -4,13 +4,13 @@ import {translations} from "../../locales/translations.js";
 import "../../styles/useProfilePage/UserProfileBlock.css";
 import "../../styles/useProfilePage/UserProfileFolder.css";
 import "../../styles/useProfilePage/UserProfile.css";
+import {profileContent} from "../../locales/profileContent.js";
+import {validationErrors} from "../../locales/validateErrors.js";
 
 export default function UserProfilePage({lang, setCurrentRoute, isLoggedIn}) {
-    const t = translations;
+    const content = profileContent;
 
     const savedData = isLoggedIn ? JSON.parse(localStorage.getItem('userData') || '{}') : {};
-
-    // const handlerSaveUserData =
 
     return (
         <div className="profile-page">
@@ -19,14 +19,16 @@ export default function UserProfilePage({lang, setCurrentRoute, isLoggedIn}) {
                     <UserProfileBlock
                         lang={lang}
                         setCurrentRoute={setCurrentRoute}
-                        t = {t}
+                        content = {content}
+                        savedData={savedData}
                     />
                 </section>
                 <section className="profile-page__user-profile-folder">
                     <UserProfileFolder
                         lang={lang}
                         setCurrentRoute={setCurrentRoute}
-                        t = {t}
+                        content = {content}
+                        savedData={savedData}
                     />
                 </section>
             </div>

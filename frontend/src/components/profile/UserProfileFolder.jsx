@@ -1,6 +1,6 @@
 import {useState} from "react";
 
-export default function UserProfileFolder({lang, setCurrentRoute, t}) {
+export default function UserProfileFolder({lang, setCurrentRoute, content}) {
 
     const [activeTab, setActiveTab] = useState('meals');
 
@@ -13,7 +13,7 @@ export default function UserProfileFolder({lang, setCurrentRoute, t}) {
                         onClick={() => {
                             setActiveTab('meals')
                         }}>
-                    {t.myMealPlans[lang]}
+                    {content.myMealPlans[lang]}
                 </button>
                 <div className="folder-data-container">
                     <div className="my-meals-wrapper">
@@ -25,7 +25,7 @@ export default function UserProfileFolder({lang, setCurrentRoute, t}) {
                 <button className="bookmark-plate-btn" type="button" onClick={() => {
                     setActiveTab('allergens')
                 }}>
-                    {t.myAllergens[lang]}
+                    {content.myAllergens[lang]}
                 </button>
                 <div className="folder-data-container">
                     <div className="my-allergens-wrapper">

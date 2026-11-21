@@ -136,15 +136,7 @@ export const translations = {
         en: "Select allergens"
     },
 
-    myMealPlans: {
-        ru: "Мои планы",
-        en: "My meal plans"
-    },
 
-    myAllergens: {
-        ru: "Мои аллергены",
-        en: "My allergens"
-    },
 
     allergensHint: {
         ru: "Больше вариантов можно настроить в профиле",

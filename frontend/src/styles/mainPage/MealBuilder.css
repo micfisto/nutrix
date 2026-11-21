@@ -186,6 +186,25 @@
     background-color: var(--color-dark-brown);
 }
 
+.meal-builder__days-desktop {
+    display: contents;
+}
+
+.meal-builder__days-mobile {
+    display: none;
+}
+
+@keyframes mealDayFadeIn {
+    from {
+        opacity: 0.55;
+        transform: scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
 .meal-builder__meal-day-plan-container {
     display: grid;
     gap: 20px;
@@ -415,7 +434,7 @@
 
 /*     INGREDIENTS    */
 
-.meal-builder__ingredients-section{
+.meal-builder__ingredients-section {
     width: 100%;
     display: flex;
     align-items: center;
@@ -547,9 +566,9 @@
 
 /*     INGREDIENTS    */
 
- /*      SUMMARY      */
+/*      SUMMARY      */
 
-.meal-builder__summary-section{
+.meal-builder__summary-section {
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -557,11 +576,12 @@
     align-items: center;
 }
 
-.meal-builder__totals-summary{
+.meal-builder__totals-summary {
     color: var(--color-brown);
     font-size: 14px;
     font-family: var(--font-main-semibold), sans-serif;
     margin-bottom: 10px;
+    text-align: center;
 }
 
 .meal-builder__meal-progress-bar-wrapper {
@@ -623,7 +643,8 @@
     transition: clip-path 0.25s ease;
 }
 
-/*    PROGRESS BAR   */
+/*      SUMMARY      */
+
 .meal-builder__buttons-container {
     max-width: 556px;
     width: 100%;
@@ -650,4 +671,225 @@
 .meal-builder__pdf-btn:hover {
     background-color: var(--color-orange);
     color: var(--color-cream);
+}
+
+@media (max-width: 480px) {
+    .main-page__meal-builder-section {
+        padding: 0 20px;
+        max-width: 480px;
+        width: 100%;
+    }
+
+    .meal-builder__wrapper {
+        max-width: 460px;
+        padding: 80px 0 40px 0;
+        width: 100%;
+    }
+
+    .meal-builder__title {
+        font-size: 20px;
+    }
+
+    .meal-builder__settings {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .meal-builder__settings_description {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .meal-builder__setting-checkboxes {
+        max-width: 460px;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .meal-builder__setting-checkboxes > .meal-builder__checkbox-block:nth-child(-n+3) {
+        flex: 0 1 auto;
+        justify-content: flex-start;
+    }
+
+    .meal-builder__snacks-count-container {
+        flex: 0 0 100%;
+        justify-content: center;
+    }
+
+    .meal-builder__setting-checkboxes > .meal-builder__checkbox-block:last-child {
+        flex: 0 0 100%;
+        justify-content: center;
+    }
+
+    .meal-builder__checkbox-block, .meal-builder__snacks-count-container {
+        gap: 5px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .meal-builder__label, .meal-builder__label-snacks {
+        font-family: var(--font-main-semibold), sans-serif;
+        font-size: 12px;
+        text-transform: uppercase;
+    }
+
+    .meal-builder__label {
+        cursor: pointer;
+    }
+
+    .meal-builder__native-checkbox {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+        height: 0;
+        width: 0;
+    }
+    .meal-builder__snacks-input {
+        height: 25px;
+        font-size: 12px;
+    }
+
+    .meal-builder__submit-btn {
+        max-width: 480px;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .meal-builder__builder-section {
+        max-width: 460px;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .meal-builder__meal-day-plan-container{
+        max-width: 460px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .meal-builder__days-desktop {
+        display: none;
+    }
+
+    .meal-builder__day-of-week {
+        display: flex;
+        position: relative;
+        flex-direction: row;
+        overflow: hidden;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+    .meal-builder__days-mobile {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        height: 100%;
+    }
+
+    .meal-builder__day-btn {
+        height: 100%;
+        font-size: 12px;
+        font-family: var(--font-main-semibold), sans-serif;
+        color: var(--color-cream);
+        background-color: var(--color-brown);
+        text-transform: uppercase;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        transition: background-color var(--transition-speed) ease-in-out, opacity 0.2s ease;
+    }
+
+    .meal-builder__day-btn--active {
+        flex: 0 0 260px;
+        min-width: 260px;
+        background-color: var(--color-dark-brown);
+        animation: mealDayFadeIn 0.3s ease;
+    }
+
+    .meal-builder__day-btn--prev,
+    .meal-builder__day-btn--next {
+        flex: 0 0 110px;
+        min-width: 110px;
+        color: transparent;
+        background-color: var(--color-brown);
+        opacity: 0.85;
+    }
+
+    .meal-builder__days-mobile .meal-builder__day-btn {
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color var(--transition-speed) ease-in-out, opacity 0.2s ease;
+    }
+
+    .meal-builder__days-mobile.is-dragging .meal-builder__day-btn {
+        transition: none;
+    }
+
+    .meal-card__nutrients {
+        display: grid;
+        grid-template-columns: 1fr 3fr;
+        gap: 10px;
+    }
+
+    .meal-card__macros-row {
+        gap: 10px;
+    }
+
+    .meal-card__macro-item {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .meal-builder__add-btn{
+        min-width: 320px;
+        min-height: 325px;
+    }
+
+    .meal-builder__ingredients-wrapper {
+        width: 100%;
+        max-width: 480px;
+        margin-bottom: 20px;
+    }
+
+    .meal-builder__ingredients-container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ingredients-day-card__empty-list p {
+        font-size: 12px;
+        margin: 15px;
+    }
+
+    .meal-builder__totals-summary {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    .meal-builder__meal-progress-bar-wrapper {
+        margin-bottom: 20px;
+    }
+
+    .meal-progress-bar__label {
+        font-size: 12px;
+    }
+
+    .meal-builder__buttons-container {
+        max-width: 480px;
+        display: flex;
+        flex-direction: column;
+    }
 }

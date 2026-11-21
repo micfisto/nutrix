@@ -3,6 +3,11 @@ import RepeatMealIcon from "../../../assets/icons/repeat_meal.svg?react";
 import ExchangeMealIcon from "../../../assets/icons/exchange.svg?react";
 import DeleteMealIcon from "../../../assets/icons/delete_meal.svg?react";
 import {MAX_MEALS_PER_DAY} from "../../../constants/MealBuilder.constants.js";
+import {useSwipe} from "../../../hooks/useSwipe.js";
+import {useRef, useState} from "react";
+
+const SWIPE_THRESHOLD = 45;
+const MAX_DRAG_OFFSET = 90;
 
 export default function MealPlans({
                                       lang,
@@ -14,19 +19,103 @@ export default function MealPlans({
                                       onSelectMeal,
                                       onReplaceMeal,
                                       onDeleteMeal,
-                                      onAddMeal}){
+                                      onAddMeal
+                                  }) {
+    const totalDays = daysList.length;
+    const activeIndex = Math.max(0, daysList.findIndex((day) => day.key === selectedDay));
+    const prevIndex = totalDays > 0 ? (activeIndex - 1 + totalDays) % totalDays : 0;
+    const nextIndex = totalDays > 0 ? (activeIndex + 1) % totalDays : 0;
+
+    const touchStartXRef = useRef(null);
+    const [dragOffsetX, setDragOffsetX] = useState(0);
+    const [isDragging, setIsDragging] = useState(false);
+
+    const handlePrevDay = () => {
+        if (!totalDays) return;
+        onSelectDay(daysList[prevIndex].key);
+    };
+
+    const handleNextDay = () => {
+        if (!totalDays) return;
+        onSelectDay(daysList[nextIndex].key);
+    };
+
+    const handleTouchStart = (e) => {
+        const x = e.touches[0]?.clientX;
+        if (typeof x !== "number") return;
+        touchStartXRef.current = x;
+        setIsDragging(true);
+    };
+
+    const handleTouchMove = (e) => {
+        if (touchStartXRef.current === null) return;
+        const x = e.touches[0]?.clientX;
+        if (typeof x !== "number") return;
+
+        const rawDelta = x - touchStartXRef.current;
+        const clampedDelta = Math.max(-MAX_DRAG_OFFSET, Math.min(MAX_DRAG_OFFSET, rawDelta));
+        setDragOffsetX(clampedDelta);
+    };
+
+    const handleTouchEnd = () => {
+        if (touchStartXRef.current === null) return;
+        const finalOffset = dragOffsetX;
+
+        touchStartXRef.current = null;
+        setIsDragging(false);
+        setDragOffsetX(0);
+
+        if (finalOffset < -SWIPE_THRESHOLD) {
+            handleNextDay();
+        } else if (finalOffset > SWIPE_THRESHOLD) {
+            handlePrevDay();
+        }
+    };
+
+    const mobileVisibleDays = totalDays > 0
+        ? [
+            {...daysList[prevIndex], slot: "prev"},
+            {...daysList[activeIndex], slot: "active"},
+            {...daysList[nextIndex], slot: "next"},
+        ]
+        : [];
+
     return (
         <>
             <div className={"meal-builder__day-of-week"}>
-                {daysList.map((day) => (
-                    <button key={day.key}
+                <div className={"meal-builder__days-desktop"}>
+                    {daysList.map((day) => (
+                        <button
+                            key={day.key}
                             type={"button"}
-                            className={`meal-builder__day-btn ${selectedDay === day.key ? 'active' : ''}`}
-                            onClick={() => onSelectDay(day.key)}>
-                        {day.label}
-                    </button>
-                    //TODO: добавить слайдер дней недели для мобилки
-                ))}
+                            className={`meal-builder__day-btn ${selectedDay === day.key ? "active" : ""}`}
+                            onClick={() => onSelectDay(day.key)}
+                        >
+                            {day.label}
+                        </button>
+                    ))}
+                </div>
+
+                <div
+                    className={`meal-builder__days-mobile ${isDragging ? "is-dragging" : ""}`}
+                    onTouchStart={handleTouchStart}
+                    onTouchMove={handleTouchMove}
+                    onTouchEnd={handleTouchEnd}
+                    onTouchCancel={handleTouchEnd}>
+                    {mobileVisibleDays.map((day) => (
+                        <button
+                            key={`${day.slot}-${day.key}`}
+                            type={"button"}
+                            className={`meal-builder__day-btn meal-builder__day-btn--${day.slot} ${
+                                selectedDay === day.key ? "active" : ""
+                            }`}
+                            style={{transform: `translateX(${dragOffsetX}px)`}}
+                            onClick={() => onSelectDay(day.key)}
+                        >
+                            {day.label}
+                        </button>
+                    ))}
+                </div>
             </div>
             <div className={"meal-builder__meal-day-plan-container"}>
                 {dayMeals.map((meal) => (

@@ -2,30 +2,31 @@ import {useRef} from "react";
 
 export function useSwipe(onSwipeLeft, onSwipeRight) {
 
-    const touchStartX = useRef(0);
-    const touchEndX = useRef(0);
+    const touchStartX = useRef(null);
+    const touchEndX = useRef(null);
     const minSwipeDistance = 50;
 
     const onTouchStart = (e) => {
-        touchStartX.current = e.targetTouches[0].clientX;
+        touchEndX.current = null;
+        touchStartX.current = e.targetTouches[0]?.clientX ?? null;
     };
 
     const onTouchMove = (e) => {
-        touchEndX.current = e.targetTouches[0].clientX;
+        touchEndX.current = e.targetTouches[0]?.clientX ?? null;
     };
 
     const onTouchEnd = () => {
-        if (!touchStartX.current || !touchEndX.current) return;
+        if (touchStartX.current === null || touchEndX.current === null) return;
 
         const distance = touchStartX.current - touchEndX.current;
 
         if (distance > minSwipeDistance)
-            onSwipeLeft();
+            onSwipeLeft?.();
         else if (distance < -minSwipeDistance)
-            onSwipeRight();
+            onSwipeRight?.();
 
-        touchStartX.current = 0;
-        touchEndX.current = 0;
+        touchStartX.current = null;
+        touchEndX.current = null;
     };
 
     return {

@@ -369,8 +369,15 @@ export default function MealBuilder({
                             max={SNACKS_LIMITS.MAX}
                             value={mealsConfig.snacks}
                             onChange={(e) => {
-                                let val = parseInt(e.target.value, 10);
-                                const validValue = isNaN(val) ? SNACKS_LIMITS.DEFAULT : Math.max(SNACKS_LIMITS.MIN, Math.min(SNACKS_LIMITS.MAX, val));
+                                const raw = e.target.value;
+                                if (raw === "") {
+                                    setMealsConfig(prev => ({...prev, snacks: SNACKS_LIMITS.MIN}));
+                                    return;
+                                }
+                                const val = parseInt(raw, 10);
+                                const validValue = isNaN(val)
+                                    ? SNACKS_LIMITS.MIN
+                                    : Math.max(SNACKS_LIMITS.MIN, Math.min(SNACKS_LIMITS.MAX, val));
                                 setMealsConfig(prev => ({...prev, snacks: validValue}));
                             }}/>
                     </div>

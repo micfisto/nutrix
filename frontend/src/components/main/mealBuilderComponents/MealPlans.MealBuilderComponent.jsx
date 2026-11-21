@@ -3,7 +3,6 @@ import RepeatMealIcon from "../../../assets/icons/repeat_meal.svg?react";
 import ExchangeMealIcon from "../../../assets/icons/exchange.svg?react";
 import DeleteMealIcon from "../../../assets/icons/delete_meal.svg?react";
 import {MAX_MEALS_PER_DAY} from "../../../constants/MealBuilder.constants.js";
-import {useSwipe} from "../../../hooks/useSwipe.js";
 import {useRef, useState} from "react";
 
 const SWIPE_THRESHOLD = 45;
@@ -27,6 +26,7 @@ export default function MealPlans({
     const nextIndex = totalDays > 0 ? (activeIndex + 1) % totalDays : 0;
 
     const touchStartXRef = useRef(null);
+    const touchStartYRef = useRef(null);
     const [dragOffsetX, setDragOffsetX] = useState(0);
     const [isDragging, setIsDragging] = useState(false);
 
@@ -41,19 +41,26 @@ export default function MealPlans({
     };
 
     const handleTouchStart = (e) => {
-        const x = e.touches[0]?.clientX;
-        if (typeof x !== "number") return;
-        touchStartXRef.current = x;
+        const touch = e.touches[0];
+        if (!touch) return;
+        touchStartXRef.current = touch.clientX;
+        touchStartYRef.current = touch.clientY;
         setIsDragging(true);
     };
 
     const handleTouchMove = (e) => {
         if (touchStartXRef.current === null) return;
-        const x = e.touches[0]?.clientX;
-        if (typeof x !== "number") return;
+        const touch = e.touches[0];
+        if (!touch) return;
 
-        const rawDelta = x - touchStartXRef.current;
-        const clampedDelta = Math.max(-MAX_DRAG_OFFSET, Math.min(MAX_DRAG_OFFSET, rawDelta));
+        const rawDeltaX = touch.clientX - touchStartXRef.current;
+        const rawDeltaY = touchStartYRef.current !== null ? touch.clientY - touchStartYRef.current : 0;
+
+        if (Math.abs(rawDeltaX) > Math.abs(rawDeltaY) && Math.abs(rawDeltaX) > 10 && e.cancelable) {
+            e.preventDefault();
+        }
+
+        const clampedDelta = Math.max(-MAX_DRAG_OFFSET, Math.min(MAX_DRAG_OFFSET, rawDeltaX));
         setDragOffsetX(clampedDelta);
     };
 
@@ -62,6 +69,7 @@ export default function MealPlans({
         const finalOffset = dragOffsetX;
 
         touchStartXRef.current = null;
+        touchStartYRef.current = null;
         setIsDragging(false);
         setDragOffsetX(0);
 

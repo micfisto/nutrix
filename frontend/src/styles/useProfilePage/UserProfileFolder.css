@@ -20,8 +20,6 @@
 }
 
 .folder__my-meal-plan, .folder__my-allergens {
-    max-height: 466px;
-    max-width: 700px;
     height: 100%;
     width: 100%;
     top: 0;
@@ -63,8 +61,7 @@
 
 .folder-data-container {
     border: 1px solid var(--color-brown);
-    max-height: 426px;
-    height: 100%;
+    height: calc(100% - 5px);
     width: 100%;
 }
 

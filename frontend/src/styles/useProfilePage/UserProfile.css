@@ -18,6 +18,7 @@
     background-color: var(--color-cream);
     display: grid;
     grid-template-columns: 418px 705px;
+    grid-template-rows: 1fr;
     gap: 20px;
     justify-content: center;
     align-items: center;

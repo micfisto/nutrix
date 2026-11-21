@@ -64,13 +64,13 @@ export default function Header({
                                     <button type="button" onClick={handlerRationClick} className="header__nav-link">
                                         {t.rationSelection[lang]}
                                     </button>
-                                    <button type="button" onClick={() => setCurrentRoute('recipes')}
-                                            className="header__nav-link">
-                                        {t.recipes[lang]}
-                                    </button>
                                     <button type="button" onClick={() => setCurrentRoute('about')}
                                             className="header__nav-link">
                                         {t.about[lang]}
+                                    </button>
+                                    <button type="button" style={{visibility: "hidden"}} onClick={() => setCurrentRoute('recipes')}
+                                            className="header__nav-link">
+                                        {t.recipes[lang]}
                                     </button>
                                 </div>
                             )}
@@ -87,14 +87,15 @@ export default function Header({
                                 {t.rationSelection[lang]}
                             </button>
                             <button type="button"
-                                    onClick={() => handlerRouteSelect(() => setCurrentRoute('recipes'))}
-                                    className="header-mobile__nav-link">
-                                {t.recipes[lang]}
-                            </button>
-                            <button type="button"
                                     onClick={() => handlerRouteSelect(() => setCurrentRoute('about'))}
                                     className="header-mobile__nav-link">
                                 {t.about[lang]}
+                            </button>
+                            <button type="button"
+                                    style={{visibility: "collapse"}}
+                                    onClick={() => handlerRouteSelect(() => setCurrentRoute('recipes'))}
+                                    className="header-mobile__nav-link">
+                                {t.recipes[lang]}
                             </button>
                         </div>
                     </div>

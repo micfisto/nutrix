@@ -371,15 +371,25 @@ export default function MealBuilder({
                             onChange={(e) => {
                                 const raw = e.target.value;
                                 if (raw === "") {
-                                    setMealsConfig(prev => ({...prev, snacks: SNACKS_LIMITS.MIN}));
+                                    setMealsConfig(prev => ({...prev, snacks: ""}));
                                     return;
                                 }
                                 const val = parseInt(raw, 10);
-                                const validValue = isNaN(val)
-                                    ? SNACKS_LIMITS.MIN
-                                    : Math.max(SNACKS_LIMITS.MIN, Math.min(SNACKS_LIMITS.MAX, val));
-                                setMealsConfig(prev => ({...prev, snacks: validValue}));
-                            }}/>
+                                if (isNaN(val)) return;
+
+                                const clamped = Math.max(SNACKS_LIMITS.MIN, Math.min(SNACKS_LIMITS.MAX, val));
+                                setMealsConfig(prev => ({...prev, snacks: clamped}));
+                            }}
+                            onBlur={() => {
+                                setMealsConfig(prev => {
+                                    const num = parseInt(prev.snacks, 10);
+                                    const validValue = isNaN(num)
+                                        ? SNACKS_LIMITS.MIN
+                                        : Math.max(SNACKS_LIMITS.MIN, Math.min(SNACKS_LIMITS.MAX, num));
+                                    return {...prev, snacks: validValue};
+                                });
+                            }}
+                        />
                     </div>
                     <label className={"meal-builder__checkbox-block"}>
                         <span

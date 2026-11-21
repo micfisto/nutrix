@@ -844,6 +844,39 @@
         transition: none;
     }
 
+    .meal-card__header--breakfast,
+    .meal-card__header--lunch,
+    .meal-card__header--dinner,
+    .meal-card__header--snack {
+        border-radius: 20px 20px 0 0;
+        width: 100%;
+        height: 45px;
+        padding: 16px 20px;
+        display: grid;
+        grid-template-columns: 30px auto 35px;
+    }
+
+    .meal-card__actions {
+        gap: 15px;
+    }
+
+    .meal-card__action-btn {
+        border: none;
+        outline: none;
+        background: none;
+        cursor: pointer;
+        justify-self: right;
+    }
+
+    .meal-card__action-btn path {
+        fill: var(--color-cream);
+        align-self: center;
+        justify-self: center;
+        height: 10px;
+        width: 100%;
+    }
+
+
     .meal-card__nutrients {
         display: grid;
         grid-template-columns: 1fr 3fr;

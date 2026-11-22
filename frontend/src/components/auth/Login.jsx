@@ -9,7 +9,8 @@ export const Login = ({
                           errors,
                           onSubmit,
                           onSwitchToRegister,
-                          lang = 'ru'
+                          lang = 'ru',
+                          onBlurField
                       }) => {
     const t = translations;
     return (<div className="auth-card">
@@ -21,14 +22,16 @@ export const Login = ({
                         placeholder={t.emailPlaceholder[lang]}
                         className={`auth-input ${errors.email ? 'input-error' : ''}`}
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}/>
+                        onChange={(e) => setEmail(e.target.value)}
+                        onBlur={() => onBlurField?.('email')}/>
                     {errors.email && <span className="error-message">{errors.email}</span>}
                     <input
                         type="password"
                         placeholder={t.passwordPlaceholder[lang]}
                         className={`auth-input ${errors.password ? 'input-error' : ''}`}
                         value={password}
-                        onChange={(e) => setPassword(e.target.value)}/>
+                        onChange={(e) => setPassword(e.target.value)}
+                        onBlur={() => onBlurField?.('password')}/>
                     {errors.password && <span className="error-message">{errors.password}</span>}
                 </div>
                 <a href="#" className="auth-page__link-forgot">{t.forgotPassword[lang]}</a>

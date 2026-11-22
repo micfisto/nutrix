@@ -12,7 +12,8 @@ export const RegisterStep = ({
                                  errors,
                                  onSubmit,
                                  onSwitchToLogin,
-                                 lang = 'ru'
+                                 lang = 'ru',
+                                 onBlurField
                              }) => {
     const t = translations;
     return (<div className="auth-card">
@@ -24,28 +25,32 @@ export const RegisterStep = ({
                         placeholder={t.emailPlaceholder[lang]}
                         className={`auth-input ${errors.email ? 'input-error' : ''}`}
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}/>
+                        onChange={(e) => setEmail(e.target.value)}
+                        onBlur={() => onBlurField?.('email')}/>
                     {errors.email && <span className="error-message">{errors.email}</span>}
                     <input
                         type="text"
                         placeholder={t.namePlaceholder[lang]}
                         className={`auth-input ${errors.name ? 'input-error' : ''}`}
                         value={name}
-                        onChange={(e) => setName(e.target.value)}/>
+                        onChange={(e) => setName(e.target.value)}
+                        onBlur={() => onBlurField?.('name')}/>
                     {errors.name && <span className="error-message">{errors.name}</span>}
                     <input
                         type="password"
                         placeholder={t.passwordPlaceholder[lang]}
                         className={`auth-input ${errors.password ? 'input-error' : ''}`}
                         value={password}
-                        onChange={(e) => setPassword(e.target.value)}/>
+                        onChange={(e) => setPassword(e.target.value)}
+                        onBlur={() => onBlurField?.('password')}/>
                     {errors.password && <span className="error-message">{errors.password}</span>}
                     <input
                         type="password"
                         placeholder={t.confirmPasswordPlaceholder[lang]}
                         className={`auth-input ${errors.confirmPassword ? 'input-error' : ''}`}
                         value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}/>
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        onBlur={() => onBlurField?.('confirmPassword')}/>
                     {errors.confirmPassword && <span className="error-message">{errors.confirmPassword}</span>}
                 </div>
                 <button type="submit" className="auth-page__btn-primary">{t.registerStepContinueBtn[lang]}</button>

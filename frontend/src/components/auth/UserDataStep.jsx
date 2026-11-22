@@ -2,6 +2,7 @@ import React from 'react';
 import {translations} from "../../locales/translations.js";
 import {ALLERGENS} from "../../constants/Allergens.js";
 import {globalError} from "../../utils/globalError.js";
+import {GENDER_TYPES} from "../../constants/Genders.js";
 
 export const UserDataStep = ({
                                  gender,
@@ -18,7 +19,8 @@ export const UserDataStep = ({
                                  onSubmit,
                                  onSkip,
                                  onClear,
-                                 lang = 'ru'
+                                 lang = 'ru',
+                                 onBlurField
                              }) => {
     const t = translations;
 
@@ -30,7 +32,7 @@ export const UserDataStep = ({
         );
     };
 
-    const genders = ['male', 'female', 'none'];
+    const genders = [GENDER_TYPES.MALE, GENDER_TYPES.FEMALE, GENDER_TYPES.NONE];
 
     const {hasErrors, globalErrorText} = globalError(errors, t, lang);
 
@@ -47,9 +49,9 @@ export const UserDataStep = ({
                     <div className="auth-page__grid">
                         {genders.map((g) => {
                             const labels = {
-                                male: t.genderMale[lang],
-                                female: t.genderFemale[lang],
-                                none: t.unspecified[lang]
+                                [GENDER_TYPES.MALE]: t.genderMale[lang],
+                                [GENDER_TYPES.FEMALE]: t.genderFemale[lang],
+                                [GENDER_TYPES.NONE]: t.unspecified[lang]
                             };
                             const isActive = gender === g;
                             const activeClass = 'active-dark';
@@ -83,6 +85,7 @@ export const UserDataStep = ({
                             type="date"
                             value={birthDate ?? ''}
                             onChange={(e) => setBirthDate(e.target.value)}
+                            onBlur={() => onBlurField?.('birthDate')}
                             className={`auth-page__date-picker ${errors.birthDate ? 'input-error' : ''}`}
                         />
 
@@ -90,6 +93,7 @@ export const UserDataStep = ({
                             type="text"
                             value={height ?? ''}
                             onChange={(e) => setHeight(e.target.value)}
+                            onBlur={() => onBlurField?.('height')}
                             className={`auth-page__input-step2 ${errors.height ? 'input-error' : ''}`}
                         />
 
@@ -97,6 +101,7 @@ export const UserDataStep = ({
                             type="text"
                             value={weight ?? ''}
                             onChange={(e) => setWeight(e.target.value)}
+                            onBlur={() => onBlurField?.('weight')}
                             className={`auth-page__input-step2 ${errors.weight ? 'input-error' : ''}`}
                         />
                     </div>

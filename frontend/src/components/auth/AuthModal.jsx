@@ -9,18 +9,20 @@ import {
     validatePasswordMatch,
     validateBirthDate,
     validateHeight,
-    validateWeight, validateAge
+    validateWeight
 } from "../../utils/validators.js";
 import '../../styles/authPage/Auth.css';
+import {GENDER_TYPES} from "../../constants/Genders.js";
 
 export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn}) {
+    const currentLang = lang || 'ru';
     const [step, setStep] = useState('login');
 
     const [email, setEmail] = useState('');
     const [name, setName] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
-    const [gender, setGender] = useState('none');
+    const [gender, setGender] = useState(GENDER_TYPES.NONE);
     const [birthDate, setBirthDate] = useState('');
     const [height, setHeight] = useState('');
     const [weight, setWeight] = useState('');
@@ -28,33 +30,120 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
 
     const [errors, setErrors] = useState({});
 
+    const handleBlurField = (fieldName) => {
+        if (fieldName === 'email') {
+            setErrors((prev) => ({
+                ...prev,
+                email: validateEmail(email, true, currentLang),
+            }));
+            return;
+        }
+
+        if (fieldName === 'name') {
+            setErrors((prev) => ({
+                ...prev,
+                name: validateName(name, true, currentLang),
+            }));
+            return;
+        }
+
+        if (fieldName === 'password') {
+            setErrors((prev) => ({
+                ...prev,
+                password: validatePassword(password, true, currentLang),
+                ...(confirmPassword ? {
+                    confirmPassword: validatePasswordMatch(password, confirmPassword, currentLang),
+                } : {}),
+            }));
+            return;
+        }
+
+        if (fieldName === 'confirmPassword') {
+            setErrors((prev) => ({
+                ...prev,
+                confirmPassword: validatePasswordMatch(password, confirmPassword, currentLang),
+            }));
+            return;
+        }
+
+        if (fieldName === 'birthDate') {
+            const err = birthDate ? validateBirthDate(birthDate, false, currentLang) : null;
+            setErrors((prev) => {
+                const next = {...prev};
+                if (err) next.birthDate = err;
+                else delete next.birthDate;
+                return next;
+            });
+            return;
+        }
+
+        if (fieldName === 'height') {
+            const err = height !== '' ? validateHeight(height, false, currentLang) : null;
+            setErrors((prev) => {
+                const next = {...prev};
+                if (err) next.height = err;
+                else delete next.height;
+                return next;
+            });
+            return;
+        }
+
+        if (fieldName === 'weight') {
+            const err = weight !== '' ? validateWeight(weight, false, currentLang) : null;
+            setErrors((prev) => {
+                const next = {...prev};
+                if (err) next.weight = err;
+                else delete next.weight;
+                return next;
+            });
+        }
+    };
+
+    const getLoginErrors = () => ({
+        email: validateEmail(email, true, currentLang),
+        password: validatePassword(password, true, currentLang),
+    });
+
+    const getStep1Errors = () => ({
+        email: validateEmail(email, true, currentLang),
+        name: validateName(name, true, currentLang),
+        password: validatePassword(password, true, currentLang),
+        confirmPassword: validatePasswordMatch(password, confirmPassword, currentLang),
+    });
+
+    const getStep2Errors = () => {
+        const nextErrors = {};
+        if (birthDate !== '' && birthDate !== null && birthDate !== undefined) {
+            const err = validateBirthDate(birthDate, false, currentLang);
+            if (err) nextErrors.birthDate = err;
+        }
+        if (height !== '' && height !== null && height !== undefined) {
+            const err = validateHeight(height, false, currentLang);
+            if (err) nextErrors.height = err;
+        }
+        if (weight !== '' && weight !== null && weight !== undefined) {
+            const err = validateWeight(weight, false, currentLang);
+            if (err) nextErrors.weight = err;
+        }
+        return nextErrors;
+    };
+
     const handleLogin = (e) => {
         e.preventDefault();
-        const newErrors = {
-            email: validateEmail(email, true, lang || 'ru'),
-            password: validatePassword(password, true, lang || 'ru'),
-        };
+        const newErrors = getLoginErrors();
         setErrors(newErrors);
         if (!Object.values(newErrors).some(Boolean)) {
             console.log('Вход выполнен');
-            const userData = {email: email.trim(), isLoggedIn: true}
+            const userData = {email: email.trim(), isLoggedIn: true};
             localStorage.setItem('userData', JSON.stringify(userData));
-            // TODO: метод отправления данных на бэкенд
-            if (setIsLoggedIn)
-                setIsLoggedIn(true);
-            if (setCurrentRoute)
-                setCurrentRoute('main');
+            if (setIsLoggedIn) setIsLoggedIn(true);
+            if (setCurrentRoute) setCurrentRoute('main');
         }
     };
 
     const handleRegisterStep1 = (e) => {
         e.preventDefault();
-        const newErrors = {
-            email: validateEmail(email, true, lang || 'ru'),
-            name: validateName(name, true, lang || 'ru'),
-            password: validatePassword(password, true, lang || 'ru'),
-            confirmPassword: validatePasswordMatch(password, confirmPassword, lang || 'ru')
-        };
+        const newErrors = getStep1Errors();
         setErrors(newErrors);
         if (!Object.values(newErrors).some(Boolean)) {
             setErrors({});
@@ -64,24 +153,7 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
 
     const handleRegisterStep2 = (e) => {
         e.preventDefault();
-        const newErrors = {};
-
-        if (birthDate !== '' && birthDate !== null && birthDate !== undefined)
-        {
-            const err = validateBirthDate(birthDate, false, lang);
-            if (err) newErrors.birthDate = err;
-        }
-
-        if (height !== '' && height !== null && height !== undefined) {
-            const err = validateHeight(height, false, lang);
-            if (err) newErrors.height = err;
-        }
-
-        if (weight !== '' && weight !== null && weight !== undefined) {
-            const err = validateWeight(weight, false, lang);
-            if (err) newErrors.weight = err;
-        }
-
+        const newErrors = getStep2Errors();
         setErrors(newErrors);
         if (Object.keys(newErrors).length > 0) return;
 
@@ -97,20 +169,16 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
         };
         console.log("Данные собраны и готовы для отправки на сервер:", finalUserdata);
         localStorage.setItem('userData', JSON.stringify(finalUserdata));
-        // TODO: метод отправления данных на бэкенд
 
-        if (setIsLoggedIn)
-            setIsLoggedIn(true);
-
-        if (setCurrentRoute)
-            setCurrentRoute('main');
+        if (setIsLoggedIn) setIsLoggedIn(true);
+        if (setCurrentRoute) setCurrentRoute('main');
     };
 
     const handlerSkipStep2 = () => {
         const baseUserData = {
             email: email.trim(),
             name: name.trim(),
-            gender: 'none',
+            gender: GENDER_TYPES.NONE,
             birthDate: null,
             height: null,
             weight: null,
@@ -119,17 +187,13 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
         };
         console.log("Данные собраны и готовы для отправки на сервер:", baseUserData);
         localStorage.setItem('userData', JSON.stringify(baseUserData));
-        // TODO: метод отправления данных на бэкенд
 
-        if (setIsLoggedIn)
-            setIsLoggedIn(true);
-
-        if (setCurrentRoute)
-            setCurrentRoute('main');
-    }
+        if (setIsLoggedIn) setIsLoggedIn(true);
+        if (setCurrentRoute) setCurrentRoute('main');
+    };
 
     const handleClearData = () => {
-        setGender('none');
+        setGender(GENDER_TYPES.NONE);
         setBirthDate('');
         setHeight('');
         setWeight('');
@@ -146,12 +210,13 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
                     password={password}
                     setPassword={setPassword}
                     errors={errors}
+                    onBlurField={handleBlurField}
                     onSubmit={handleLogin}
                     onSwitchToRegister={() => {
                         setErrors({});
                         setStep('register');
                     }}
-                    lang={lang || 'ru'}
+                    lang={currentLang}
                 />
             )}
             {step === 'register' && (
@@ -165,15 +230,15 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
                     confirmPassword={confirmPassword}
                     setConfirmPassword={setConfirmPassword}
                     errors={errors}
+                    onBlurField={handleBlurField}
                     onSubmit={handleRegisterStep1}
                     onSwitchToLogin={() => {
                         setErrors({});
                         setStep('login');
                     }}
-                    lang={lang || 'ru'}
+                    lang={currentLang}
                 />
             )}
-
             {step === 'register-step2' && (
                 <UserDataStep
                     gender={gender}
@@ -187,10 +252,11 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
                     allergens={allergens}
                     setAllergens={setAllergens}
                     errors={errors}
+                    onBlurField={handleBlurField}
                     onSubmit={handleRegisterStep2}
                     onSkip={handlerSkipStep2}
                     onClear={handleClearData}
-                    lang={lang || 'ru'}
+                    lang={currentLang}
                 />
             )}
         </div>

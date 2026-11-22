@@ -11,6 +11,9 @@ import CaloriesCalculator from "./CaloriesCalculator.jsx";
 import CalculationSummary from "./CalculationSummary.jsx";
 import MealBuilder from "./MealBuilder.jsx";
 import {goals} from "../../constants/GoalType.js";
+import HeroIllustrationDesktop from "../../assets/illustrations/main-desktop.svg?react";
+import HeroIllustrationMobile from "../../assets/illustrations/main-mobile.svg?react";
+
 
 export default function MainPage({
                                      lang = 'ru',
@@ -56,10 +59,6 @@ export default function MainPage({
     return (
         <div className="main-page">
             <section className="main-page__hero-section">
-                <div className="main-page__hero-plates">
-                    <div className="main-page__dark-green-plate"></div>
-                    <div className="main-page__light-green-plate"></div>
-                </div>
                 <div className="main-page__hero-background-wrapper">
                     <div className="main-page__hero-content">
                         <h1>{content.heroContentTitle[lang].textBlock1} <br/>
@@ -69,8 +68,13 @@ export default function MainPage({
                         <p className="main-page__hero-description">{content.heroContentDescription[lang]}</p>
                     </div>
                     <div className="main-page__hero-illustration">
-
+                        <HeroIllustrationDesktop className="main-page__hero-illustration-img main-page__hero-illustration-img--desktop" />
+                        <HeroIllustrationMobile className="main-page__hero-illustration-img main-page__hero-illustration-img--mobile" />
                     </div>
+                </div>
+                <div className="main-page__hero-plates">
+                    <div className="main-page__dark-green-plate"></div>
+                    <div className="main-page__light-green-plate"></div>
                 </div>
             </section>
             <section className="main-page__calculator-section" id="calculator-section" ref={calculatorRef}>

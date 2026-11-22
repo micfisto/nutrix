@@ -81,7 +81,7 @@ export const validateBirthDate = (birthDate, required = false, lang = 'ru') => {
     }
 
     const age = now.getFullYear() - selectedDate.getFullYear();
-    if (age > 120) {
+    if (age <= 0 || age > 120) {
         return validationErrors.birthDate.invalid[lang];
     }
 
@@ -93,7 +93,7 @@ export const validateAge = (age, required = false, lang = 'ru') => {
         return required ? validationErrors.birthDate.required[lang] : null;
     }
     const val = Number(age);
-    if (isNaN(val) || val < 10 || val > 120) {
+    if (isNaN(val) || val <= 0 || val > 120) {
         return validationErrors.birthDate.invalid[lang];
     }
     return null;

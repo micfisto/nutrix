@@ -32,11 +32,11 @@ export const validationErrors = {
             ru: "Введите имя",
             en: "Enter your name"
         },
-        tooShort: {
+        minLength: {
             ru: "Имя слишком короткое",
             en: "Name is too short"
         },
-        tooLong: {
+        maxLength: {
             ru: "Имя не должно превышать 255 символов",
             en: "Name must not exceed 255 characters"
         }

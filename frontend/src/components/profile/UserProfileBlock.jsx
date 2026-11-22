@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {
     validateBirthDate,
     validateEmail,
@@ -6,6 +6,10 @@ import {
     validateName,
     validateWeight
 } from "../../utils/validators.js";
+import {GENDER_OPTIONS, GENDER_TYPES} from "../../constants/Genders.js";
+import {createUpdateProfileRequestDto} from "../../dtos/userProfile.dto.js";
+import { globalError } from "../../utils/globalError.js";
+import { translations } from "../../locales/translations.js";
 
 function getProfileErrors(data, lang) {
     return {
@@ -26,26 +30,53 @@ export default function UserProfileBlock({
                                              onDeleteProfile
                                          }) {
     const [isEditing, setIsEditing] = useState(false);
+    const [isGenderOpen, setIsGenderOpen] = useState(false);
+
+    const genderOptions = GENDER_OPTIONS.map((option) => ({
+        value: option.value,
+        label: content[option.labelKey]?.[lang] ?? option.value,
+    }));
 
     const [formData, setFormData] = useState({
         name: savedData?.name ?? "",
         email: savedData?.email ?? "",
         birthDate: savedData?.birthDate ?? "",
-        gender: savedData?.gender ?? "",
-        height: savedData?.height ? String(savedData.height) : "",
-        weight: savedData?.weight ? String(savedData.weight) : "",
-    })
+        gender: savedData?.gender ?? GENDER_TYPES.NONE,
+        height: savedData?.height !== null && savedData?.height !== undefined ? String(savedData.height) : "",
+        weight: savedData?.weight !== null && savedData?.weight !== undefined ? String(savedData.weight) : "",
+    });
+
+    useEffect(() => {
+        if (isEditing) return;
+        setFormData({
+            name: savedData?.name ?? "",
+            email: savedData?.email ?? "",
+            birthDate: savedData?.birthDate ?? "",
+            gender: savedData?.gender ?? GENDER_TYPES.NONE,
+            height: savedData?.height !== null && savedData?.height !== undefined ? String(savedData.height) : "",
+            weight: savedData?.weight !== null && savedData?.weight !== undefined ? String(savedData.weight) : "",
+        });
+    }, [savedData, isEditing]);
 
     const [errors, setErrors] = useState({});
 
+    const currentGenderLabel =
+        genderOptions.find((opt) => opt.value === formData.gender)?.label ||
+        content.unspecified[lang];
+
     const handleChange = (field, value) => {
         setFormData((prev) => {
-            const updated = {...prev, [field]: value};
+            const updated = { ...prev, [field]: value };
             if (isEditing) {
                 setErrors(getProfileErrors(updated, lang));
             }
             return updated;
         });
+    };
+
+    const handleSelectGender = (selectedGender) => {
+        handleChange("gender", selectedGender);
+        setIsGenderOpen(false);
     };
 
     const handlePrimaryButtonClick = () => {
@@ -61,51 +92,58 @@ export default function UserProfileBlock({
         const hasAnyError = Object.values(currentErrors).some(Boolean);
         if (hasAnyError) return;
 
+        const requestDto = createUpdateProfileRequestDto({
+            userId: savedData?.id ?? savedData?.userId ?? null,
+            formData,
+            allergens: savedData?.allergens ?? [],
+            mealPlans: savedData?.mealPlans ?? [],
+        });
+
         onSaveProfile?.({
             ...formData,
-            height: formData.height !== "" ? Number(formData.height) : null,
-            weight: formData.weight !== "" ? Number(formData.weight) : null,
+            height: requestDto.height,
+            weight: requestDto.weight,
+            gender: requestDto.gender,
+            requestDto,
         });
         setIsEditing(false);
+        setIsGenderOpen(false);
     };
 
-    const hasErrors = Object.values(errors).some(Boolean);
+    const { hasErrors, globalErrorText } = globalError(errors, translations, lang);
 
     return (
         <div className={`profile-page__block-wrapper ${isEditing ? "is-editing" : ""}`}>
-            <div className="profile-page__top-background-plate"/>
-            <div className="profile-page__user-photo"/>
+            <div className="profile-page__top-background-plate" />
+            <div className="profile-page__user-photo" />
 
             <div className="user-content__user-data">
                 <div className="user-content__user-data-main">
                     <input
                         type="text"
                         readOnly={!isEditing}
+                        disabled={!isEditing}
                         className={`user-content__name ${errors.name ? "has-error" : ""}`}
                         value={formData.name}
                         placeholder={content.unspecified[lang]}
                         onChange={(e) => handleChange("name", e.target.value)}
                     />
-                    {isEditing && errors.name && (
-                        <span className="user-content__field-error">{errors.name}</span>
-                    )}
 
                     <input
                         type="email"
                         readOnly={!isEditing}
+                        disabled={!isEditing}
                         className={`user-content__email ${errors.email ? "has-error" : ""}`}
                         placeholder={content.unspecified[lang]}
                         value={formData.email}
                         onChange={(e) => handleChange("email", e.target.value)}
                     />
-                    {isEditing && errors.email && (
-                        <span className="user-content__field-error">{errors.email}</span>
-                    )}
 
                     <input
                         type="date"
                         readOnly={!isEditing}
-                        className="user-content__birth-date"
+                        disabled={!isEditing}
+                        className={`user-content__birth-date ${errors.birthDate ? "has-error" : ""}`}
                         value={formData.birthDate}
                         onChange={(e) => handleChange("birthDate", e.target.value)}
                     />
@@ -115,17 +153,44 @@ export default function UserProfileBlock({
                     <div className="additional-data-wrapper-grid">
                         <div className="data-block">
                             <div className="user-content__gender-dropdown-container">
-                                {/* здесь выпадающий список пола в режиме isEditing */}
+                                <button
+                                    type="button"
+                                    disabled={!isEditing}
+                                    className="user-content__gender-trigger"
+                                    onClick={() => isEditing && setIsGenderOpen((prev) => !prev)}
+                                >
+                                    <span>{currentGenderLabel}</span>
+                                    {isEditing && <span className="user-content__gender-arrow">▾</span>}
+                                </button>
+
+                                {isEditing && isGenderOpen && (
+                                    <ul className="user-content__gender-menu">
+                                        {genderOptions.map((option) => (
+                                            <li key={option.value}>
+                                                <button
+                                                    type="button"
+                                                    className={`user-content__gender-option ${
+                                                        formData.gender === option.value ? "active" : ""
+                                                    }`}
+                                                    onClick={() => handleSelectGender(option.value)}
+                                                >
+                                                    {option.label}
+                                                </button>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
                             </div>
                             <span className="user-content__label">{content.genderLabel[lang]}</span>
                         </div>
 
-                        <div className="line"/>
+                        <div className="line" />
 
                         <div className="data-block">
                             <input
                                 type="text"
                                 readOnly={!isEditing}
+                                disabled={!isEditing}
                                 inputMode="numeric"
                                 className={`user-content__user-data-additional-input ${errors.height ? "has-error" : ""}`}
                                 placeholder={content.unspecified[lang]}
@@ -135,12 +200,13 @@ export default function UserProfileBlock({
                             <span className="user-content__label">{content.heightLabel[lang]}</span>
                         </div>
 
-                        <div className="line"/>
+                        <div className="line" />
 
                         <div className="data-block">
                             <input
                                 type="text"
                                 readOnly={!isEditing}
+                                disabled={!isEditing}
                                 inputMode="decimal"
                                 className={`user-content__user-data-additional-input ${errors.weight ? "has-error" : ""}`}
                                 placeholder={content.unspecified[lang]}
@@ -156,14 +222,18 @@ export default function UserProfileBlock({
             <button
                 type="button"
                 disabled={isEditing && hasErrors}
-                className={`edit-profile-btn ${isEditing ? "edit-profile-btn--save" : ""} ${hasErrors ? "edit-profile-btn--disabled" : ""}`}
+                className={`edit-profile-btn ${isEditing ? "edit-profile-btn--save" : ""} ${
+                    isEditing && hasErrors ? "edit-profile-btn--disabled" : ""
+                }`}
                 onClick={handlePrimaryButtonClick}
             >
                 {isEditing ? content.saveBtn[lang] : content.editBtn[lang]}
             </button>
 
             {isEditing && hasErrors && (
-                <p className="user-content__save-hint">{content.profileValidationError[lang]}</p>
+                <div className="user-content__errors-under-btn">
+                    <span className="user-content__field-error">{globalErrorText}</span>
+                </div>
             )}
 
             <button type="button" className="delete-profile-btn" onClick={onDeleteProfile}>

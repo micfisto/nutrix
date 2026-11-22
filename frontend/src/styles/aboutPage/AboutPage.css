@@ -4,6 +4,16 @@
     background-color: var(--color-cream);
 }
 
+.about-page__illustration{
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 120%;
+    height: auto;
+    pointer-events: none;
+    z-index: 3;
+}
+
 .about-page__hero-section {
     min-height: calc(100vh - 100px);
     width: 100%;
@@ -12,6 +22,8 @@
     justify-content: center;
     align-items: center;
     display: flex;
+    z-index: 2;
+    position: relative;
 }
 
 .about-page__hero-wrapper {

@@ -2,6 +2,7 @@ import React from "react";
 import {aboutContent, infoBlocksDescriptions} from "../locales/aboutContent.js";
 import CircleArrowIcon from "../assets/icons/arrow_circle_right.svg?react";
 import "../styles/aboutPage/AboutPage.css";
+import IllustrationDesktop from "../assets/illustrations/about-desktop.svg?react";
 
 export default function AboutPage({lang = 'ru', setCurrentRoute}) {
     const content = aboutContent;
@@ -15,22 +16,22 @@ export default function AboutPage({lang = 'ru', setCurrentRoute}) {
         <div className="about-page">
             <section className="about-page__hero-section">
                 <div className="about-page__hero-wrapper">
-                    <div className="about-page__illustration">
-
+                    <div className="about-page__hero-content">
+                        <h1 className="about-page__about-page__hero-title">
+                            {content.heroContentTitle[lang].textBlock1} <span
+                            className="accent-text">{content.heroContentTitle[lang].textBlock2}</span>
+                        </h1>
+                        <p className="about-page__hero-description">
+                            {content.heroContentDescription[lang]}
+                        </p>
+                        <button type="button" className="about-page__discover-btn" onClick={handleDiscoverClick}>
+                            {content.discoverBtn[lang]}
+                            <CircleArrowIcon className="about-page__discover-btn-icon"/>
+                        </button>
                     </div>
-                   <div className="about-page__hero-content">
-                       <h1 className="about-page__about-page__hero-title">
-                           {content.heroContentTitle[lang].textBlock1} <span
-                           className="accent-text">{content.heroContentTitle[lang].textBlock2}</span>
-                       </h1>
-                       <p className="about-page__hero-description">
-                           {content.heroContentDescription[lang]}
-                       </p>
-                       <button type="button" className="about-page__discover-btn" onClick={handleDiscoverClick}>
-                           {content.discoverBtn[lang]}
-                           <CircleArrowIcon className="about-page__discover-btn-icon"/>
-                       </button>
-                   </div>
+                    <div className="about-page__illustration">
+                        <IllustrationDesktop className="about-page__hero-illustration-img about-page__hero-illustration-img--desktop"/>
+                    </div>
                 </div>
             </section>
             <section className="about-page__about-section">

@@ -4,6 +4,7 @@ import {validateAge, validateHeight, validateWeight} from "../../utils/validator
 import {calculatorDailyCalories} from "../../utils/calculateCalories.js";
 import {globalError} from "../../utils/globalError.js";
 import {calculateAge} from "../../utils/calculateAge.js";
+import {GENDER_TYPES} from "../../constants/Genders.js";
 
 export default function CaloriesCalculator({
                                                lang = 'ru',
@@ -16,7 +17,7 @@ export default function CaloriesCalculator({
                                            }) {
     const initialAge = savedData.birthDate ? calculateAge(savedData.birthDate) : (Number(savedData.age) || "");
 
-    const [gender, setGender] = useState(savedData.gender || 'male');
+    const [gender, setGender] = useState(savedData.gender || GENDER_TYPES.MALE);
     const [age, setAge] = useState(Number(initialAge) || '');
     const [height, setHeight] = useState(Number(savedData.height) || '');
     const [weight, setWeight] = useState(Number(savedData.weight) || '');
@@ -26,6 +27,29 @@ export default function CaloriesCalculator({
     const [errors, setErrors] = useState({});
 
     const currentlyActivity = activitySteps[activityIndex] || activitySteps[0];
+
+    const handleBlurField = (fieldName) => {
+        if (fieldName === 'age') {
+            setErrors((prev) => ({
+                ...prev,
+                age: validateAge(age, true, lang),
+            }));
+            return;
+        }
+        if (fieldName === 'height') {
+            setErrors((prev) => ({
+                ...prev,
+                height: validateHeight(height, true, lang),
+            }));
+            return;
+        }
+        if (fieldName === 'weight') {
+            setErrors((prev) => ({
+                ...prev,
+                weight: validateWeight(weight, true, lang),
+            }));
+        }
+    };
 
     const handlerCalculate = (e) => {
         e.preventDefault();
@@ -97,18 +121,21 @@ export default function CaloriesCalculator({
                                     type="text"
                                     value={age}
                                     onChange={(e) => setAge(e.target.value)}
+                                    onBlur={() => handleBlurField('age')}
                                     className={`calculator__input ${errors.age ? 'input-error' : ''}`}
                                 />
                                 <input
                                     type="text"
                                     value={height}
                                     onChange={(e) => setHeight(e.target.value)}
+                                    onBlur={() => handleBlurField('height')}
                                     className={`calculator__input ${errors.height ? 'input-error' : ''}`}
                                 />
                                 <input
                                     type="text"
                                     value={weight}
                                     onChange={(e) => setWeight(e.target.value)}
+                                    onBlur={() => handleBlurField('weight')}
                                     className={`calculator__input ${errors.weight ? 'input-error' : ''}`}
                                 />
                             </div>

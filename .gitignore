@@ -27,3 +27,4 @@ cascade_rules.txt
 
 .Vanilla
 Vanilla/
+*.tmp

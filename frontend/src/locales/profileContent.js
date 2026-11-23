@@ -59,4 +59,12 @@ export const profileContent = {
         ru: "Вес (кг)",
         en: "Weight (kg)"
     },
+    noSavedPlans:{
+        ru: "нет сохраненных планов питания",
+        en: "no saved meal plans"
+    },
+    buildMenuBtn:{
+        ru: "СОБРАТЬ МЕНЮ",
+        en: "BUILD MENU"
+    },
 }

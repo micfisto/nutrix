@@ -1,5 +1,6 @@
 import {useState} from "react";
 import { ALLERGENS } from "../../constants/Allergens.js";
+import CloseIcon from "../../assets/icons/close_small.svg?react";
 
 export default function UserProfileFolder({
                                               lang,
@@ -108,7 +109,7 @@ export default function UserProfileFolder({
                                     onClick={() => onToggleAllergen?.(allergen)}
                                 >
                                     <span>{allergen.label?.[lang] ?? allergen.name?.[lang] ?? allergen.id}</span>
-                                    <span className="allergen-chip__remove">×</span>
+                                    <CloseIcon className="allergen-chip__remove"/>
                                 </button>
                             ))}
                         </div>
@@ -126,7 +127,9 @@ export default function UserProfileFolder({
                                         className="allergen-chip"
                                         onClick={() => onToggleAllergen?.(allergen)}
                                     >
-                                        {allergen.label?.[lang] ?? allergen.name?.[lang] ?? allergen.id}
+                                       <span>
+                                           {allergen.label?.[lang] ?? allergen.name?.[lang] ?? allergen.id}
+                                       </span>
                                     </button>
                                 ))}
                             </div>

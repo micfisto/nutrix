@@ -70,24 +70,45 @@ export const validateBirthDate = (birthDate, required = false, lang = 'ru') => {
     if (!birthDate) {
         return required ? validationErrors.birthDate.required[lang] : null;
     }
-    const selectedDate = new Date(birthDate);
-    const now = new Date();
 
-    if (isNaN(selectedDate.getTime())) {
+    const dateStr = String(birthDate).trim();
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+    if (!match) {
         return validationErrors.birthDate.invalid[lang];
     }
-    if (selectedDate > now) {
+
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+
+    if (year <= 0 || month < 1 || month > 12 || day < 1 || day > 31) {
+        return validationErrors.birthDate.invalid[lang];
+    }
+
+    const selectedDate = new Date(year, month - 1, day);
+    if (
+        isNaN(selectedDate.getTime()) ||
+        selectedDate.getFullYear() !== year ||
+        selectedDate.getMonth() !== month - 1 ||
+        selectedDate.getDate() !== day
+    ) {
+        return validationErrors.birthDate.invalid[lang];
+    }
+
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    if (selectedDate > today) {
         return validationErrors.birthDate.future[lang];
     }
 
-    const age = now.getFullYear() - selectedDate.getFullYear();
+    const age = today.getFullYear() - year;
     if (age <= 0 || age > 120) {
         return validationErrors.birthDate.invalid[lang];
     }
 
     return null;
 };
-
 export const validateAge = (age, required = false, lang = 'ru') => {
     if (!age && age !== 0) {
         return required ? validationErrors.birthDate.required[lang] : null;

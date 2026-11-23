@@ -16,8 +16,11 @@ export default function CaloriesCalculator({
                                                onCalculate
                                            }) {
     const initialAge = savedData.birthDate ? calculateAge(savedData.birthDate) : (Number(savedData.age) || "");
-
-    const [gender, setGender] = useState(savedData.gender || GENDER_TYPES.MALE);
+    const initialGender =
+        savedData.gender === GENDER_TYPES.FEMALE
+            ? GENDER_TYPES.FEMALE
+            : GENDER_TYPES.MALE;
+    const [gender, setGender] = useState(initialGender);
     const [age, setAge] = useState(Number(initialAge) || '');
     const [height, setHeight] = useState(Number(savedData.height) || '');
     const [weight, setWeight] = useState(Number(savedData.weight) || '');

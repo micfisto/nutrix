@@ -10,6 +10,8 @@ import {GENDER_OPTIONS, GENDER_TYPES} from "../../constants/Genders.js";
 import {createUpdateProfileRequestDto} from "../../dtos/userProfile.dto.js";
 import { globalError } from "../../utils/globalError.js";
 import { translations } from "../../locales/translations.js";
+import ArrowUpIcon from "../../assets/icons/arrow_drop_up.svg?react";
+import ArrowDownIcon from "../../assets/icons/arrow_drop_down.svg?react";
 
 function getProfileErrors(data, lang) {
     return {
@@ -143,6 +145,7 @@ export default function UserProfileBlock({
                         type="date"
                         readOnly={!isEditing}
                         disabled={!isEditing}
+                        max={new Date().toISOString().split("T")[0]}
                         className={`user-content__birth-date ${errors.birthDate ? "has-error" : ""}`}
                         value={formData.birthDate}
                         onChange={(e) => handleChange("birthDate", e.target.value)}
@@ -160,7 +163,7 @@ export default function UserProfileBlock({
                                     onClick={() => isEditing && setIsGenderOpen((prev) => !prev)}
                                 >
                                     <span>{currentGenderLabel}</span>
-                                    {isEditing && <span className="user-content__gender-arrow">▾</span>}
+                                    {isEditing && <ArrowDownIcon className={"user-content__gender-trigger-icon"}/>}
                                 </button>
 
                                 {isEditing && isGenderOpen && (
@@ -175,6 +178,7 @@ export default function UserProfileBlock({
                                                     onClick={() => handleSelectGender(option.value)}
                                                 >
                                                     {option.label}
+                                                    <ArrowUpIcon className={"user-content__gender-trigger-icon"}/>
                                                 </button>
                                             </li>
                                         ))}

@@ -7,6 +7,7 @@ import Footer from '../src/components/Footer.jsx';
 import AboutPage from '../src/components/AboutPage.jsx'
 import UserProfilePage from './components/profile/UserProfilePage.jsx';
 import RecipePage from "./components/RecipePage.jsx";
+import {setAuthToken} from "./services/api.js";
 
 export default function App() {
     const [currentRoute, setCurrentRoute] = useState('main');
@@ -49,6 +50,7 @@ export default function App() {
 
     const handlerLogout = () => {
 
+        setAuthToken(null);
         setIsLoggedIn(false);
         localStorage.removeItem('userData');
         setCurrentRoute('main');
@@ -91,6 +93,7 @@ export default function App() {
                         lang={lang}
                         setCurrentRoute={changeRoute}
                         isLoggedIn={isLoggedIn}
+                        onNavigateToCalculator = {handlerNavigateToCalculator}
                     />}
                 {currentRoute === 'recipes' &&
                     <RecipePage/>}

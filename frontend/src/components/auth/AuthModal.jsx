@@ -13,6 +13,11 @@ import {
 } from "../../utils/validators.js";
 import '../../styles/authPage/Auth.css';
 import {GENDER_TYPES} from "../../constants/Genders.js";
+import {ALLERGENS} from "../../constants/Allergens.js";
+import {api, setAuthToken} from "../../services/api.js";
+import {getServerErrorMessage} from "../../locales/serverErrors.js";
+import {ActivityLevel} from "../../constants/ActivitySteps.js";
+import {GoalType} from "../../constants/GoalType.js";
 
 export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn}) {
     const currentLang = lang || 'ru';
@@ -29,6 +34,40 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
     const [allergens, setAllergens] = useState([]);
 
     const [errors, setErrors] = useState({});
+    const [serverError, setServerError] = useState(null);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [registeredUser, setRegisteredUser] = useState(null);
+
+    const persistSession = (authData, extra = {}) => {
+        setAuthToken(authData.token);
+        const profile = authData.profile || {};
+        const allergenObjects = (profile.allergenIds || [])
+            .map((id) => ALLERGENS.find((a) => a.id === id))
+            .filter(Boolean);
+        const userData = {
+            id: authData.user.id,
+            email: authData.user.email,
+            name: authData.user.username || extra.name || '',
+            isLoggedIn: true,
+            gender: profile.gender ?? extra.gender ?? GENDER_TYPES.NONE,
+            birthDate: profile.birthDate ? String(profile.birthDate).slice(0, 10) : (extra.birthDate ?? null),
+            height: profile.height ?? extra.height ?? null,
+            weight: profile.weight ?? extra.weight ?? null,
+            activityLevel: profile.activityLevel ?? ActivityLevel.MODERATE,
+            goal: profile.goal ?? GoalType.MAINTAIN,
+            allergens: allergenObjects.length ? allergenObjects : (extra.allergens ?? []),
+            mealPlans: extra.mealPlans ?? [],
+        };
+        localStorage.setItem('userData', JSON.stringify(userData));
+        return userData;
+    };
+
+    const toDateInputValue = (value) => {
+        if (!value) return '';
+        const d = new Date(value);
+        if (isNaN(d.getTime())) return '';
+        return d.toISOString().slice(0, 10);
+    };
 
     const handleBlurField = (fieldName) => {
         if (fieldName === 'email') {
@@ -128,68 +167,137 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
         return nextErrors;
     };
 
-    const handleLogin = (e) => {
+    const handleLogin = async (e) => {
         e.preventDefault();
         const newErrors = getLoginErrors();
         setErrors(newErrors);
-        if (!Object.values(newErrors).some(Boolean)) {
-            console.log('Вход выполнен');
-            const userData = {email: email.trim(), isLoggedIn: true};
-            localStorage.setItem('userData', JSON.stringify(userData));
+        setServerError(null);
+        if (Object.values(newErrors).some(Boolean)) return;
+
+        setIsSubmitting(true);
+        try {
+            const authData = await api.post('/auth/login', {
+                email: email.trim(),
+                password,
+            });
+            persistSession(authData);
             if (setIsLoggedIn) setIsLoggedIn(true);
             if (setCurrentRoute) setCurrentRoute('main');
+        } catch (err) {
+            setServerError(getServerErrorMessage(err.code, currentLang));
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
-    const handleRegisterStep1 = (e) => {
+    const buildUsernameCandidates = () => {
+        const sanitize = (value) => value
+            .replace(/[^a-zа-яA-ZА-ЯёЁ0-9 _-]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+
+        const fromName = sanitize(name);
+        const fromEmail = sanitize(email.split('@')[0] || '');
+        const base = fromName.length >= 3 ? fromName : (fromEmail.length >= 3 ? fromEmail : `user_${Date.now().toString(36)}`);
+        return [base, `${base}_${Math.random().toString(36).slice(2, 6)}`];
+    };
+
+    const handleRegisterStep1 = async (e) => {
         e.preventDefault();
         const newErrors = getStep1Errors();
         setErrors(newErrors);
-        if (!Object.values(newErrors).some(Boolean)) {
+        setServerError(null);
+        if (Object.values(newErrors).some(Boolean)) return;
+
+        setIsSubmitting(true);
+        try {
+            let authData = null;
+            let lastError = null;
+            for (const username of buildUsernameCandidates()) {
+                try {
+                    authData = await api.post('/auth/register', {
+                        username,
+                        email: email.trim(),
+                        password,
+                    });
+                    break;
+                } catch (err) {
+                    lastError = err;
+                    if (err.code !== 'USER_USERNAME_ALREADY_EXISTS') throw err;
+                }
+            }
+            if (!authData) throw lastError;
+
+            setRegisteredUser(authData);
             setErrors({});
             setStep('register-step2');
+        } catch (err) {
+            setServerError(getServerErrorMessage(err.code, currentLang));
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
-    const handleRegisterStep2 = (e) => {
-        e.preventDefault();
-        const newErrors = getStep2Errors();
-        setErrors(newErrors);
-        if (Object.keys(newErrors).length > 0) return;
+    const finishRegistration = async (profilePayload = null) => {
+        const authData = registeredUser;
+        if (!authData) return;
 
-        const finalUserdata = {
-            email: email.trim(),
+        let profile = authData.profile || null;
+        if (profilePayload) {
+            try {
+                profile = await api.post('/profiles', profilePayload);
+            } catch (err) {
+                setServerError(getServerErrorMessage(err.code, currentLang));
+            }
+        }
+
+        persistSession({...authData, profile}, {
             name: name.trim(),
             gender,
             birthDate: birthDate || null,
             height: height ? Number(height) : null,
             weight: weight ? Number(weight) : null,
             allergens,
-            isLoggedIn: true
-        };
-        console.log("Данные собраны и готовы для отправки на сервер:", finalUserdata);
-        localStorage.setItem('userData', JSON.stringify(finalUserdata));
+        });
 
         if (setIsLoggedIn) setIsLoggedIn(true);
         if (setCurrentRoute) setCurrentRoute('main');
     };
 
-    const handlerSkipStep2 = () => {
-        const baseUserData = {
-            email: email.trim(),
-            name: name.trim(),
-            gender: GENDER_TYPES.NONE,
-            birthDate: null,
-            height: null,
-            weight: null,
-            allergens: [],
-            isLoggedIn: true
-        };
-        console.log("Данные собраны и готовы для отправки на сервер:", baseUserData);
-        localStorage.setItem('userData', JSON.stringify(baseUserData));
+    const handleRegisterStep2 = async (e) => {
+        e.preventDefault();
+        const newErrors = getStep2Errors();
+        setErrors(newErrors);
+        setServerError(null);
+        if (Object.keys(newErrors).length > 0) return;
 
-        if (setIsLoggedIn) setIsLoggedIn(true);
-        if (setCurrentRoute) setCurrentRoute('main');
+        const hasProfileData = birthDate && height !== '' && weight !== '';
+        const profilePayload = hasProfileData ? {
+            birthDate: toDateInputValue(birthDate) || birthDate,
+            gender,
+            height: Number(height),
+            weight: Number(weight),
+            activityLevel: ActivityLevel.MODERATE,
+            goal: GoalType.MAINTAIN,
+            allergenIds: allergens.map((a) => (typeof a === 'string' ? a : a?.id)).filter(Boolean),
+        } : null;
+
+        setIsSubmitting(true);
+        try {
+            await finishRegistration(profilePayload);
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    const handlerSkipStep2 = async () => {
+        setServerError(null);
+        setIsSubmitting(true);
+        try {
+            await finishRegistration(null);
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     const handleClearData = () => {
@@ -203,6 +311,12 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
 
     return (
         <div className="auth-page">
+            {serverError && (
+                <div className="error-field" role="alert">{serverError}</div>
+            )}
+            {isSubmitting && (
+                <div className="error-field" role="status">...</div>
+            )}
             {step === 'login' && (
                 <Login
                     email={email}

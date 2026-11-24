@@ -5,4 +5,6 @@ export class IngredientErrors {
     static InvalidNutrient = 'INGREDIENT_INVALID_NUTRIENT';
     static NameTooShort = 'INGREDIENT_NAME_TOO_SHORT';
     static NameTooLong = 'INGREDIENT_NAME_TOO_LONG';
+    static NameAlreadyExists = 'INGREDIENT_NAME_ALREADY_EXISTS';
+    static NotFound = 'INGREDIENT_NOT_FOUND';
 }

@@ -1,25 +1,30 @@
 import {DomainError} from "../errors/DomainError.js";
 import {MealErrors} from "../errors/MealErrors.js";
 import {Recipe} from "./Recipe.js";
+import {MEAL_TYPES} from "../enums/MealBuilder.constants.js";
+
+const VALID_MEAL_TYPES = Object.values(MEAL_TYPES);
 
 export class Meal {
     #id;
     #name;
+    #mealType;
     #items;
     #updatedAt;
 
-    constructor(id = crypto.randomUUID(), name, items = [], updatedAt = null) {
+    constructor(id = crypto.randomUUID(), name, mealType = MEAL_TYPES.LUNCH, items = [], updatedAt = null) {
         this.#id = id;
         this.#name = this.#validateName(name);
+        this.#mealType = this.#validateMealType(mealType);
         this.#items = this.#validateItems(items);
         this.#updatedAt = updatedAt ? new Date(updatedAt) : new Date();
     }
 
-    static create({name, items = []}) {
-        return new Meal(crypto.randomUUID(), name, items);
+    static create({name, mealType = MEAL_TYPES.LUNCH, items = []}) {
+        return new Meal(crypto.randomUUID(), name, mealType, items);
     }
 
-    static restore({id, name, items, updatedAt}) {
+    static restore({id, name, mealType, items, updatedAt}) {
         if (!id)
             throw new DomainError(MealErrors.IdRequired);
 
@@ -30,7 +35,7 @@ export class Meal {
             }))
             : [];
 
-        return new Meal(id, name, restoredItems, updatedAt);
+        return new Meal(id, name, mealType, restoredItems, updatedAt);
     }
 
     #touch() {
@@ -43,6 +48,10 @@ export class Meal {
 
     get name() {
         return this.#name;
+    }
+
+    get mealType() {
+        return this.#mealType;
     }
 
     get items() {
@@ -86,6 +95,15 @@ export class Meal {
         this.#touch();
     }
 
+    changeMealType(newMealType) {
+        this.#mealType = this.#validateMealType(newMealType);
+        this.#touch();
+    }
+
+    #validateMealType(mealType) {
+        return VALID_MEAL_TYPES.includes(mealType) ? mealType : MEAL_TYPES.LUNCH;
+    }
+
     #validateName(name) {
         if (!name || typeof name !== 'string' || !name.trim()) {
             throw new DomainError(MealErrors.NameEmpty);
@@ -102,6 +120,7 @@ export class Meal {
         return {
             id: this.#id,
             name: this.#name,
+            mealType: this.#mealType,
             items: this.#items.map(i => ({
                 recipe: i.recipe.toJSON ? i.recipe.toJSON() : i.recipe,
                 servings: i.servings

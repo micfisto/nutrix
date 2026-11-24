@@ -1,7 +1,27 @@
-import { DomainError } from "../errors/DomainError.js";
+import {DomainError} from "../errors/DomainError.js";
+import {UserErrors} from "../errors/UserErrors.js";
 
 export class Validator {
-    static string(value, { emptyError, minLength, shortError, maxLength, longError, regex, regexError, collapseSpaces = true }) {
+    static isEmail(value, errorKey = UserErrors.InvalidEmail) {
+        const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        if (typeof value !== "string" || !EMAIL_REGEX.test(value)) {
+            throw new DomainError(errorKey);
+        }
+
+        return value;
+    }
+
+    static string(value, {
+        emptyError,
+        minLength,
+        shortError,
+        maxLength,
+        longError,
+        regex,
+        regexError,
+        collapseSpaces = true
+    }) {
         if (!value || typeof value !== 'string' || !value.trim()) {
             throw new DomainError(emptyError);
         }
@@ -24,7 +44,7 @@ export class Validator {
         return result;
     }
 
-    static number(value, { min = 0, max = Infinity, errorKey }) {
+    static number(value, {min = 0, max = Infinity, errorKey}) {
         if (typeof value !== 'number' || isNaN(value) || value < min || value > max) {
             throw new DomainError(errorKey);
         }

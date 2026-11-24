@@ -1,27 +1,36 @@
 import {DomainError} from "../errors/DomainError.js";
 import {MealPlanErrors} from "../errors/MealPlanErrors.js";
 import {Meal} from "./Meal.js";
+import {GoalType} from "../enums/GoalType.js";
+import {ActivityLevel} from "../enums/ActivityLevel.js";
+
+const VALID_GOALS = Object.values(GoalType);
+const VALID_ACTIVITY_LEVELS = Object.values(ActivityLevel);
 
 export class MealPlan {
     #id;
     #userId;
     #title;
+    #goal;
+    #activityLevel;
     #entries;
     #updatedAt;
 
-    constructor(id = crypto.randomUUID(), userId, title, entries = [], updatedAt = null) {
+    constructor(id = crypto.randomUUID(), userId, title, entries = [], updatedAt = null, goal = GoalType.MAINTAIN, activityLevel = ActivityLevel.MODERATE) {
         this.#id = id;
         this.#userId = this.#validateUserId(userId);
         this.#title = this.#validateTitle(title);
+        this.#goal = this.#validateGoal(goal);
+        this.#activityLevel = this.#validateActivityLevel(activityLevel);
         this.#entries = this.#validateEntries(entries);
         this.#updatedAt = updatedAt ? new Date(updatedAt) : new Date();
     }
 
-    static create({userId, title, entries = []}) {
-        return new MealPlan(crypto.randomUUID(), userId, title, entries);
+    static create({userId, title, goal = GoalType.MAINTAIN, activityLevel = ActivityLevel.MODERATE, entries = []}) {
+        return new MealPlan(crypto.randomUUID(), userId, title, entries, null, goal, activityLevel);
     }
 
-    static restore({id, userId, title, entries, updatedAt}) {
+    static restore({id, userId, title, goal, activityLevel, entries, updatedAt}) {
         if (!id) throw new DomainError(MealPlanErrors.IdRequired);
 
         const restoredEntries = Array.isArray(entries)
@@ -33,7 +42,7 @@ export class MealPlan {
             }))
             : [];
 
-        return new MealPlan(id, userId, title, restoredEntries, updatedAt);
+        return new MealPlan(id, userId, title, restoredEntries, updatedAt, goal, activityLevel);
     }
 
     #touch() {
@@ -50,6 +59,14 @@ export class MealPlan {
 
     get title() {
         return this.#title;
+    }
+
+    get goal() {
+        return this.#goal;
+    }
+
+    get activityLevel() {
+        return this.#activityLevel;
     }
 
     get entries() {
@@ -113,6 +130,27 @@ export class MealPlan {
         this.#touch();
     }
 
+    changeGoal(goal) {
+        this.#goal = this.#validateGoal(goal);
+        this.#touch();
+    }
+
+    changeActivityLevel(activityLevel) {
+        this.#activityLevel = this.#validateActivityLevel(activityLevel);
+        this.#touch();
+    }
+
+    #validateGoal(goal) {
+        return VALID_GOALS.includes(goal) ? goal : GoalType.MAINTAIN;
+    }
+
+    #validateActivityLevel(activityLevel) {
+        const num = Number(activityLevel);
+        return Number.isFinite(num) && VALID_ACTIVITY_LEVELS.includes(num)
+            ? num
+            : ActivityLevel.MODERATE;
+    }
+
     #validateUserId(userId) {
         if (!userId) throw new DomainError(MealPlanErrors.UserIdRequired);
         return userId;
@@ -135,6 +173,8 @@ export class MealPlan {
             id: this.#id,
             userId: this.#userId,
             title: this.#title,
+            goal: this.#goal,
+            activityLevel: this.#activityLevel,
             entries: this.#entries.map(e => ({
                 day: e.day,
                 meals: e.meals.map(m => m.toJSON ? m.toJSON() : m),

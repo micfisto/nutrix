@@ -8,4 +8,7 @@ export class UserProfileErrors{
     static InvalidWeight = 'PROFILE_INVALID_WEIGHT';
     static InvalidHeight = 'PROFILE_INVALID_HEIGHT';
     static ProfileIdEmpty = 'PROFILE_ID_EMPTY';
+
+    static ProfileAlreadyExists = 'PROFILE_ALREADY_EXISTS';
+    static NotFound = 'PROFILE_NOT_FOUND';
 }

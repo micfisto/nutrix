@@ -1,6 +1,6 @@
-import {DomainError} from "../errors/DomainError.js";
-import {IngredientErrors} from "../errors/IngredientErrors.js";
-import {Validator} from "../helpers/Validator.js";
+import { DomainError } from "../errors/DomainError.js";
+import { IngredientErrors } from "../errors/IngredientErrors.js";
+import { Validator } from "../helpers/Validator.js";
 
 export class Ingredient {
     #id;
@@ -9,27 +9,71 @@ export class Ingredient {
     #proteinsPer100g;
     #fatsPer100g;
     #carbsPer100g;
+    #allergenId;
     #updatedAt;
 
-    constructor(id, name, caloriesPer100g = 0, proteinsPer100g = 0, fatsPer100g = 0, carbsPer100g = 0, updatedAt = null) {
+    constructor(
+        id,
+        name,
+        caloriesPer100g = 0,
+        proteinsPer100g = 0,
+        fatsPer100g = 0,
+        carbsPer100g = 0,
+        updatedAt = null,
+        allergenId = null
+    ) {
         this.#id = id;
         this.#name = this.#validateName(name);
         this.#caloriesPer100g = this.#validateNutrient(caloriesPer100g, IngredientErrors.InvalidCalories);
         this.#proteinsPer100g = this.#validateNutrient(proteinsPer100g, IngredientErrors.InvalidNutrient);
         this.#fatsPer100g = this.#validateNutrient(fatsPer100g, IngredientErrors.InvalidNutrient);
         this.#carbsPer100g = this.#validateNutrient(carbsPer100g, IngredientErrors.InvalidNutrient);
+        this.#allergenId = allergenId || null;
         this.#updatedAt = updatedAt ? new Date(updatedAt) : new Date();
     }
 
-    static create({name, caloriesPer100g, proteinsPer100g, fatsPer100g, carbsPer100g}) {
+    static create({
+                      name,
+                      caloriesPer100g,
+                      proteinsPer100g,
+                      fatsPer100g,
+                      carbsPer100g,
+                      allergenId = null,
+                  }) {
         const id = crypto.randomUUID();
-        return new Ingredient(id, name, caloriesPer100g, proteinsPer100g, fatsPer100g, carbsPer100g)
+        return new Ingredient(
+            id,
+            name,
+            caloriesPer100g,
+            proteinsPer100g,
+            fatsPer100g,
+            carbsPer100g,
+            null,
+            allergenId
+        );
     }
 
-    static restore({id, name, caloriesPer100g, proteinsPer100g, fatsPer100g, carbsPer100g, updatedAt}) {
-        if (!id)
-            throw new DomainError(IngredientErrors.IdRequired);
-        return new Ingredient(id, name, caloriesPer100g, proteinsPer100g, fatsPer100g, carbsPer100g, updatedAt)
+    static restore({
+                       id,
+                       name,
+                       caloriesPer100g,
+                       proteinsPer100g,
+                       fatsPer100g,
+                       carbsPer100g,
+                       updatedAt,
+                       allergenId = null,
+                   }) {
+        if (!id) throw new DomainError(IngredientErrors.IdRequired);
+        return new Ingredient(
+            id,
+            name,
+            caloriesPer100g,
+            proteinsPer100g,
+            fatsPer100g,
+            carbsPer100g,
+            updatedAt,
+            allergenId
+        );
     }
 
     get id() {
@@ -54,6 +98,10 @@ export class Ingredient {
 
     get carbsPer100g() {
         return this.#carbsPer100g;
+    }
+
+    get allergenId() {
+        return this.#allergenId;
     }
 
     get updatedAt() {
@@ -89,8 +137,13 @@ export class Ingredient {
         this.#touch();
     }
 
+    changeAllergenId(allergenId) {
+        this.#allergenId = allergenId || null;
+        this.#touch();
+    }
+
     #validateNutrient(val, errorKey) {
-        return Validator.number(val, {min: 0, errorKey})
+        return Validator.number(val, { min: 0, errorKey });
     }
 
     #validateName(name) {
@@ -100,11 +153,11 @@ export class Ingredient {
             shortError: IngredientErrors.NameTooShort,
             maxLength: 50,
             longError: IngredientErrors.NameTooLong,
-            collapseSpaces: true
+            collapseSpaces: true,
         });
     }
 
-    toJSON(){
+    toJSON() {
         return {
             id: this.#id,
             name: this.#name,
@@ -112,7 +165,8 @@ export class Ingredient {
             proteinsPer100g: this.#proteinsPer100g,
             fatsPer100g: this.#fatsPer100g,
             carbsPer100g: this.#carbsPer100g,
-            updatedAt: this.#updatedAt
+            allergenId: this.#allergenId,
+            updatedAt: this.#updatedAt,
         };
     }
 }

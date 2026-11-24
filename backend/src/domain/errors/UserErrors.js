@@ -1,9 +1,4 @@
 export class UserErrors {
-    static LoginEmpty = 'USER_LOGIN_EMPTY';
-    static LoginTooShort = 'USER_LOGIN_TOO_SHORT';
-    static LoginTooLong = 'USER_LOGIN_TOO_LONG';
-    static InvalidLogin = 'USER_INVALID_LOGIN';
-
     static UsernameEmpty = 'USER_USERNAME_EMPTY';
     static UsernameTooShort = 'USER_USERNAME_TOO_SHORT';
     static UsernameTooLong = 'USER_USERNAME_TOO_LONG';
@@ -22,7 +17,7 @@ export class UserErrors {
     static IdRequired = 'USER_ID_REQUIRED';
 
     static EmailAlreadyExists = 'USER_EMAIL_ALREADY_EXISTS';
-    static LoginAlreadyExists = 'USER_LOGIN_ALREADY_EXISTS';
+    static UsernameAlreadyExists = 'USER_USERNAME_ALREADY_EXISTS';
 
     static NotFound = 'USER_NOT_FOUND';
 

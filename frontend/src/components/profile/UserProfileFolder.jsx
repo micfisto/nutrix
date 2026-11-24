@@ -13,13 +13,20 @@ export default function UserProfileFolder({
                                               onDownloadPlan,
                                               onEditPlan,
                                               onDeletePlan,
-                                              onCreateMealPlan
+                                              onNavigateToCalculator
                                           }) {
     const [activeTab, setActiveTab] = useState("meals");
 
     const availableAllergens = allAllergens.filter(
         (item) => !selectedAllergens.some((selected) => selected.id === item.id)
     );
+
+    const handlerRationClick = () => {
+        if (onNavigateToCalculator)
+            onNavigateToCalculator();
+        else
+            setCurrentRoute('main');
+    };
 
     return (
         <div className="profile-page__folder-wrapper">
@@ -41,7 +48,7 @@ export default function UserProfileFolder({
                             <button
                                 type="button"
                                 className="my-meals-empty__btn"
-                                onClick={() => (onCreateMealPlan ? onCreateMealPlan() : setCurrentRoute?.("main"))}
+                                onClick={handlerRationClick}
                             >
                                 {content.buildMenuBtn?.[lang]}
                             </button>

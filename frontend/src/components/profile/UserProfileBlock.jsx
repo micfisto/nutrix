@@ -33,6 +33,7 @@ export default function UserProfileBlock({
                                          }) {
     const [isEditing, setIsEditing] = useState(false);
     const [isGenderOpen, setIsGenderOpen] = useState(false);
+    const [isBirthDateFocused, setIsBirthDateFocused] = useState(false);
 
     const genderOptions = GENDER_OPTIONS.map((option) => ({
         value: option.value,
@@ -50,6 +51,7 @@ export default function UserProfileBlock({
 
     useEffect(() => {
         if (isEditing) return;
+        setIsBirthDateFocused(false);
         setFormData({
             name: savedData?.name ?? "",
             email: savedData?.email ?? "",
@@ -142,9 +144,10 @@ export default function UserProfileBlock({
                     />
 
                     <input
-                        type="date"
+                        type={formData.birthDate || (isEditing && isBirthDateFocused) ? "date" : "text"}
                         readOnly={!isEditing}
                         disabled={!isEditing}
+                        placeholder={content.birthDateLabel[lang]}
                         max={new Date().toISOString().split("T")[0]}
                         className={`user-content__birth-date ${errors.birthDate ? "has-error" : ""}`}
                         value={formData.birthDate}

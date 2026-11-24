@@ -2,7 +2,6 @@
 
 .profile-page__user-profile-block {
     width: 100%;
-    max-width: 418px;
     height: 100%;
     flex-shrink: 0;
     align-items: center;

@@ -9,17 +9,18 @@ export class InMemoryUserRepository {
     }
 
     async findByEmail(email) {
-        for (const rawUser of this.#users.values()){
-            if(rawUser.email === email){
+        const normalizedEmail = String(email || '').toLowerCase();
+        for (const rawUser of this.#users.values()) {
+            if (String(rawUser.email || '').toLowerCase() === normalizedEmail) {
                 return UserMapper.toDomain(rawUser);
             }
         }
         return null;
     }
 
-    async findByLogin(login) {
+    async findByUsername(username) {
         for (const rawUser of this.#users.values()){
-            if(rawUser.login === login){
+            if(rawUser.username === username){
                 return UserMapper.toDomain(rawUser);
             }
         }

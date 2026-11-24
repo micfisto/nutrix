@@ -2,15 +2,15 @@ import {UserMapper} from "../../mappers/UserMapper.js";
 import {InfrastructureError} from "../../../domain/errors/InfrastructureError.js";
 
 export class OrmUserRepository {
-    #ormModel;
+    #prisma;
 
-    constructor(ormModel) {
-        this.#ormModel = ormModel;
+    constructor(prisma) {
+        this.#prisma = prisma;
     }
 
     async findById(id) {
         try {
-            const rawUser = await this.#ormModel.findUnique({where: {id}});
+            const rawUser = await this.#prisma.user.findUnique({where: {id}});
             return UserMapper.toDomain(rawUser);
         } catch (err) {
             throw new InfrastructureError('DATABASE_QUERY_ERROR', err);
@@ -19,16 +19,16 @@ export class OrmUserRepository {
 
     async findByEmail(email) {
         try {
-            const rawUser = await this.#ormModel.findUnique({where: {email}});
+            const rawUser = await this.#prisma.user.findUnique({where: {email}});
             return UserMapper.toDomain(rawUser);
         } catch (err) {
             throw new InfrastructureError('DATABASE_QUERY_ERROR', err);
         }
     }
 
-    async findByLogin(login) {
+    async findByUsername(username) {
         try {
-            const rawUser = await this.#ormModel.findUnique({where: {email: login}});
+            const rawUser = await this.#prisma.user.findUnique({where: {username}});
             return UserMapper.toDomain(rawUser);
         } catch (err) {
             throw new InfrastructureError('DATABASE_QUERY_ERROR', err);
@@ -38,12 +38,13 @@ export class OrmUserRepository {
     async save(user) {
         try {
             const data = UserMapper.toPersistence(user);
+            const { id, ...fields } = data;
 
-            await this.#ormModel.upsert({
-                where: {id: data.id},
-                update: data,
-                create: data
-            })
+            await this.#prisma.user.upsert({
+                where: { id },
+                update: fields,
+                create: data,
+            });
         } catch (err) {
             throw new InfrastructureError('DATABASE_SAVE_ERROR', err);
         }

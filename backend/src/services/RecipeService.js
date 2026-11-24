@@ -18,7 +18,9 @@ export class RecipeService {
             }
             return {
                 ingredient: ingredientInstance,
-                amountInGrams: item.amountInGrams
+                amount: item.amount ?? item.amountInGrams,
+                amountInGrams: item.amountInGrams,
+                unit: item.unit
             };
         }));
 
@@ -48,13 +50,13 @@ export class RecipeService {
         return await this.#saveRecipe(recipe);
     }
 
-    async addIngredientToRecipe({recipeId, ingredientId, amountInGrams}) {
+    async addIngredientToRecipe({recipeId, ingredientId, amount, amountInGrams, unit}) {
         const recipe = await this.#getRecipeById(recipeId);
         const ingredient = await ingredientRepository.findById(ingredientId);
         if (!ingredient)
             throw new DomainError(IngredientErrors.NotFound);
 
-        recipe.addIngredient(ingredient, amountInGrams);
+        recipe.addIngredient(ingredient, amount ?? amountInGrams, unit);
         return await this.#saveRecipe(recipe);
     }
 
@@ -71,11 +73,13 @@ export class RecipeService {
     }
 
     async getRecipeById(id) {
-        return await this.#getRecipeById(id);
+        const recipe = await this.#getRecipeById(id);
+        return recipe.toJSON();
     }
 
     async getAllRecipes() {
-        return await recipeRepository.findAll();
+        const recipes = await recipeRepository.findAll();
+        return recipes.map(r => r.toJSON());
     }
 
     async #getRecipeById(id) {

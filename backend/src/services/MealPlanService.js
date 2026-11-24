@@ -1,34 +1,46 @@
 import {mealPlanRepository} from '../infrastructure/repositories/MealPlanRepository.js';
 import {mealRepository} from '../infrastructure/repositories/MealRepository.js';
 import {MealPlan} from '../domain/entities/MealPlan.js';
+import {Meal} from '../domain/entities/Meal.js';
 import {DomainError} from '../domain/errors/DomainError.js';
 import {MealPlanErrors} from '../domain/errors/MealPlanErrors.js';
 import {MealErrors} from '../domain/errors/MealErrors.js';
 
 export class MealPlanService {
 
-    async createMealPlan({userId, title, entries = []}) {
+    async createMealPlan({userId, title, goal, activityLevel, entries = []}) {
         const resolvedEntries = await Promise.all(entries.map(async entry => ({
             day: entry.day,
-            meals: await Promise.all(entry.meals.map(async m => {
-                let mealInstance = m.meal || m;
-                if (!mealInstance && m.mealId) {
-                    mealInstance = await mealRepository.findById(m.mealId);
-                    if (!mealInstance)
+            meals: await Promise.all((entry.meals || []).map(async m => {
+                if (m instanceof Meal) return m;
+                if (m?.meal instanceof Meal) return m.meal;
+                if (m?.mealId) {
+                    const foundMeal = await mealRepository.findById(m.mealId);
+                    if (!foundMeal)
                         throw new DomainError(MealErrors.NotFound);
+                    return foundMeal;
                 }
-                return mealInstance;
+                throw new DomainError(MealPlanErrors.InvalidMeal);
             }))
         })));
 
-        const mealPlan = MealPlan.create({userId, title, entries: resolvedEntries});
+        const mealPlan = MealPlan.create({userId, title, goal, activityLevel, entries: resolvedEntries});
         return await this.#saveMealPlan(mealPlan);
     }
 
-    async updateMealPlanTitle({id, title}) {
+    async updateMealPlan({id, title, goal, activityLevel}) {
         /**@type {MealPlan}*/
         const mealPlan = await this.#getMealPlanById(id);
-        mealPlan.changeTitle(title);
+
+        if (title !== undefined)
+            mealPlan.changeTitle(title);
+
+        if (goal !== undefined)
+            mealPlan.changeGoal(goal);
+
+        if (activityLevel !== undefined)
+            mealPlan.changeActivityLevel(activityLevel);
+
         return await this.#saveMealPlan(mealPlan);
     }
 
@@ -55,11 +67,13 @@ export class MealPlanService {
     }
 
     async getMealPlanById(id) {
-        return await this.#getMealPlanById(id);
+        const mealPlan = await this.#getMealPlanById(id);
+        return mealPlan.toJSON();
     }
 
     async getMealPlansByUserId(userId) {
-        return await mealPlanRepository.findByUserId(userId);
+        const mealPlans = await mealPlanRepository.findByUserId(userId);
+        return mealPlans.map(mp => mp.toJSON());
     }
 
     async #getMealPlanById(id) {

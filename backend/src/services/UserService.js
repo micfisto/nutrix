@@ -1,52 +1,58 @@
-import {userRepository} from '../infrastructure/repositories/userRepository.js';
+import {userRepository} from '../infrastructure/repositories/UserRepository.js';
 import {User} from '../domain/entities/User.js';
 import {DomainError} from '../domain/errors/DomainError.js';
 import {UserErrors} from '../domain/errors/UserErrors.js';
 
 export class UserService {
 
-    async registerUser({login, username, email, passwordHash, role}) {
-        const existingByLogin = await userRepository.findByLogin({login});
-        if(existingByLogin)
-            throw new DomainError(UserErrors.LoginAlreadyExists);
+    async registerUser({username, email, passwordHash, role}) {
+        const existingByUsername = await userRepository.findByUsername(username);
+        if(existingByUsername)
+            throw new DomainError(UserErrors.UsernameAlreadyExists);
 
         const existingByEmail = await userRepository.findByEmail(email);
         if (existingByEmail)
             throw new DomainError(UserErrors.EmailAlreadyExists);
 
         const user = User.create({
-            login,
             username,
             email,
             passwordHash,
             role
         });
 
-        await this.#saveUser(user);
+        return await this.#saveUser(user);
     }
 
-    async updateUser({id, login, username, email}) {
+    async updateUser({id, username, email}) {
         /**@type {User}*/
         const user = await this.#getUserById(id);
 
-        if (login !== undefined)
-            user.changeLogin(login);
+        if (username !== undefined) {
+            const existingByUsername = await userRepository.findByUsername(username);
+            if (existingByUsername && existingByUsername.id !== id)
+                throw new DomainError(UserErrors.UsernameAlreadyExists);
 
-        if (username !== undefined)
             user.changeUsername(username);
+        }
 
-        if (email !== undefined)
+        if (email !== undefined) {
+            const existingByEmail = await userRepository.findByEmail(email);
+            if (existingByEmail && existingByEmail.id !== id)
+                throw new DomainError(UserErrors.EmailAlreadyExists);
+
             user.changeEmail(email);
+        }
 
-        await this.#saveUser(user);
+        return await this.#saveUser(user);
     }
 
-    async updatePassword({id, password}) {
+    async updatePassword({id, passwordHash}) {
         /**@type {User}*/
         const user = await this.#getUserById(id);
-        user.changePassword(password);
+        user.changePassword(passwordHash);
 
-        await this.#saveUser(user);
+        return await this.#saveUser(user);
     }
 
     async updateRole({id, role}) {
@@ -54,7 +60,7 @@ export class UserService {
         const user = await this.#getUserById(id);
         user.changeRole(role);
 
-        await this.#saveUser(user);
+        return await this.#saveUser(user);
     }
 
     async deactivateUser(id) {
@@ -62,7 +68,7 @@ export class UserService {
         const user = await this.#getUserById(id);
         user.deactivate();
 
-        await this.#saveUser(user);
+        return await this.#saveUser(user);
     }
 
     async deleteUser(id) {
@@ -70,7 +76,7 @@ export class UserService {
         const user = await this.#getUserById(id);
         user.delete();
 
-        await this.#saveUser(user);
+        return await this.#saveUser(user);
     }
 
     async recoverUser(id) {
@@ -78,7 +84,12 @@ export class UserService {
         const user = await this.#getUserById(id);
         user.recover();
 
-        await this.#saveUser(user);
+        return await this.#saveUser(user);
+    }
+
+    async getUserById(id) {
+        const user = await this.#getUserById(id);
+        return user.toJSON();
     }
 
     async #getUserById(id) {

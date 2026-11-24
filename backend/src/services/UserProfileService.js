@@ -5,7 +5,7 @@ import {UserProfileErrors} from '../domain/errors/UserProfileErrors.js';
 
 export class UserProfileService {
 
-    async createProfile({userId, birthDate, weight, height, activityLevel, goal, allergenIds, favoriteRecipeIds}) {
+    async createProfile({userId, birthDate, gender, weight, height, activityLevel, goal, allergenIds, favoriteRecipeIds}) {
         const existing = await userProfileRepository.findByUserId(userId);
         if (existing)
             throw new DomainError(UserProfileErrors.ProfileAlreadyExists);
@@ -13,6 +13,7 @@ export class UserProfileService {
         const profile = UserProfile.create({
             userId,
             birthDate,
+            gender,
             weight,
             height,
             activityLevel,
@@ -24,12 +25,15 @@ export class UserProfileService {
         return await this.#saveProfile(profile);
     }
 
-    async updateProfile({userId, birthDate, weight, height, activityLevel, goal}) {
+    async updateProfile({userId, birthDate, gender, weight, height, activityLevel, goal}) {
         /**@type {UserProfile}*/
         const profile = await this.#getProfileByUserId(userId);
 
         if (birthDate !== undefined)
             profile.changeBirthDate(birthDate);
+
+        if (gender !== undefined)
+            profile.changeGender(gender);
 
         if (weight !== undefined)
             profile.changeWeight(weight);
@@ -71,7 +75,8 @@ export class UserProfileService {
     }
 
     async getProfileByUserId(userId) {
-        return await this.#getProfileByUserId(userId);
+        const profile = await this.#getProfileByUserId(userId);
+        return profile.toJSON();
     }
 
     async #getProfileByUserId(userId) {

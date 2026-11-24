@@ -7,7 +7,7 @@ import {RecipeErrors} from '../domain/errors/RecipeErrors.js';
 
 export class MealService {
 
-    async createMeal({name, items = []}) {
+    async createMeal({name, mealType, items = []}) {
         const resolvedItems = await Promise.all(items.map(async item => {
             let recipeInstance = item.recipe;
             if (!recipeInstance && item.recipeId) {
@@ -17,11 +17,11 @@ export class MealService {
             }
             return {
                 recipe: recipeInstance,
-                servings: item.servings
+                servings: item.servings ?? 1
             };
         }));
 
-        const meal = Meal.create({name, items: resolvedItems});
+        const meal = Meal.create({name, mealType, items: resolvedItems});
         return await this.#saveMeal(meal);
     }
 
@@ -29,6 +29,13 @@ export class MealService {
         /**@type {Meal}*/
         const meal = await this.#getMealById(id);
         meal.changeName(name);
+        return await this.#saveMeal(meal);
+    }
+
+    async updateMealType({id, mealType}) {
+        /**@type {Meal}*/
+        const meal = await this.#getMealById(id);
+        meal.changeMealType(mealType);
         return await this.#saveMeal(meal);
     }
 
@@ -55,11 +62,13 @@ export class MealService {
     }
 
     async getMealById(id) {
-        return await this.#getMealById(id);
+        const meal = await this.#getMealById(id);
+        return meal.toJSON();
     }
 
     async getAllMeals() {
-        return await mealRepository.findAll();
+        const meals = await mealRepository.findAll();
+        return meals.map(m => m.toJSON());
     }
 
     async #getMealById(id) {

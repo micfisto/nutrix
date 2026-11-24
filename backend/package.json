@@ -10,16 +10,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/micfisto/nutrition-assistant.git"
+    "url": "git+https://github.com/micfisto/nutrix.git"
   },
   "private": true,
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/micfisto/nutrition-assistant/issues"
+    "url": "https://github.com/micfisto/nutrix/issues"
   },
-  "homepage": "https://github.com/micfisto/nutrition-assistant#readme",
+  "homepage": "https://github.com/micfisto/nutrix#readme",
   "description": "",
   "dependencies": {
     "@prisma/client": "^6.19.3",

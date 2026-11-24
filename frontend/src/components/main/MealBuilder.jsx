@@ -11,6 +11,8 @@ import {
 import {createMealPLanRequestDto} from "../../dtos/mealPlanRequest.dto.js";
 import {createMealPlanResponseDto, mapRecipeToCardDto} from "../../dtos/mealPlanResponse.dto.js";
 import {mockRawMealPlanResponse, mockAlternativeRecipes} from "../../mocks/mealPlan.mock.js";
+import {api} from "../../services/api.js";
+import {getServerErrorMessage} from "../../locales/serverErrors.js";
 import Ingredients from "./mealBuilderComponents/Ingredients.MealBuilderComponent.jsx";
 import MealPlans from "./mealBuilderComponents/MealPlans.MealBuilderComponent.jsx";
 
@@ -105,6 +107,9 @@ export default function MealBuilder({
     const [hasGeneratedPlan, setHasGeneratedPlan] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [selectedRecipeForModal, setSelectedRecipeForModal] = useState(null);
+    const [serverError, setServerError] = useState(null);
+    const [saveNotice, setSaveNotice] = useState(null);
+    const [isSaving, setIsSaving] = useState(false);
 
     const handleCheckboxChange = (mealSettingName) => {
         setMealsConfig(prev => ({...prev, [mealSettingName]: !prev[mealSettingName]}));
@@ -313,8 +318,50 @@ export default function MealBuilder({
         : 0;
     const fillWidthPercent = Math.min(progressPercent, 100);
 
-    const handleSavePlan = () => {
-        console.log("Сохранение плана в профиль:", mealPlan);
+    const handleSavePlan = async () => {
+        if (!mealPlan || isSaving) return;
+        setServerError(null);
+        setSaveNotice(null);
+
+        if (!savedData?.isLoggedIn) {
+            setServerError(getServerErrorMessage('UNAUTHORIZED', lang));
+            return;
+        }
+
+        setIsSaving(true);
+        try {
+            const entries = [];
+            for (const entry of mealPlan.entries || []) {
+                const meals = [];
+                for (const meal of entry.meals || []) {
+                    const createdMeal = await api.post('/meals', {
+                        name: meal.title,
+                        mealType: meal.mealType,
+                        items: [{recipeId: meal.recipeId, servings: 1}],
+                    });
+                    meals.push({mealId: createdMeal.id});
+                }
+                entries.push({day: entry.day, meals});
+            }
+
+            const savedPlan = await api.post('/meal-plans', {
+                title: `Meal plan ${new Date().toISOString().slice(0, 10)}`,
+                goal: mealPlan.goal || goal,
+                activityLevel: savedData?.activityLevel ?? 1.55,
+                entries,
+            });
+
+            const stored = JSON.parse(localStorage.getItem('userData') || '{}');
+            const plans = Array.isArray(stored.mealPlans) ? stored.mealPlans : [];
+            stored.mealPlans = [savedPlan, ...plans];
+            localStorage.setItem('userData', JSON.stringify(stored));
+
+            setSaveNotice(getServerErrorMessage('PLAN_SAVED', lang));
+        } catch (err) {
+            setServerError(getServerErrorMessage(err.code, lang));
+        } finally {
+            setIsSaving(false);
+        }
     };
 
     const handleDownloadPdf = () => {
@@ -465,13 +512,19 @@ export default function MealBuilder({
                     </span>
                             </div>
                         </div>
+                        {(serverError || saveNotice) && (
+                            <p className={"meal-builder__server-message"} role={serverError ? "alert" : "status"}>
+                                {serverError || saveNotice}
+                            </p>
+                        )}
                         <div className={"meal-builder__buttons-container"}>
                             <button
                                 type={"button"}
                                 className={"meal-builder__save-btn"}
                                 onClick={handleSavePlan}
+                                disabled={isSaving}
                             >
-                                {content.saveBtn[lang]}
+                                {isSaving ? '...' : content.saveBtn[lang]}
                             </button>
                             <button
                                 type={"button"}

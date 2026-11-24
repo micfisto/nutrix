@@ -1,4 +1,9 @@
 import { ALLOWED_MEAL_TYPES, DAYS_ORDER, INGREDIENT_UNITS } from "../constants/MealBuilder.constants.js";
+import { GoalType } from "../constants/GoalType.js";
+import { ActivityLevel } from "../constants/ActivitySteps.js";
+
+const VALID_ACTIVITY_LEVELS = Object.values(ActivityLevel);
+const VALID_GOALS = Object.values(GoalType);
 
 function toNonEmptyString(value) {
     return typeof value === "string" && value.trim().length > 0 ? value.trim() : null;
@@ -36,10 +41,13 @@ function normalizeIngredient(raw) {
         return null;
     }
 
+    const unit = normalizeUnit(raw.unit);
+
     return {
         name,
         amount,
-        unit: normalizeUnit(raw.unit),
+        amountInGrams: unit === INGREDIENT_UNITS.GRAM ? amount : toFiniteNumber(raw.amountInGrams),
+        unit,
     };
 }
 
@@ -106,7 +114,13 @@ export function mapRecipeToCardDto(rawMeal, repeatedRecipeIds = []) {
 export function createMealPlanResponseDto(rawResponse) {
     if (!rawResponse || typeof rawResponse !== "object") {
         console.warn("[mealPlanResponse.dto] Невалидный ответ плана питания:", rawResponse);
-        return { id: null, progressPercent: null, entries: [] };
+        return {
+            id: null,
+            goal: GoalType.MAINTAIN,
+            activityLevel: ActivityLevel.MODERATE,
+            progressPercent: null,
+            entries: [],
+        };
     }
 
     const rawEntries = Array.isArray(rawResponse.entries) ? rawResponse.entries : [];
@@ -144,8 +158,21 @@ export function createMealPlanResponseDto(rawResponse) {
         })
         .filter(Boolean);
 
+    const goal =
+        typeof rawResponse.goal === "string" && VALID_GOALS.includes(rawResponse.goal)
+            ? rawResponse.goal
+            : GoalType.MAINTAIN;
+
+    const rawActivity = Number(rawResponse.activityLevel);
+    const activityLevel =
+        Number.isFinite(rawActivity) && VALID_ACTIVITY_LEVELS.includes(rawActivity)
+            ? rawActivity
+            : ActivityLevel.MODERATE;
+
     return {
         id: toNonEmptyString(rawResponse.id),
+        goal,
+        activityLevel,
         progressPercent: toFiniteNumber(rawResponse.progressPercent),
         entries,
     };

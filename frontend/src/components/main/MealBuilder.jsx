@@ -13,6 +13,7 @@ import {createMealPlanResponseDto, mapRecipeToCardDto} from "../../dtos/mealPlan
 import {mockRawMealPlanResponse, mockAlternativeRecipes} from "../../mocks/mealPlan.mock.js";
 import {api} from "../../services/api.js";
 import {getServerErrorMessage} from "../../locales/serverErrors.js";
+import {openMealPlanPrint} from "../../utils/mealPlanPdf.js";
 import Ingredients from "./mealBuilderComponents/Ingredients.MealBuilderComponent.jsx";
 import MealPlans from "./mealBuilderComponents/MealPlans.MealBuilderComponent.jsx";
 
@@ -365,7 +366,15 @@ export default function MealBuilder({
     };
 
     const handleDownloadPdf = () => {
-        console.log("Скачивания плана в pdf:", mealPlan);
+        if (!mealPlan) return;
+        openMealPlanPrint({
+            mealPlan,
+            content,
+            lang,
+            weekTotals,
+            dailyAverage,
+            targetCalories,
+        });
     };
 
     return (

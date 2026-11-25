@@ -128,5 +128,17 @@ export const mainContent = {
         gram: {ru: "г", en: "g"},
         milliliter: {ru: "мл", en: "ml"},
         piece: {ru: "шт", en: "pcs"}
+    },
+    pdfTitle: {
+        ru: "Меню на неделю",
+        en: "Weekly meal plan"
+    },
+    cookingTimeLabel: {
+        ru: "Время готовки:",
+        en: "Cooking time:"
+    },
+    instructionsLabel: {
+        ru: "Приготовление",
+        en: "Instructions"
     }
 };

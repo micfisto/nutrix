@@ -1,6 +1,6 @@
 import {recipeRepository} from '../infrastructure/repositories/RecipeRepository.js';
 import {userProfileRepository} from '../infrastructure/repositories/UserProfileRepository.js';
-import {goals, GoalType} from '../domain/enums/GoalType.js';
+import {GoalType} from '../domain/enums/GoalType.js';
 import {
     MEAL_TYPES,
     DAYS_ORDER,
@@ -50,7 +50,6 @@ export class MealPlanGeneratorService {
         }
 
         const dailyTarget = weeklyTarget / DAYS_ORDER.length;
-        const goalConfig = goals.find((g) => g.value === goal) || goals.find((g) => g.value === GoalType.MAINTAIN);
         const allergenSet = await this.#resolveAllergens(userId, allergenIds);
 
         const recipes = await recipeRepository.findAll();
@@ -61,13 +60,19 @@ export class MealPlanGeneratorService {
             throw new DomainError(MealPlanErrors.InvalidMeal);
         }
 
-        const entries = isBatchCooking
-            ? this.#generateBatchWeek(slotsConfig, pools, dailyTarget, goalConfig)
-            : this.#generateVariedWeek(slotsConfig, pools, dailyTarget, goalConfig);
+        const entries = this.#generateVariedWeek(slotsConfig, pools, dailyTarget, isBatchCooking);
 
         const weekTotals = this.#sumEntries(entries);
+        if (
+            weeklyTarget > 0 &&
+            weekTotals.calories > 0 &&
+            Math.abs(weekTotals.calories - weeklyTarget) > WEEKLY_TOLERANCE
+        ) {
+            this.#applyWeeklyCorrection(entries, weeklyTarget / weekTotals.calories);
+        }
+        const correctedTotals = this.#sumEntries(entries);
         const progressPercent = weeklyTarget > 0
-            ? Math.round((weekTotals.calories / weeklyTarget) * 100)
+            ? Math.round((correctedTotals.calories / weeklyTarget) * 100)
             : 0;
 
         return {
@@ -203,14 +208,19 @@ export class MealPlanGeneratorService {
         return weights;
     }
 
-    #generateVariedWeek(slots, pools, dailyTarget, goalConfig) {
+    #generateVariedWeek(slots, pools, dailyTarget, groupedRepeats = false) {
         const weights = this.#slotWeights(slots);
-        const weekUsage = new Map(); // recipeId -> count
+        const queues = {};
+
+        for (const mealType of Object.values(MEAL_TYPES)) {
+            const slotCount = slots.filter((s) => s === mealType).length * DAYS_ORDER.length;
+            queues[mealType] = this.#buildRepeatQueue(pools[mealType] || [], slotCount, groupedRepeats);
+        }
+
         const entries = [];
 
         for (const day of DAYS_ORDER) {
             const dayMeals = [];
-            const dayUsedRecipes = new Set();
 
             slots.forEach((mealType, index) => {
                 // Для перекусов ключ формируем по позиции среди перекусов
@@ -223,11 +233,9 @@ export class MealPlanGeneratorService {
                 }
 
                 const slotTarget = dailyTarget * w;
-                const recipe = this.#pickRecipe(pools[mealType], slotTarget, goalConfig, weekUsage, dayUsedRecipes);
+                const recipe = queues[mealType]?.shift();
                 if (!recipe) return;
 
-                dayUsedRecipes.add(recipe.id);
-                weekUsage.set(recipe.id, (weekUsage.get(recipe.id) || 0) + 1);
                 dayMeals.push(this.#buildMealCard(day, index, mealType, recipe, slotTarget));
             });
 
@@ -238,91 +246,56 @@ export class MealPlanGeneratorService {
         return entries;
     }
 
-    #generateBatchWeek(slots, pools, dailyTarget, goalConfig) {
-        // Готовим один день и повторяем его всю неделю (batch-cooking)
-        const weights = this.#slotWeights(slots);
-        const templateMeals = [];
+    #buildRepeatQueue(pool, totalSlots, grouped = false) {
+        if (!pool || pool.length === 0 || totalSlots <= 0) return [];
 
-        slots.forEach((mealType, index) => {
-            let w;
-            if (mealType === MEAL_TYPES.SNACK) {
-                const snackIndex = slots.slice(0, index).filter((s) => s === MEAL_TYPES.SNACK).length;
-                w = weights[`${MEAL_TYPES.SNACK}:${snackIndex}`] ?? weights[MEAL_TYPES.SNACK] ?? 0;
-            } else {
-                w = weights[mealType] ?? 0;
+        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+
+        let distinct = Math.min(shuffled.length, Math.max(1, Math.round(totalSlots / 2.5)));
+        while (distinct > 1 && 3 * distinct < totalSlots) distinct += 1;
+        while (distinct > 1 && 2 * distinct > totalSlots) distinct -= 1;
+        distinct = Math.min(distinct, shuffled.length);
+
+        const selected = shuffled.slice(0, distinct);
+        const counts = selected.map(() => 2);
+        let remaining = totalSlots - 2 * distinct;
+
+        const bonusIndexes = selected.map((_, i) => i).sort(() => Math.random() - 0.5);
+        for (const i of bonusIndexes) {
+            if (remaining <= 0) break;
+            if (counts[i] < 3) {
+                counts[i] += 1;
+                remaining -= 1;
             }
+        }
 
-            const slotTarget = dailyTarget * w;
-            const recipe = this.#pickRecipe(pools[mealType], slotTarget, goalConfig, new Map(), new Set());
-            if (!recipe) return;
-            templateMeals.push({mealType, recipe, slotTarget});
+        if (grouped) {
+            const runs = selected.map((recipe, i) => ({recipe, count: counts[i]}));
+            const buildRuns = (list) => {
+                const q = [];
+                for (const run of list) {
+                    for (let j = 0; j < run.count; j++) q.push(run.recipe);
+                }
+                return q;
+            };
+
+            let queue = buildRuns([...runs].sort(() => Math.random() - 0.5));
+            while (queue.length < totalSlots) {
+                queue.push(...buildRuns([...runs].sort(() => Math.random() - 0.5)));
+            }
+            return queue.slice(0, totalSlots);
+        }
+
+        const queue = [];
+        selected.forEach((recipe, i) => {
+            for (let j = 0; j < counts[i]; j++) queue.push(recipe);
         });
 
-        return DAYS_ORDER.map((day) => ({
-            day,
-            meals: templateMeals.map((item, index) =>
-                this.#buildMealCard(day, index, item.mealType, item.recipe, item.slotTarget)
-            ),
-        }));
-    }
-
-    #pickRecipe(pool, slotTarget, goalConfig, weekUsage, dayUsedRecipes) {
-        if (!pool || pool.length === 0) return null;
-
-        let best = null;
-        let bestScore = Infinity;
-
-        for (const recipe of pool) {
-            if (dayUsedRecipes.has(recipe.id)) continue;
-
-            const perServing = recipe.nutrientsPerServing;
-            const calDiff = Math.abs(perServing.calories - slotTarget);
-            const usagePenalty = (weekUsage.get(recipe.id) || 0) * 40;
-            const goalTagBonus = goalConfig?.tag && (recipe.tags || []).includes(goalConfig.tag) ? -15 : 0;
-            const macroPenalty = this.#macroDeviation(recipe, slotTarget, goalConfig);
-
-            const score = calDiff + usagePenalty + macroPenalty + goalTagBonus;
-            if (score < bestScore) {
-                bestScore = score;
-                best = recipe;
-            }
+        while (queue.length < totalSlots) {
+            queue.push(...shuffled);
         }
 
-        // Если все рецепты дня уже использованы — разрешаем повтор
-        if (!best) {
-            for (const recipe of pool) {
-                const perServing = recipe.nutrientsPerServing;
-                const calDiff = Math.abs(perServing.calories - slotTarget);
-                const usagePenalty = (weekUsage.get(recipe.id) || 0) * 40;
-                const score = calDiff + usagePenalty;
-                if (score < bestScore) {
-                    bestScore = score;
-                    best = recipe;
-                }
-            }
-        }
-
-        return best;
-    }
-
-    #macroDeviation(recipe, slotTarget, goalConfig) {
-        if (!goalConfig?.macrosRatio || !recipe.nutrientsPerServing) return 0;
-
-        const n = recipe.nutrientsPerServing;
-        const totalMacros = (n.protein || 0) + (n.fat || 0) + (n.carbs || 0);
-        if (totalMacros <= 0) return 0;
-
-        const scale = slotTarget / (n.calories || 1);
-        const targetProtein = slotTarget * 4 * goalConfig.macrosRatio.protein;
-        const targetFat = slotTarget * 9 * goalConfig.macrosRatio.fat;
-        const targetCarbs = slotTarget * 4 * goalConfig.macrosRatio.carbs;
-
-        const dev =
-            Math.abs((n.protein || 0) * scale - targetProtein) +
-            Math.abs((n.fat || 0) * scale - targetFat) +
-            Math.abs((n.carbs || 0) * scale - targetCarbs);
-
-        return dev * 0.15;
+        return queue.slice(0, totalSlots).sort(() => Math.random() - 0.5);
     }
 
     #buildMealCard(day, index, mealType, recipe, slotTarget) {
@@ -332,16 +305,16 @@ export class MealPlanGeneratorService {
 
         const nutrients = {
             calories: Math.round(perServing.calories * factor),
-            proteins: round1((perServing.protein || 0) * factor),
-            fats: round1((perServing.fat || 0) * factor),
-            carbs: round1((perServing.carbs || 0) * factor),
+            proteins: Math.round((perServing.protein || 0) * factor),
+            fats: Math.round((perServing.fat || 0) * factor),
+            carbs: Math.round((perServing.carbs || 0) * factor),
         };
 
         const ingredients = (recipe.ingredients || []).map((item) => {
             const ingredient = item.ingredient?.toJSON ? item.ingredient.toJSON() : item.ingredient;
-            const amount = round1((item.amount ?? 0) * factor);
+            const amount = Math.round((item.amount ?? 0) * factor);
             const amountInGrams = item.amountInGrams !== undefined && item.amountInGrams !== null
-                ? round1(item.amountInGrams * factor)
+                ? Math.round(item.amountInGrams * factor)
                 : undefined;
             return {
                 name: ingredient?.name,
@@ -379,15 +352,35 @@ export class MealPlanGeneratorService {
             // Пересчитываем nutrients пропорционально — servingsFactor уже отражает масштаб
             meal.nutrients = {
                 calories: Math.round((meal.nutrients.calories || 0) * scale),
-                proteins: round1((meal.nutrients.proteins || 0) * scale),
-                fats: round1((meal.nutrients.fats || 0) * scale),
-                carbs: round1((meal.nutrients.carbs || 0) * scale),
+                proteins: Math.round((meal.nutrients.proteins || 0) * scale),
+                fats: Math.round((meal.nutrients.fats || 0) * scale),
+                carbs: Math.round((meal.nutrients.carbs || 0) * scale),
             };
             meal.servingsFactor = round1((meal.servingsFactor || 1) * scale);
             for (const ing of meal.ingredients || []) {
-                ing.amount = round1((ing.amount || 0) * scale);
+                ing.amount = Math.round((ing.amount || 0) * scale);
                 if (ing.amountInGrams !== undefined) {
-                    ing.amountInGrams = round1(ing.amountInGrams * scale);
+                    ing.amountInGrams = Math.round(ing.amountInGrams * scale);
+                }
+            }
+        }
+    }
+
+    #applyWeeklyCorrection(entries, scale) {
+        for (const entry of entries) {
+            for (const meal of entry.meals || []) {
+                meal.nutrients = {
+                    calories: Math.round((meal.nutrients?.calories || 0) * scale),
+                    proteins: Math.round((meal.nutrients?.proteins || 0) * scale),
+                    fats: Math.round((meal.nutrients?.fats || 0) * scale),
+                    carbs: Math.round((meal.nutrients?.carbs || 0) * scale),
+                };
+                meal.servingsFactor = round1((meal.servingsFactor || 1) * scale);
+                for (const ing of meal.ingredients || []) {
+                    ing.amount = Math.round((ing.amount || 0) * scale);
+                    if (ing.amountInGrams !== undefined) {
+                        ing.amountInGrams = Math.round(ing.amountInGrams * scale);
+                    }
                 }
             }
         }

@@ -109,7 +109,7 @@ export class OrmMealPlanRepository {
                         }
                     }
                 }
-            });
+            }, {timeout: 30000, maxWait: 15000});
         } catch (err) {
             throw new InfrastructureError('DATABASE_SAVE_ERROR', err);
         }

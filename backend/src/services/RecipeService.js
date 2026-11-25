@@ -7,7 +7,7 @@ import {IngredientErrors} from '../domain/errors/IngredientErrors.js';
 
 export class RecipeService {
 
-    async createRecipe({title, description, servings, ingredients = []}) {
+    async createRecipe({title, description, servings, ingredients = [], instructions = [], tags = []}) {
         // Подтягиваем инстансы ингредиентов, если переданы ID
         const resolvedIngredients = await Promise.all(ingredients.map(async item => {
             let ingredientInstance = item.ingredient;
@@ -28,13 +28,15 @@ export class RecipeService {
             title,
             description,
             servings,
-            ingredients: resolvedIngredients
+            ingredients: resolvedIngredients,
+            instructions,
+            tags
         });
 
         return await this.#saveRecipe(recipe);
     }
 
-    async updateRecipe({id, title, description, servings}) {
+    async updateRecipe({id, title, description, servings, instructions, tags}) {
         /**@type {Recipe}*/
         const recipe = await this.#getRecipeById(id);
 
@@ -46,6 +48,12 @@ export class RecipeService {
 
         if (servings !== undefined)
             recipe.changeServings(servings);
+
+        if (instructions !== undefined)
+            recipe.changeInstructions(instructions);
+
+        if (tags !== undefined)
+            recipe.changeTags(tags);
 
         return await this.#saveRecipe(recipe);
     }

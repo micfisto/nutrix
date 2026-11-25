@@ -15,14 +15,14 @@ recipesRouter.get('/:id', asyncHandler(async (req, res) => {
 }));
 
 recipesRouter.post('/', asyncHandler(async (req, res) => {
-    const {title, description, servings, ingredients} = req.body || {};
-    const recipe = await recipeService.createRecipe({title, description, servings, ingredients});
+    const {title, description, servings, ingredients, instructions, tags} = req.body || {};
+    const recipe = await recipeService.createRecipe({title, description, servings, ingredients, instructions, tags});
     res.status(201).json({success: true, data: recipe});
 }));
 
 recipesRouter.put('/:id', asyncHandler(async (req, res) => {
-    const {title, description, servings} = req.body || {};
-    const recipe = await recipeService.updateRecipe({id: req.params.id, title, description, servings});
+    const {title, description, servings, instructions, tags} = req.body || {};
+    const recipe = await recipeService.updateRecipe({id: req.params.id, title, description, servings, instructions, tags});
     res.json({success: true, data: recipe});
 }));
 

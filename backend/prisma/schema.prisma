@@ -75,10 +75,12 @@ model Ingredient {
 }
 
 model Recipe {
-  id          String   @id @default(uuid())
-  title       String
-  description String   @default("")
-  servings    Float    @default(1)
+  id           String   @id @default(uuid())
+  title        String
+  description  String   @default("")
+  servings     Float    @default(1)
+  instructions String[] @default([])
+  tags        String[] @default([])
   updatedAt   DateTime @updatedAt
 
   ingredients RecipeIngredient[]

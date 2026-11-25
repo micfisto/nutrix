@@ -48,3 +48,20 @@ export const SNACKS_LIMITS = {
 };
 
 export const MAX_MEALS_PER_DAY = 8;
+
+export const RECIPE_TAGS = {
+    BREAKFAST: "breakfast",
+    LUNCH: "lunch",
+    DINNER: "dinner",
+    SNACK: "snack",
+    HIGH_PROTEIN: "high-protein",
+    LOW_CARB: "low-carb",
+    VEGETARIAN: "vegetarian",
+    VEGAN: "vegan",
+    GLUTEN_FREE: "gluten-free",
+    DAIRY_FREE: "dairy-free",
+    QUICK: "quick",
+    BATCH_COOK: "batch-cook",
+};
+
+export const ALLOWED_RECIPE_TAGS = Object.values(RECIPE_TAGS);

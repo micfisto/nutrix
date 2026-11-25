@@ -34,6 +34,8 @@ export class RecipeMapper {
             description: raw.description,
             servings: raw.servings,
             ingredients,
+            instructions: raw.instructions || [],
+            tags: raw.tags || [],
             updatedAt: raw.updatedAt,
         });
     }
@@ -45,6 +47,8 @@ export class RecipeMapper {
             title: json.title,
             description: json.description,
             servings: json.servings,
+            instructions: json.instructions || [],
+            tags: json.tags || [],
             ingredients: json.ingredients.map((item) => ({
                 ingredient: item.ingredient,
                 amount: item.amount,

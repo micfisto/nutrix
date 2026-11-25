@@ -2,7 +2,7 @@ import { DomainError } from "../errors/DomainError.js";
 import { RecipeErrors } from "../errors/RecipeErrors.js";
 import { Ingredient } from "./Ingredient.js";
 import { Validator } from "../helpers/Validator.js";
-import { INGREDIENT_UNITS } from "../enums/MealBuilder.constants.js";
+import { INGREDIENT_UNITS, ALLOWED_RECIPE_TAGS } from "../enums/MealBuilder.constants.js";
 
 const VALID_UNITS = Object.values(INGREDIENT_UNITS);
 
@@ -12,6 +12,8 @@ export class Recipe {
     #description;
     #servings;
     #ingredients;
+    #instructions;
+    #tags;
     #updatedAt;
 
     constructor(
@@ -20,21 +22,25 @@ export class Recipe {
         description = "",
         servings = 1,
         ingredients = [],
-        updatedAt = null
+        updatedAt = null,
+        instructions = [],
+        tags = []
     ) {
         this.#id = id;
         this.#title = this.#validateTitle(title);
         this.#description = typeof description === "string" ? description.trim() : "";
         this.#servings = this.#validateServings(servings);
         this.#ingredients = this.#validateIngredients(ingredients);
+        this.#instructions = this.#validateInstructions(instructions);
+        this.#tags = this.#validateTags(tags);
         this.#updatedAt = updatedAt ? new Date(updatedAt) : new Date();
     }
 
-    static create({ title, description = "", servings = 1, ingredients = [] }) {
-        return new Recipe(crypto.randomUUID(), title, description, servings, ingredients);
+    static create({ title, description = "", servings = 1, ingredients = [], instructions = [], tags = [] }) {
+        return new Recipe(crypto.randomUUID(), title, description, servings, ingredients, null, instructions, tags);
     }
 
-    static restore({ id, title, description, servings, ingredients, updatedAt }) {
+    static restore({ id, title, description, servings, ingredients, updatedAt, instructions = [], tags = [] }) {
         if (!id) throw new DomainError(RecipeErrors.IdRequired);
 
         const restoredIngredients = Array.isArray(ingredients)
@@ -55,7 +61,7 @@ export class Recipe {
             })
             : [];
 
-        return new Recipe(id, title, description, servings, restoredIngredients, updatedAt);
+        return new Recipe(id, title, description, servings, restoredIngredients, updatedAt, instructions, tags);
     }
 
     get id() {
@@ -81,6 +87,14 @@ export class Recipe {
             amountInGrams: i.amountInGrams,
             unit: i.unit,
         }));
+    }
+
+    get instructions() {
+        return [...this.#instructions];
+    }
+
+    get tags() {
+        return [...this.#tags];
     }
 
     get updatedAt() {
@@ -149,6 +163,16 @@ export class Recipe {
         this.#touch();
     }
 
+    changeInstructions(newInstructions) {
+        this.#instructions = this.#validateInstructions(newInstructions);
+        this.#touch();
+    }
+
+    changeTags(newTags) {
+        this.#tags = this.#validateTags(newTags);
+        this.#touch();
+    }
+
     addIngredient(ingredient, amount, unit = INGREDIENT_UNITS.GRAM) {
         const normalizedUnit = VALID_UNITS.includes(unit) ? unit : INGREDIENT_UNITS.GRAM;
         this.#validateIngredient(ingredient, amount, normalizedUnit);
@@ -206,6 +230,22 @@ export class Recipe {
         }
     }
 
+    #validateInstructions(instructions) {
+        if (!Array.isArray(instructions)) {
+            throw new DomainError(RecipeErrors.ItemsEmpty);
+        }
+        return instructions
+            .map((step) => (typeof step === "string" ? step.trim() : ""))
+            .filter(Boolean);
+    }
+
+    #validateTags(tags) {
+        if (!Array.isArray(tags)) {
+            return [];
+        }
+        return [...new Set(tags.filter((tag) => ALLOWED_RECIPE_TAGS.includes(tag)))];
+    }
+
     #validateIngredients(ingredients) {
         if (!Array.isArray(ingredients)) {
             throw new DomainError(RecipeErrors.ItemsEmpty);
@@ -236,6 +276,8 @@ export class Recipe {
                 amountInGrams: i.amountInGrams,
                 unit: i.unit,
             })),
+            instructions: [...this.#instructions],
+            tags: [...this.#tags],
             nutrientsPerServing: this.nutrientsPerServing,
             updatedAt: this.#updatedAt,
         };

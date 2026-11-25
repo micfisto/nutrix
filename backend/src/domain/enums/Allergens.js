@@ -1,32 +1,14 @@
 export const ALLERGENS = [
+    {id: 'gluten'},
+    {id: 'dairy'},
+    {id: 'eggs'},
+    {id: 'fish'},
+    {id: 'seafood'},
     {id: 'nuts'},
-    {id: 'citrus'},
-    {id: 'dairy',},
-    {id: 'gluten',
-        label: {ru: 'Глютен', en: 'Gluten'}
-    },
-    {
-        id: 'soy',
-        label: {ru: 'Соя', en: 'Soy'}
-    },
-    {
-        id: 'fish',
-        label: {ru: 'Рыба', en: 'Fish'}
-    },
-    {
-        id: 'eggs',
-        label: {ru: 'Яйца', en: 'Eggs'}
-    },
-    {
-        id: 'honey',
-        label: {ru: 'Мед', en: 'Honey'}
-    },
-    {
-        id: 'mushrooms',
-        label: {ru: 'Грибы', en: 'Mushrooms'}
-    },
-    {
-        id: 'seafood',
-        label: {ru: 'Морепродукты', en: 'Seafood'}
-    }
+    {id: 'peanuts'},
+    {id: 'soy'},
+    {id: 'sesame'},
+    {id: 'mustard'},
+    {id: 'celery'},
+    {id: 'sulfites'},
 ];

@@ -10,8 +10,6 @@ import {GENDER_OPTIONS, GENDER_TYPES} from "../../constants/Genders.js";
 import {createUpdateProfileRequestDto} from "../../dtos/userProfile.dto.js";
 import { globalError } from "../../utils/globalError.js";
 import { translations } from "../../locales/translations.js";
-import ArrowUpIcon from "../../assets/icons/arrow_drop_up.svg?react";
-import ArrowDownIcon from "../../assets/icons/arrow_drop_down.svg?react";
 
 function getProfileErrors(data, lang) {
     return {
@@ -166,7 +164,6 @@ export default function UserProfileBlock({
                                     onClick={() => isEditing && setIsGenderOpen((prev) => !prev)}
                                 >
                                     <span>{currentGenderLabel}</span>
-                                    {isEditing && <ArrowDownIcon className={"user-content__gender-trigger-icon"}/>}
                                 </button>
 
                                 {isEditing && isGenderOpen && (
@@ -181,7 +178,6 @@ export default function UserProfileBlock({
                                                     onClick={() => handleSelectGender(option.value)}
                                                 >
                                                     {option.label}
-                                                    <ArrowUpIcon className={"user-content__gender-trigger-icon"}/>
                                                 </button>
                                             </li>
                                         ))}

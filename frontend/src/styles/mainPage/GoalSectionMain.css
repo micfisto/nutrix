@@ -83,6 +83,20 @@
     width: 345px;
 }
 
+.goal-card__image {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: auto;
+    max-width: 85%;
+    max-height: 270px;
+    display: block;
+    object-fit: contain;
+}
+
+.card.goal-card--active .goal-card__image {
+    max-height: 300px;
+}
+
 .goal__card-title {
     font-family: var(--font-main-regular), sans-serif;
     font-size: 14px;
@@ -142,5 +156,10 @@
 
     .card.goal-card--active .goal__card-title, .card.goal-card--side .goal__card-title {
         font-size: 14px;
+    }
+
+
+    .card.goal-card--active .goal-card__image{
+        max-height: 200px;
     }
 }

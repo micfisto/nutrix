@@ -49,6 +49,7 @@ export const serverErrors = {
     USER_USERNAME_TOO_LONG: {ru: "Имя пользователя слишком длинное", en: "Username is too long"},
     USER_INVALID_USERNAME: {ru: "Недопустимые символы в имени пользователя", en: "Invalid characters in username"},
     USER_PASSWORD_EMPTY: {ru: "Введите пароль", en: "Enter password"},
+    USER_INVALID_CREDENTIALS: {ru: "Неверный email или пароль", en: "Incorrect email or password"},
     USER_INVALID_STATUS: {ru: "Некорректный статус аккаунта", en: "Invalid account status"},
     INVALID_ROLE: {ru: "Некорректная роль", en: "Invalid role"},
 

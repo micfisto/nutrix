@@ -9,6 +9,7 @@ export class UserErrors {
     static InvalidEmail = 'USER_INVALID_EMAIL';
 
     static PasswordEmpty = 'USER_PASSWORD_EMPTY';
+    static InvalidCredentials = 'USER_INVALID_CREDENTIALS';
 
     static NotActive = 'USER_NOT_ACTIVE';
     static CannotBeDeactivated = 'USER_CANNOT_BE_DEACTIVATED';

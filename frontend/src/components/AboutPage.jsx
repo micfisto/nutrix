@@ -3,6 +3,7 @@ import {aboutContent, infoBlocksDescriptions} from "../locales/aboutContent.js";
 import CircleArrowIcon from "../assets/icons/arrow_circle_right.svg?react";
 import "../styles/aboutPage/AboutPage.css";
 import IllustrationDesktop from "../assets/illustrations/about-desktop.svg?react";
+import IllustrationMobile from "../assets/illustrations/about-mobile.svg?react"
 
 export default function AboutPage({lang = 'ru', setCurrentRoute}) {
     const content = aboutContent;
@@ -31,6 +32,7 @@ export default function AboutPage({lang = 'ru', setCurrentRoute}) {
                     </div>
                     <div className="about-page__illustration">
                         <IllustrationDesktop className="about-page__hero-illustration-img about-page__hero-illustration-img--desktop"/>
+                        <IllustrationMobile className="about-page__hero-illustration-img about-page__hero-illustration-img--mobile"/>
                     </div>
                 </div>
             </section>

@@ -6,7 +6,6 @@ import {hashPassword, verifyPassword} from '../../infrastructure/security/passwo
 import {signToken, authMiddleware} from '../../infrastructure/middlewares/authMiddleware.js';
 import {asyncHandler} from '../../infrastructure/middlewares/asyncHandler.js';
 import {UserErrors} from '../../domain/errors/UserErrors.js';
-import {GeneralErrors} from '../../domain/errors/GeneralErrors.js';
 import {UserRole} from '../../domain/enums/UserRole.js';
 
 export const authRouter = Router();
@@ -63,7 +62,7 @@ authRouter.post('/login', asyncHandler(async (req, res) => {
     if (!user || !valid || user.status !== 'ACTIVE') {
         return res.status(401).json({
             success: false,
-            error: {code: GeneralErrors.Unauthorized, message: GeneralErrors.Unauthorized},
+            error: {code: UserErrors.InvalidCredentials, message: UserErrors.InvalidCredentials},
         });
     }
 

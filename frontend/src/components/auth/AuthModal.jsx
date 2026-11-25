@@ -184,7 +184,14 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
             if (setIsLoggedIn) setIsLoggedIn(true);
             if (setCurrentRoute) setCurrentRoute('main');
         } catch (err) {
-            setServerError(getServerErrorMessage(err.code, currentLang));
+            if (err.code === 'USER_INVALID_CREDENTIALS') {
+                setErrors((prev) => ({
+                    ...prev,
+                    password: getServerErrorMessage(err.code, currentLang),
+                }));
+            } else {
+                setServerError(getServerErrorMessage(err.code, currentLang));
+            }
         } finally {
             setIsSubmitting(false);
         }

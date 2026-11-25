@@ -99,6 +99,7 @@ export default function App() {
                         setCurrentRoute={changeRoute}
                         isLoggedIn={isLoggedIn}
                         onNavigateToCalculator = {handlerNavigateToCalculator}
+                        onLogout={handlerLogout}
                     />}
                 {currentRoute === 'recipes' &&
                     <RecipePage/>}

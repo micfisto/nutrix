@@ -22,7 +22,7 @@ function toDateInputValue(value) {
     return d.toISOString().slice(0, 10);
 }
 
-export default function UserProfilePage({lang, setCurrentRoute, isLoggedIn, onNavigateToCalculator}) {
+export default function UserProfilePage({lang, setCurrentRoute, isLoggedIn, onNavigateToCalculator, onLogout}) {
     const content = profileContent;
     const currentLang = lang || 'ru';
 
@@ -165,10 +165,14 @@ export default function UserProfilePage({lang, setCurrentRoute, isLoggedIn, onNa
         } catch (err) {
             setServerError(getServerErrorMessage(err.code, currentLang));
         } finally {
-            setAuthToken(null);
-            localStorage.removeItem("userData");
-            setUserData({});
-            setCurrentRoute?.("main");
+            if (onLogout) {
+                onLogout();
+            } else {
+                setAuthToken(null);
+                localStorage.removeItem("userData");
+                setUserData({});
+                setCurrentRoute?.("main");
+            }
         }
     };
 

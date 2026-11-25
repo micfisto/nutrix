@@ -214,7 +214,7 @@ export default function MealPlans({
                                             <span
                                                 className="meal-card__nutrient-label">{content.nutrients.kcal[lang]}</span>
                                         <span className="meal-card__pill meal-card__pill--kcal">
-                                                {meal.nutrients.calories}
+                                                {Math.round(meal.nutrients.calories)}
                                             </span>
                                     </div>
 
@@ -224,7 +224,7 @@ export default function MealPlans({
                                                     className="meal-card__nutrient-label">{content.nutrients.proteins[lang]}
                                                 </span>
                                             <span className="meal-card__pill meal-card__pill--proteins">
-                                                    {meal.nutrients.proteins}
+                                                    {Math.round(meal.nutrients.proteins)}
                                                 </span>
                                         </div>
                                         <div className="meal-card__macro-item">
@@ -232,7 +232,7 @@ export default function MealPlans({
                                                     className="meal-card__nutrient-label">{content.nutrients.fats[lang]}
                                                 </span>
                                             <span className="meal-card__pill meal-card__pill--fats">
-                                                    {meal.nutrients.fats}
+                                                    {Math.round(meal.nutrients.fats)}
                                                 </span>
                                         </div>
                                         <div className="meal-card__macro-item">
@@ -240,7 +240,7 @@ export default function MealPlans({
                                                     className="meal-card__nutrient-label">{content.nutrients.carbs[lang]}
                                                 </span>
                                             <span className="meal-card__pill meal-card__pill--carbs">
-                                                    {meal.nutrients.carbs}
+                                                    {Math.round(meal.nutrients.carbs)}
                                                 </span>
                                         </div>
                                     </div>

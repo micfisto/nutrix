@@ -42,10 +42,10 @@ function mealCardHtml(meal, content, lang) {
     if (meal.nutrients) {
         const n = meal.nutrients;
         meta.push(
-            `${n.calories} ${content.nutrients.kcal[lang]} · ` +
-            `${content.nutrients.proteins[lang]} ${n.proteins} · ` +
-            `${content.nutrients.fats[lang]} ${n.fats} · ` +
-            `${content.nutrients.carbs[lang]} ${n.carbs}`
+            `${Math.round(n.calories)} ${content.nutrients.kcal[lang]} · ` +
+            `${content.nutrients.proteins[lang]} ${Math.round(n.proteins)} · ` +
+            `${content.nutrients.fats[lang]} ${Math.round(n.fats)} · ` +
+            `${content.nutrients.carbs[lang]} ${Math.round(n.carbs)}`
         );
     }
     if (meta.length) {

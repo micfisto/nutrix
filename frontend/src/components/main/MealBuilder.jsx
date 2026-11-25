@@ -76,16 +76,18 @@ function adaptRecipeToRawMeal(recipe) {
         ingredients: (recipe.ingredients || [])
             .map((item) => ({
                 name: item.ingredient?.name,
-                amount: item.amount,
-                amountInGrams: item.amountInGrams,
+                amount: Math.round(item.amount ?? 0),
+                amountInGrams: item.amountInGrams !== undefined && item.amountInGrams !== null
+                    ? Math.round(item.amountInGrams)
+                    : undefined,
                 unit: item.unit,
             }))
             .filter((item) => item.name),
         nutrients: {
-            calories: n.calories ?? 0,
-            proteins: n.protein ?? 0,
-            fats: n.fat ?? 0,
-            carbs: n.carbs ?? 0,
+            calories: Math.round(n.calories ?? 0),
+            proteins: Math.round(n.protein ?? 0),
+            fats: Math.round(n.fat ?? 0),
+            carbs: Math.round(n.carbs ?? 0),
         },
         instructions: recipe.instructions || [],
         tags: recipe.tags || [],
@@ -582,10 +584,10 @@ export default function MealBuilder({
                     </section>
                     <section className={"meal-builder__summary-section"}>
                         <p className={"meal-builder__totals-summary"}>
-                            {content.weeklyTotalLabel[lang]}: {weekTotals.calories} {content.nutrients.kcal[lang]} ·{" "}
-                            {content.nutrients.proteins[lang]} {weekTotals.proteins} ·{" "}
-                            {content.nutrients.fats[lang]} {weekTotals.fats} ·{" "}
-                            {content.nutrients.carbs[lang]} {weekTotals.carbs} |{" "}
+                            {content.weeklyTotalLabel[lang]}: {Math.round(weekTotals.calories)} {content.nutrients.kcal[lang]} ·{" "}
+                            {content.nutrients.proteins[lang]} {Math.round(weekTotals.proteins)} ·{" "}
+                            {content.nutrients.fats[lang]} {Math.round(weekTotals.fats)} ·{" "}
+                            {content.nutrients.carbs[lang]} {Math.round(weekTotals.carbs)} |{" "}
                             {content.dailyAverageLabel[lang]}: {dailyAverage.calories} {content.nutrients.kcal[lang]} ·{" "}
                             {content.nutrients.proteins[lang]} {dailyAverage.proteins} ·{" "}
                             {content.nutrients.fats[lang]} {dailyAverage.fats} ·{" "}

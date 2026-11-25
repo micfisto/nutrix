@@ -10,7 +10,6 @@ import {
 } from "../../constants/MealBuilder.constants.js";
 import {createMealPLanRequestDto} from "../../dtos/mealPlanRequest.dto.js";
 import {createMealPlanResponseDto, mapRecipeToCardDto} from "../../dtos/mealPlanResponse.dto.js";
-import {mockRawMealPlanResponse, mockAlternativeRecipes} from "../../mocks/mealPlan.mock.js";
 import {api} from "../../services/api.js";
 import {getServerErrorMessage} from "../../locales/serverErrors.js";
 import {openMealPlanPrint} from "../../utils/mealPlanPdf.js";
@@ -63,6 +62,36 @@ function getNextMealTypeForDay(dayMeals, mealsConfig) {
     return MEAL_TYPES.SNACK;
 }
 
+function adaptRecipeToRawMeal(recipe) {
+    const mealType = (recipe.tags || []).find((tag) =>
+        [MEAL_TYPES.BREAKFAST, MEAL_TYPES.LUNCH, MEAL_TYPES.DINNER, MEAL_TYPES.SNACK].includes(tag)
+    ) || MEAL_TYPES.SNACK;
+
+    const n = recipe.nutrientsPerServing || {};
+
+    return {
+        recipeId: recipe.id,
+        mealType,
+        title: recipe.title,
+        ingredients: (recipe.ingredients || [])
+            .map((item) => ({
+                name: item.ingredient?.name,
+                amount: item.amount,
+                amountInGrams: item.amountInGrams,
+                unit: item.unit,
+            }))
+            .filter((item) => item.name),
+        nutrients: {
+            calories: n.calories ?? 0,
+            proteins: n.protein ?? 0,
+            fats: n.fat ?? 0,
+            carbs: n.carbs ?? 0,
+        },
+        instructions: recipe.instructions || [],
+        tags: recipe.tags || [],
+    };
+}
+
 // TODO: вынести в utils/mealPlan.utils.js
 function getMealTagText(mealType, content, lang) {
     const key = content.mealTags[mealType] ? mealType : MEAL_TYPES.SNACK;
@@ -111,6 +140,26 @@ export default function MealBuilder({
     const [serverError, setServerError] = useState(null);
     const [saveNotice, setSaveNotice] = useState(null);
     const [isSaving, setIsSaving] = useState(false);
+    const [recipePool, setRecipePool] = useState(null);
+
+    const getAllergenIds = () => {
+        const allergens = Array.isArray(savedData?.allergens) ? savedData.allergens : [];
+        return allergens.map((a) => (typeof a === "string" ? a : a?.id)).filter(Boolean);
+    };
+
+    const ensureRecipePool = async () => {
+        if (recipePool) return recipePool;
+        const recipes = await api.get('/recipes');
+        const allergenSet = new Set(getAllergenIds());
+        const pool = (Array.isArray(recipes) ? recipes : [])
+            .filter((recipe) => !(recipe.ingredients || []).some((item) => {
+                const allergenId = item.ingredient?.allergenId;
+                return allergenId && allergenSet.has(allergenId);
+            }))
+            .map(adaptRecipeToRawMeal);
+        setRecipePool(pool);
+        return pool;
+    };
 
     const handleCheckboxChange = (mealSettingName) => {
         setMealsConfig(prev => ({...prev, [mealSettingName]: !prev[mealSettingName]}));
@@ -125,24 +174,37 @@ export default function MealBuilder({
         }
 
         const requestDto = createMealPLanRequestDto({
-            userId: null,
+            userId: savedData?.id || savedData?.userId || null,
             goal,
+            activityLevel: savedData?.activityLevel,
             targetCalories,
             mealsConfig,
-            isBatchCooking: mealsConfig[MEAL_KEYS.COOKING_FOR_FEW_DAYS]
+            isBatchCooking: mealsConfig[MEAL_KEYS.COOKING_FOR_FEW_DAYS],
+            allergenIds: getAllergenIds(),
         });
 
         try {
             setIsLoading(true);
-            console.log("Request DTO:", requestDto);
-            const mappedPlan = createMealPlanResponseDto(mockRawMealPlanResponse);
+            setServerError(null);
+            const rawPlan = await api.post('/meal-plans/generate', requestDto);
+            const mappedPlan = createMealPlanResponseDto(rawPlan);
+
+            const localizedEntries = mappedPlan.entries.map((entry) => ({
+                ...entry,
+                meals: entry.meals.map((meal) => ({
+                    ...meal,
+                    primaryTag: getMealTagText(meal.mealType, content, lang),
+                })),
+            }));
+
             setMealPlan({
                 ...mappedPlan,
-                entries: recalculateRepeats(mappedPlan.entries),
+                entries: recalculateRepeats(localizedEntries),
             });
             setHasGeneratedPlan(true);
         } catch (err) {
             console.error("Ошибка загрузки плана: ", err);
+            setServerError(getServerErrorMessage(err.code, lang));
         } finally {
             setIsLoading(false);
         }
@@ -151,21 +213,26 @@ export default function MealBuilder({
     const currentDayEntry = mealPlan?.entries?.find((entry) => entry.day === selectedDay);
     const dayMeals = currentDayEntry ? currentDayEntry.meals : [];
 
-    const handleReplaceMeal = (e, slotId, currentMeal) => {
+    const handleReplaceMeal = async (e, slotId, currentMeal) => {
         e.stopPropagation();
 
-        const candidates = mockAlternativeRecipes.filter((recipe) => recipe.recipeId !== currentMeal.recipeId);
+        try {
+            const pool = await ensureRecipePool();
+            const candidates = pool.filter((recipe) =>
+                recipe.mealType === currentMeal.mealType && recipe.recipeId !== currentMeal.recipeId
+            );
+            const fallback = pool.filter((recipe) => recipe.recipeId !== currentMeal.recipeId);
+            const source = candidates.length > 0 ? candidates : fallback;
+            if (source.length === 0) return;
 
-        const randomIndex = candidates.length > 0
-            ? Math.floor(Math.random() * candidates.length) : 0;
-        const replacementRaw = candidates[randomIndex] || mockAlternativeRecipes[0];
+            const replacementRaw = source[Math.floor(Math.random() * source.length)];
 
-        const replacementCard = mapRecipeToCardDto({
-            ...replacementRaw,
-            slotId: slotId,
-            mealType: currentMeal.mealType,
-            primaryTag: currentMeal.primaryTag
-        });
+            const replacementCard = mapRecipeToCardDto({
+                ...replacementRaw,
+                slotId: slotId,
+                mealType: currentMeal.mealType,
+                primaryTag: getMealTagText(currentMeal.mealType, content, lang)
+            });
 
         if (!replacementCard) return;
 
@@ -190,6 +257,10 @@ export default function MealBuilder({
                 entries: recalculateRepeats(updatedEntries)
             };
         });
+        } catch (err) {
+            console.error("Ошибка замены приёма пищи: ", err);
+            setServerError(getServerErrorMessage(err.code, lang));
+        }
     };
 
     const handleDeleteMeal = (e, slotId) => {
@@ -216,37 +287,46 @@ export default function MealBuilder({
         })
     };
 
-    const handleAddMeal = () => {
+    const handleAddMeal = async () => {
         if (dayMeals.length >= MAX_MEALS_PER_DAY) return;
 
         const nextMealType = getNextMealTypeForDay(dayMeals, mealsConfig);
-        const matchingCandidates = mockAlternativeRecipes.filter((recipe) => recipe.mealType === nextMealType);
-        const pool = matchingCandidates.length > 0 ? matchingCandidates : mockAlternativeRecipes;
-        const randomRecipe = pool[dayMeals.length % pool.length];
 
-        const newCard = mapRecipeToCardDto({
-            ...randomRecipe,
-            slotId: `${selectedDay}-${Date.now()}`,
-            mealType: nextMealType,
-            primaryTag: getMealTagText(nextMealType, content, lang),
-        });
+        try {
+            const pool = await ensureRecipePool();
+            const matchingCandidates = pool.filter((recipe) => recipe.mealType === nextMealType);
+            const source = matchingCandidates.length > 0 ? matchingCandidates : pool;
+            if (source.length === 0) return;
 
-        if (!newCard) return;
+            const randomRecipe = source[dayMeals.length % source.length];
 
-        setMealPlan((prev) => {
-            if (!prev) return prev;
-            const updatedEntries = prev.entries.map((entry) => {
-                if (entry.day !== selectedDay) return entry;
+            const newCard = mapRecipeToCardDto({
+                ...randomRecipe,
+                slotId: `${selectedDay}-${Date.now()}`,
+                mealType: nextMealType,
+                primaryTag: getMealTagText(nextMealType, content, lang),
+            });
+
+            if (!newCard) return;
+
+            setMealPlan((prev) => {
+                if (!prev) return prev;
+                const updatedEntries = prev.entries.map((entry) => {
+                    if (entry.day !== selectedDay) return entry;
+                    return {
+                        ...entry,
+                        meals: [...entry.meals, newCard],
+                    };
+                });
                 return {
-                    ...entry,
-                    meals: [...entry.meals, newCard],
+                    ...prev,
+                    entries: recalculateRepeats(updatedEntries),
                 };
             });
-            return {
-                ...prev,
-                entries: recalculateRepeats(updatedEntries),
-            };
-        });
+        } catch (err) {
+            console.error("Ошибка добавления приёма пищи: ", err);
+            setServerError(getServerErrorMessage(err.code, lang));
+        }
     };
 // TODO: вынести в utils/mealPlan.utils.js
     const weekTotals = {

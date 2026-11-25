@@ -11,6 +11,7 @@ export function createMealPLanRequestDto({
                                              targetCalories,
                                              mealsConfig = {},
                                              isBatchCooking = false,
+                                             allergenIds = [],
                                          }) {
     const numericActivity = Number(activityLevel);
     const normalizedActivityLevel =
@@ -35,5 +36,8 @@ export function createMealPLanRequestDto({
             snacksCount: mealsConfig.snacks,
         },
         isBatchCooking: Boolean(isBatchCooking),
+        allergenIds: Array.isArray(allergenIds)
+            ? allergenIds.map((a) => (typeof a === "string" ? a : a?.id)).filter(Boolean)
+            : [],
     };
 }

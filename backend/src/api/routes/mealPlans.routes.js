@@ -1,9 +1,26 @@
 import {Router} from 'express';
 import {mealPlanService} from '../../services/MealPlanService.js';
+import {mealPlanGeneratorService} from '../../services/MealPlanGeneratorService.js';
 import {authMiddleware} from '../../infrastructure/middlewares/authMiddleware.js';
 import {asyncHandler} from '../../infrastructure/middlewares/asyncHandler.js';
 
 export const mealPlansRouter = Router();
+
+// Публичная генерация плана — до authMiddleware, чтобы работало без логина.
+// Аллергены берутся из тела запроса и/или из профиля по userId.
+mealPlansRouter.post('/generate', asyncHandler(async (req, res) => {
+    const {userId, goal, activityLevel, targetCalories, meals, isBatchCooking, allergenIds} = req.body || {};
+    const plan = await mealPlanGeneratorService.generateMealPlan({
+        userId,
+        goal,
+        activityLevel,
+        targetCalories,
+        meals,
+        isBatchCooking,
+        allergenIds,
+    });
+    res.json({success: true, data: plan});
+}));
 
 mealPlansRouter.use(authMiddleware);
 

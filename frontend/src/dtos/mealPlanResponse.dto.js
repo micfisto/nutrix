@@ -96,6 +96,10 @@ export function mapRecipeToCardDto(rawMeal, repeatedRecipeIds = []) {
         ? rawMeal.instructions.map(toNonEmptyString).filter(Boolean)
         : [];
 
+    const tags = Array.isArray(rawMeal.tags)
+        ? rawMeal.tags.map(toNonEmptyString).filter(Boolean)
+        : [];
+
     return {
         slotId,
         recipeId,
@@ -108,6 +112,7 @@ export function mapRecipeToCardDto(rawMeal, repeatedRecipeIds = []) {
         nutrients: normalizeNutrients(rawMeal.nutrients),
         cookingTime: toNonEmptyString(rawMeal.cookingTime),
         instructions,
+        tags,
     };
 }
 

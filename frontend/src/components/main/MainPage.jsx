@@ -47,7 +47,9 @@ export default function MainPage({
 
     const handlerSaveUserData = (calcData) => {
         if (isLoggedIn) {
+            const existing = JSON.parse(localStorage.getItem('userData') || '{}');
             const dataToSave = {
+                ...existing,
                 ...calcData,
                 goalIndex,
                 baseCalories

@@ -95,6 +95,10 @@ export const serverErrors = {
         ru: "План питания сохранён",
         en: "Meal plan saved",
     },
+    POPUP_BLOCKED: {
+        ru: "Браузер заблокировал окно печати. Разрешите попапы для сайта",
+        en: "Browser blocked the print window. Please allow popups for this site",
+    },
 
     // Meal plan
     MEAL_PLAN_NOT_FOUND: {ru: "План питания не найден", en: "Meal plan not found"},

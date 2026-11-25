@@ -2,8 +2,23 @@ import AddMealBtnIcon from "../../../assets/icons/add_meal.svg?react";
 import RepeatMealIcon from "../../../assets/icons/repeat_meal.svg?react";
 import ExchangeMealIcon from "../../../assets/icons/exchange.svg?react";
 import DeleteMealIcon from "../../../assets/icons/delete_meal.svg?react";
-import {MAX_MEALS_PER_DAY} from "../../../constants/MealBuilder.constants.js";
+import {MAX_MEALS_PER_DAY, INGREDIENT_UNITS} from "../../../constants/MealBuilder.constants.js";
 import {useRef, useState} from "react";
+
+function getUnitLabel(unit, content, lang) {
+    const key =
+        unit === INGREDIENT_UNITS.MILLILITER
+            ? "milliliter"
+            : unit === INGREDIENT_UNITS.PIECE
+                ? "piece"
+                : "gram";
+    return content.ingredientUnits[key][lang];
+}
+
+function formatIngredient(ing, content, lang) {
+    const amount = ing.amount ?? ing.amountInGrams ?? 0;
+    return `${ing.name} — ${Math.round(amount)} ${getUnitLabel(ing.unit, content, lang)}`;
+}
 
 const SWIPE_THRESHOLD = 45;
 const MAX_DRAG_OFFSET = 90;
@@ -188,7 +203,7 @@ export default function MealPlans({
                                         className={"meal-card__ingredients-title"}>{content.ingredients[lang]}:
                                     </strong>{" "}
                                     <span className={"meal-card__ingredients"}>
-                                            {meal.ingredients.map((ing) => ing.name).join(", ")}
+                                            {meal.ingredients.map((ing) => formatIngredient(ing, content, lang)).join(", ")}
                                         </span>
                                 </p>
                             )}

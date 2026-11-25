@@ -416,19 +416,17 @@ export default function MealBuilder({
 
         setIsSaving(true);
         try {
-            const entries = [];
-            for (const entry of mealPlan.entries || []) {
-                const meals = [];
-                for (const meal of entry.meals || []) {
+            const entries = await Promise.all((mealPlan.entries || []).map(async (entry) => {
+                const meals = await Promise.all((entry.meals || []).map(async (meal) => {
                     const createdMeal = await api.post('/meals', {
                         name: meal.title,
                         mealType: meal.mealType,
                         items: [{recipeId: meal.recipeId, servings: 1}],
                     });
-                    meals.push({mealId: createdMeal.id});
-                }
-                entries.push({day: entry.day, meals});
-            }
+                    return {mealId: createdMeal.id};
+                }));
+                return {day: entry.day, meals};
+            }));
 
             const savedPlan = await api.post('/meal-plans', {
                 title: `Meal plan ${new Date().toISOString().slice(0, 10)}`,
@@ -455,7 +453,7 @@ export default function MealBuilder({
 
     const handleDownloadPdf = () => {
         if (!mealPlan) return;
-        openMealPlanPrint({
+        const opened = openMealPlanPrint({
             mealPlan,
             content,
             lang,
@@ -463,6 +461,9 @@ export default function MealBuilder({
             dailyAverage,
             targetCalories,
         });
+        if (opened === false) {
+            setServerError(getServerErrorMessage('POPUP_BLOCKED', lang));
+        }
     };
 
     return (

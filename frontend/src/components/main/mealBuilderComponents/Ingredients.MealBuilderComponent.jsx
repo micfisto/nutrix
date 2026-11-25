@@ -44,7 +44,7 @@ export default function Ingredients({lang, content, dailyIngredientsList, weekly
                                             <li key={ing.name} className={"ingredients-day-card__item"}>
                                                 <span className={"ingredients-day-card__name"}>{ing.name}</span>
                                                 <span className={"ingredients-day-card__amount"}>
-                                                      {ing.amountInGrams} {getUnitLabel(ing.unit, content, lang)}
+                                                      {Math.round(ing.amount ?? ing.amountInGrams ?? 0)} {getUnitLabel(ing.unit, content, lang)}
                                     </span>
                                             </li>
                                         ))}
@@ -71,7 +71,7 @@ export default function Ingredients({lang, content, dailyIngredientsList, weekly
                                     <li key={`${ing.name}-${ing.unit}`} className={"ingredients-day-card__item"}>
                                         <span className={"ingredients-day-card__name"}>{ing.name}</span>
                                         <span className={"ingredients-day-card__amount"}>
-                                            {ing.amount} {getUnitLabel(ing.unit, content, lang)}
+                                            {Math.round(ing.amount)} {getUnitLabel(ing.unit, content, lang)}
                                         </span>
                                     </li>
                                 ))}

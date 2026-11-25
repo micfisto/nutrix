@@ -72,7 +72,7 @@ function mealCardHtml(meal, content, lang) {
 }
 
 export function openMealPlanPrint({mealPlan, content, lang, weekTotals, dailyAverage, targetCalories}) {
-    if (!mealPlan?.entries?.length) return;
+    if (!mealPlan?.entries?.length) return false;
 
     const t = (key) => content[key]?.[lang] ?? "";
     const daysHtml = [];
@@ -143,7 +143,9 @@ export function openMealPlanPrint({mealPlan, content, lang, weekTotals, dailyAve
 </html>`;
 
     const printWindow = window.open("", "_blank", "width=900,height=700");
-    if (!printWindow) return;
+    if (!printWindow) return false;
     printWindow.document.write(html);
     printWindow.document.close();
+    printWindow.focus();
+    return true;
 }

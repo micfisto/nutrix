@@ -72,7 +72,7 @@ export class MealPlanGeneratorService {
         }
         const correctedTotals = this.#sumEntries(entries);
         const progressPercent = weeklyTarget > 0
-            ? Math.round((correctedTotals.calories / weeklyTarget) * 1000) / 10
+            ? Math.round((correctedTotals.calories / weeklyTarget) * 100)
             : 0;
 
         return {

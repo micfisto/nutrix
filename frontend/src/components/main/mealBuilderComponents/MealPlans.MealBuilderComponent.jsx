@@ -182,6 +182,17 @@ export default function MealPlans({
 
                             <h3 className="meal-card__title">{meal.title}</h3>
 
+                            {meal.ingredients && meal.ingredients.length > 0 && (
+                                <p className="meal-card__ingredients-block">
+                                    <strong
+                                        className={"meal-card__ingredients-title"}>{content.ingredients[lang]}:
+                                    </strong>{" "}
+                                    <span className={"meal-card__ingredients"}>
+                                            {meal.ingredients.map((ing) => ing.name).join(", ")}
+                                        </span>
+                                </p>
+                            )}
+
                             {meal.nutrients && (
                                 <div className="meal-card__nutrients">
                                     <div className="meal-card__kcal-block">

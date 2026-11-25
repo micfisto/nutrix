@@ -402,7 +402,7 @@ export default function MealBuilder({
     };
 
     const progressPercent = targetCalories > 0
-        ? Math.round((weekTotals.calories / targetCalories) * 1000) / 10
+        ? Math.round((weekTotals.calories / targetCalories) * 100)
         : 0;
     const fillWidthPercent = Math.min(progressPercent, 100);
 

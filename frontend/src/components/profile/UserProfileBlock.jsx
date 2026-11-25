@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {
     validateBirthDate,
     validateEmail,
@@ -32,6 +32,18 @@ export default function UserProfileBlock({
     const [isEditing, setIsEditing] = useState(false);
     const [isGenderOpen, setIsGenderOpen] = useState(false);
     const [isBirthDateFocused, setIsBirthDateFocused] = useState(false);
+    const genderDropdownRef = useRef(null);
+
+    useEffect(() => {
+        if (!isGenderOpen) return;
+        const handleOutsideClick = (e) => {
+            if (genderDropdownRef.current && !genderDropdownRef.current.contains(e.target)) {
+                setIsGenderOpen(false);
+            }
+        };
+        document.addEventListener("mousedown", handleOutsideClick);
+        return () => document.removeEventListener("mousedown", handleOutsideClick);
+    }, [isGenderOpen]);
 
     const genderOptions = GENDER_OPTIONS.map((option) => ({
         value: option.value,
@@ -156,7 +168,7 @@ export default function UserProfileBlock({
                 <div className="user-content__user-data-additional">
                     <div className="additional-data-wrapper-grid">
                         <div className="data-block">
-                            <div className="user-content__gender-dropdown-container">
+                            <div className="user-content__gender-dropdown-container" ref={genderDropdownRef}>
                                 <button
                                     type="button"
                                     disabled={!isEditing}

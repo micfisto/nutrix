@@ -19,6 +19,7 @@ export const UserDataStep = ({
                                  onSubmit,
                                  onSkip,
                                  onClear,
+                                 serverError,
                                  lang = 'ru',
                                  onBlurField
                              }) => {
@@ -125,6 +126,7 @@ export const UserDataStep = ({
                 </div>
                 <p className="auth-page__allergens-hint">{t.allergensHint[lang]}</p>
                 <button type="submit" className="auth-page__btn-primary">{t.registerFinalBtn[lang]}</button>
+                {serverError && <div className="error-field" role="alert">{serverError}</div>}
                 <button type="button" onClick={(e) => {
                     e.preventDefault();
                     onClear();

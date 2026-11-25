@@ -9,6 +9,7 @@ export const Login = ({
                           errors,
                           onSubmit,
                           onSwitchToRegister,
+                          serverError,
                           lang = 'ru',
                           onBlurField
                       }) => {
@@ -36,6 +37,7 @@ export const Login = ({
                 </div>
                 <a href="#" className="auth-page__link-forgot">{t.forgotPassword[lang]}</a>
                 <button type="submit" className="auth-page__btn-primary">{t.loginBtn[lang]}</button>
+                {serverError && <div className="error-field" role="alert">{serverError}</div>}
             </form>
             <button type="button" onClick={onSwitchToRegister} className="auth-page__auth-link">
                 {t.registerLink[lang]}

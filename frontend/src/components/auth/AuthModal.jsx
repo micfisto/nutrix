@@ -35,6 +35,29 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
 
     const [errors, setErrors] = useState({});
     const [serverError, setServerError] = useState(null);
+
+    const SERVER_FIELD_ERRORS = {
+        USER_INVALID_CREDENTIALS: 'password',
+        USER_EMAIL_ALREADY_EXISTS: 'email',
+        USER_INVALID_EMAIL: 'email',
+        USER_EMAIL_EMPTY: 'email',
+        USER_EMAIL_TOO_LONG: 'email',
+        USER_USERNAME_ALREADY_EXISTS: 'name',
+        USER_USERNAME_EMPTY: 'name',
+        USER_USERNAME_TOO_SHORT: 'name',
+        USER_USERNAME_TOO_LONG: 'name',
+        USER_INVALID_USERNAME: 'name',
+        USER_PASSWORD_EMPTY: 'password',
+    };
+
+    const applyServerError = (err) => {
+        const field = SERVER_FIELD_ERRORS[err?.code];
+        if (field) {
+            setErrors((prev) => ({...prev, [field]: getServerErrorMessage(err.code, currentLang)}));
+        } else {
+            setServerError(getServerErrorMessage(err.code, currentLang));
+        }
+    };
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [registeredUser, setRegisteredUser] = useState(null);
 
@@ -185,14 +208,7 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
             if (setIsLoggedIn) setIsLoggedIn(true);
             if (setCurrentRoute) setCurrentRoute('main');
         } catch (err) {
-            if (err.code === 'USER_INVALID_CREDENTIALS') {
-                setErrors((prev) => ({
-                    ...prev,
-                    password: getServerErrorMessage(err.code, currentLang),
-                }));
-            } else {
-                setServerError(getServerErrorMessage(err.code, currentLang));
-            }
+            applyServerError(err);
         } finally {
             setIsSubmitting(false);
         }
@@ -240,7 +256,7 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
             setErrors({});
             setStep('register-step2');
         } catch (err) {
-            setServerError(getServerErrorMessage(err.code, currentLang));
+            applyServerError(err);
         } finally {
             setIsSubmitting(false);
         }
@@ -322,9 +338,6 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
 
     return (
         <div className="auth-page">
-            {serverError && (
-                <div className="error-field" role="alert">{serverError}</div>
-            )}
             {isSubmitting && (
                 <div className="error-field" role="status">...</div>
             )}
@@ -339,8 +352,10 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
                     onSubmit={handleLogin}
                     onSwitchToRegister={() => {
                         setErrors({});
+                        setServerError(null);
                         setStep('register');
                     }}
+                    serverError={serverError}
                     lang={currentLang}
                 />
             )}
@@ -359,8 +374,10 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
                     onSubmit={handleRegisterStep1}
                     onSwitchToLogin={() => {
                         setErrors({});
+                        setServerError(null);
                         setStep('login');
                     }}
+                    serverError={serverError}
                     lang={currentLang}
                 />
             )}
@@ -381,6 +398,7 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
                     onSubmit={handleRegisterStep2}
                     onSkip={handlerSkipStep2}
                     onClear={handleClearData}
+                    serverError={serverError}
                     lang={currentLang}
                 />
             )}

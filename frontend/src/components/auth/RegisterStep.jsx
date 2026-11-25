@@ -12,6 +12,7 @@ export const RegisterStep = ({
                                  errors,
                                  onSubmit,
                                  onSwitchToLogin,
+                                 serverError,
                                  lang = 'ru',
                                  onBlurField
                              }) => {
@@ -54,6 +55,7 @@ export const RegisterStep = ({
                     {errors.confirmPassword && <span className="error-message">{errors.confirmPassword}</span>}
                 </div>
                 <button type="submit" className="auth-page__btn-primary">{t.registerStepContinueBtn[lang]}</button>
+                {serverError && <div className="error-field" role="alert">{serverError}</div>}
             </form>
             <button type="button" onClick={onSwitchToLogin} className="auth-page__auth-link">
                 {t.loginLink[lang]}

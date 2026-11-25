@@ -48,10 +48,10 @@ model User {
 model UserProfile {
   id                String   @id @default(uuid())
   userId            String   @unique
-  birthDate         DateTime
+  birthDate         DateTime?
   gender            String   @default("none")
-  weight            Float
-  height            Float
+  weight            Float?
+  height            Float?
   activityLevel     Float    @default(1.55)
   goal              GoalType @default(MAINTAIN)
   allergenIds       String[] @default([])

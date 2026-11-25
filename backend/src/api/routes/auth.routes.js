@@ -43,7 +43,8 @@ authRouter.post('/register', asyncHandler(async (req, res) => {
     });
 
     const user = await userRepository.findById(userJson.id);
-    res.status(201).json({success: true, data: buildAuthResponse(user)});
+    const profile = await userProfileService.ensureProfile(userJson.id);
+    res.status(201).json({success: true, data: buildAuthResponse(user, profile)});
 }));
 
 authRouter.post('/login', asyncHandler(async (req, res) => {

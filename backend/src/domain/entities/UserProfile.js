@@ -119,7 +119,7 @@ export class UserProfile {
     }
 
     get birthDate() {
-        return new Date(this.#birthDate);
+        return this.#birthDate ? new Date(this.#birthDate) : null;
     }
 
     get gender() {
@@ -155,6 +155,7 @@ export class UserProfile {
     }
 
     get age() {
+        if (!this.#birthDate) return null;
         const today = new Date();
         let age = today.getFullYear() - this.#birthDate.getFullYear();
         const monthDiff = today.getMonth() - this.#birthDate.getMonth();
@@ -247,7 +248,7 @@ export class UserProfile {
 
     #validateBirthDate(dateInput) {
         if (dateInput === null || dateInput === undefined) {
-            throw new DomainError(UserProfileErrors.InvalidBirthDate);
+            return null;
         }
 
         const parsedDate = new Date(dateInput);
@@ -274,6 +275,9 @@ export class UserProfile {
     }
 
     #validateWeight(weight) {
+        if (weight === null || weight === undefined) {
+            return null;
+        }
         if (typeof weight !== "number" || weight < 30 || weight > 300) {
             throw new DomainError(UserProfileErrors.InvalidWeight);
         }
@@ -281,6 +285,9 @@ export class UserProfile {
     }
 
     #validateHeight(height) {
+        if (height === null || height === undefined) {
+            return null;
+        }
         if (typeof height !== "number" || height < 100 || height > 250) {
             throw new DomainError(UserProfileErrors.InvalidHeight);
         }

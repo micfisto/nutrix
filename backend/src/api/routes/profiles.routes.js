@@ -14,7 +14,7 @@ profilesRouter.get('/me', asyncHandler(async (req, res) => {
 
 profilesRouter.post('/', asyncHandler(async (req, res) => {
     const {birthDate, gender, weight, height, activityLevel, goal, allergenIds, favoriteRecipeIds} = req.body || {};
-    const profile = await userProfileService.createProfile({
+    const profile = await userProfileService.upsertProfile({
         userId: req.user.id,
         birthDate,
         gender,
@@ -30,7 +30,7 @@ profilesRouter.post('/', asyncHandler(async (req, res) => {
 
 profilesRouter.put('/me', asyncHandler(async (req, res) => {
     const {birthDate, gender, weight, height, activityLevel, goal} = req.body || {};
-    const profile = await userProfileService.updateProfile({
+    const profile = await userProfileService.upsertProfile({
         userId: req.user.id,
         birthDate,
         gender,

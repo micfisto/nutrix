@@ -7,6 +7,7 @@ import {recipesRouter} from './api/routes/recipes.routes.js';
 import {ingredientsRouter} from './api/routes/ingredients.routes.js';
 import {mealsRouter} from './api/routes/meals.routes.js';
 import {mealPlansRouter} from './api/routes/mealPlans.routes.js';
+import {analyticsRouter} from './api/routes/analytics.routes.js';
 import {notFoundHandler} from './infrastructure/middlewares/notFoundHandler.js';
 import {errorHandler} from './infrastructure/middlewares/errorHandler.js';
 
@@ -30,6 +31,7 @@ app.use('/api/recipes', recipesRouter);
 app.use('/api/ingredients', ingredientsRouter);
 app.use('/api/meals', mealsRouter);
 app.use('/api/meal-plans', mealPlansRouter);
+app.use('/api/analytics', analyticsRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

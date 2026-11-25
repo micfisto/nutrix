@@ -140,3 +140,12 @@ model MealItem {
   meal   Meal   @relation(fields: [mealId], references: [id], onDelete: Cascade)
   recipe Recipe @relation(fields: [recipeId], references: [id], onDelete: Restrict)
 }
+
+model AnalyticsEvent {
+  id        String   @id @default(uuid())
+  type      String
+  data      Json?
+  userId    String?
+  sessionId String?
+  createdAt DateTime @default(now())
+}

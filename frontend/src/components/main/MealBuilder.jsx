@@ -202,6 +202,11 @@ export default function MealBuilder({
                 entries: recalculateRepeats(localizedEntries),
             });
             setHasGeneratedPlan(true);
+            window.nutrixAnalytics?.trackEvent('meal_plan_generated', {
+                targetCalories,
+                goal,
+                isBatchCooking: mealsConfig[MEAL_KEYS.COOKING_FOR_FEW_DAYS],
+            });
         } catch (err) {
             console.error("Ошибка загрузки плана: ", err);
             setServerError(getServerErrorMessage(err.code, lang));
@@ -438,6 +443,9 @@ export default function MealBuilder({
             localStorage.setItem('userData', JSON.stringify(stored));
 
             setSaveNotice(getServerErrorMessage('PLAN_SAVED', lang));
+            window.nutrixAnalytics?.trackEvent('meal_plan_saved', {
+                mealsCount: (mealPlan.entries || []).reduce((sum, e) => sum + (e.meals || []).length, 0),
+            });
         } catch (err) {
             setServerError(getServerErrorMessage(err.code, lang));
         } finally {

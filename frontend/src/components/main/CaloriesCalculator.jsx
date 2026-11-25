@@ -73,6 +73,7 @@ export default function CaloriesCalculator({
             gender, age, height, weight, activityLevel: currentlyActivity.value
         });
         setCaloriesResult(result);
+        window.nutrixAnalytics?.trackCalculation();
 
         if (onSaveUserData) {
             onSaveUserData({

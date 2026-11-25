@@ -1,9 +1,16 @@
+import {api} from '../services/api.js';
+
 class NutrixAnalytics {
     constructor() {
+        this.eventQueue = [];
+        this.flushTimer = null;
         this.initCookies();
         this.initSessionStorage();
         this.initLocalStorage();
         this.attachEventListeners();
+        this.trackEvent('session_start', {
+            utm_source: this.getCookie('nutrix_utm_source'),
+        });
         this.debugLog();
     }
 
@@ -83,6 +90,45 @@ class NutrixAnalytics {
             visitedPages.push(currentRoute);
             sessionStorage.setItem('nutrix_visited_pages', JSON.stringify(visitedPages));
         }
+
+        // 2.6 Уникальный ID сессии (для привязки событий на бэкенде)
+        if (!sessionStorage.getItem('nutrix_session_id')) {
+            sessionStorage.setItem('nutrix_session_id', `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+        }
+    }
+
+    getSessionId() {
+        return sessionStorage.getItem('nutrix_session_id') || null;
+    }
+
+    // Отправка события на бэкенд (батчинг: события копятся и улетают пачкой)
+    trackEvent(type, data = {}) {
+        this.eventQueue.push({
+            type,
+            data,
+            sessionId: this.getSessionId(),
+            occurredAt: new Date().toISOString(),
+        });
+
+        if (!this.flushTimer) {
+            this.flushTimer = setTimeout(() => this.flushEvents(), 2000);
+        }
+    }
+
+    async flushEvents() {
+        if (this.flushTimer) {
+            clearTimeout(this.flushTimer);
+            this.flushTimer = null;
+        }
+        if (this.eventQueue.length === 0) return;
+
+        const events = this.eventQueue.splice(0, this.eventQueue.length);
+        try {
+            await api.post('/analytics/events', {events});
+        } catch (err) {
+            // Аналитика не должна ломать приложение — ошибки глотаем
+            console.warn('Nutrix Analytics: не удалось отправить события', err?.code || err);
+        }
     }
 
     trackClick() {
@@ -96,6 +142,7 @@ class NutrixAnalytics {
         let calcs = parseInt(sessionStorage.getItem('nutrix_calc_submissions') || '0', 10);
         calcs += 1;
         sessionStorage.setItem('nutrix_calc_submissions', calcs.toString());
+        this.trackEvent('calculation', {count: calcs});
         console.log('Nutrix Analytics: Расчет КБЖУ выполнен. Всего за сессию:', calcs);
     }
 
@@ -136,11 +183,18 @@ class NutrixAnalytics {
             history = history.slice(0, 3);
         }
         localStorage.setItem('nutrix_viewed_history', JSON.stringify(history));
+        this.trackEvent('product_view', {productId});
         console.log('Nutrix Analytics: История просмотренных товаров обновлена:', history);
     }
 
     // --- АВТОМАТИЧЕСКИЙ СБОР СОБЫТИЙ ---
     attachEventListeners() {
+        // Сбрасываем накопленные события при закрытии/перезагрузке страницы
+        window.addEventListener('pagehide', () => this.flushEvents());
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') this.flushEvents();
+        });
+
         document.addEventListener('click', (e) => {
             this.trackClick();
 

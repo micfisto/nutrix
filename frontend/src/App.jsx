@@ -25,7 +25,12 @@ export default function App() {
         const saved = JSON.parse(localStorage.getItem('userData')) || {};
         saved.lang = lang;
         localStorage.setItem('userData', JSON.stringify(saved));
+        window.nutrixAnalytics?.setLanguagePreference(lang);
     }, [lang]);
+
+    useEffect(() => {
+        window.nutrixAnalytics?.trackEvent('page_view', {route: currentRoute});
+    }, [currentRoute]);
 
     const [shouldScrollToCalc, setShouldScrollToCalc] = useState(false);
 

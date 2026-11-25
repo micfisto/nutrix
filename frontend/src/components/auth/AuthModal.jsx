@@ -181,6 +181,7 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
                 password,
             });
             persistSession(authData);
+            window.nutrixAnalytics?.trackEvent('login');
             if (setIsLoggedIn) setIsLoggedIn(true);
             if (setCurrentRoute) setCurrentRoute('main');
         } catch (err) {
@@ -249,6 +250,8 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
         const authData = registeredUser;
         if (!authData) return;
 
+        setAuthToken(authData.token);
+
         let profile = authData.profile || null;
         if (profilePayload) {
             try {
@@ -267,6 +270,7 @@ export default function AuthModal({lang = 'ru', setCurrentRoute, setIsLoggedIn})
             allergens,
         });
 
+        window.nutrixAnalytics?.trackEvent('sign_up', {hasProfile: Boolean(profile)});
         if (setIsLoggedIn) setIsLoggedIn(true);
         if (setCurrentRoute) setCurrentRoute('main');
     };

@@ -76,6 +76,7 @@ export default function UserProfileFolder({
                                                 className="my-meals-list__action-btn"
                                                 onClick={() => onEditPlan?.(plan)}
                                                 aria-label="Edit"
+                                                style={{display:"none"}}
                                             >
                                                 ✎
                                             </button>

@@ -266,6 +266,13 @@
     z-index: 20;
     animation: fadeInGenderMenu 0.25s ease-out forwards;
 }
+.my-meals-list__title{
+    font-size: 14px;
+    font-family: var(--font-main-regular), sans-serif;
+    max-width: 200px;
+    width: 100%;
+    color: var(--color-dark-brown);
+}
 
 @keyframes fadeInGenderMenu {
     from {

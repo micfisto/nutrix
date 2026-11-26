@@ -624,7 +624,7 @@ export default function MealBuilder({
                                 onClick={handleSavePlan}
                                 disabled={isSaving}
                             >
-                                {isSaving ? '...' : content.saveBtn[lang]}
+                                {content.saveBtn[lang]}
                             </button>
                             <button
                                 type={"button"}

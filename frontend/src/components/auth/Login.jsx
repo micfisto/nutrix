@@ -35,7 +35,8 @@ export const Login = ({
                         onBlur={() => onBlurField?.('password')}/>
                     {errors.password && <span className="error-message">{errors.password}</span>}
                 </div>
-                <a href="#" className="auth-page__link-forgot">{t.forgotPassword[lang]}</a>
+                <a href="#" className="auth-page__link-forgot"
+                   style={{display: "none"}}>{t.forgotPassword[lang]}</a>
                 <button type="submit" className="auth-page__btn-primary">{t.loginBtn[lang]}</button>
                 {serverError && <div className="error-field" role="alert">{serverError}</div>}
             </form>

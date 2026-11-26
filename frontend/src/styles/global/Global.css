@@ -104,6 +104,10 @@ html, body {
     width: 100%;
 }
 
+.error-field[role="alert"]{
+    margin-bottom: 10px;
+}
+
 .error-message:last-child {
     margin-bottom: -15px;
 }

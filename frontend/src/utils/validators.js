@@ -38,7 +38,7 @@ export const validateName = (name, required = true, lang = 'ru') => {
     if (name.trim().length < 3) {
         return validationErrors.name.minLength[lang];
     }
-    if (name.trim().length > 255) {
+    if (name.trim().length > 50) {
         return validationErrors.name.maxLength[lang];
     }
     return null;
@@ -49,7 +49,7 @@ export const validateHeight = (height, required = false, lang = 'ru') => {
         return required ? validationErrors.height.required[lang] : null;
     }
     const val = Number(height);
-    if (isNaN(val) || val < 50 || val > 250) {
+    if (isNaN(val) || val < 100 || val > 250) {
         return validationErrors.height.invalid[lang];
     }
     return null;
@@ -60,7 +60,7 @@ export const validateWeight = (weight, required = false, lang = 'ru') => {
         return required ? validationErrors.weight.required[lang] : null;
     }
     const val = Number(weight);
-    if (isNaN(val) || val < 20 || val > 300) {
+    if (isNaN(val) || val < 30 || val > 300) {
         return validationErrors.weight.invalid[lang];
     }
     return null;
@@ -103,7 +103,7 @@ export const validateBirthDate = (birthDate, required = false, lang = 'ru') => {
     }
 
     const age = today.getFullYear() - year;
-    if (age <= 0 || age > 120) {
+    if (age < 12 || age > 120) {
         return validationErrors.birthDate.invalid[lang];
     }
 

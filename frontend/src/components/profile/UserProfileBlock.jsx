@@ -57,6 +57,8 @@ export default function UserProfileBlock({
         gender: savedData?.gender ?? GENDER_TYPES.NONE,
         height: savedData?.height !== null && savedData?.height !== undefined ? String(savedData.height) : "",
         weight: savedData?.weight !== null && savedData?.weight !== undefined ? String(savedData.weight) : "",
+        activityLevel: savedData?.activityLevel,
+        goal: savedData?.goal,
     });
 
     useEffect(() => {
@@ -69,6 +71,8 @@ export default function UserProfileBlock({
             gender: savedData?.gender ?? GENDER_TYPES.NONE,
             height: savedData?.height !== null && savedData?.height !== undefined ? String(savedData.height) : "",
             weight: savedData?.weight !== null && savedData?.weight !== undefined ? String(savedData.weight) : "",
+            activityLevel: savedData?.activityLevel,
+            goal: savedData?.goal,
         });
     }, [savedData, isEditing]);
 
@@ -162,6 +166,8 @@ export default function UserProfileBlock({
                         className={`user-content__birth-date ${errors.birthDate ? "has-error" : ""}`}
                         value={formData.birthDate}
                         onChange={(e) => handleChange("birthDate", e.target.value)}
+                        onFocus={() => setIsBirthDateFocused(true)}
+                        onBlur={() => setIsBirthDateFocused(false)}
                     />
                 </div>
 

@@ -37,8 +37,8 @@ export const validationErrors = {
             en: "Name is too short"
         },
         maxLength: {
-            ru: "Имя не должно превышать 255 символов",
-            en: "Name must not exceed 255 characters"
+            ru: "Имя не должно превышать 50 символов",
+            en: "Name must not exceed 50 characters"
         }
     },
     height: {
@@ -47,8 +47,8 @@ export const validationErrors = {
             en: "Enter your height"
         },
         invalid: {
-            ru: "Укажите корректный рост (50–250 см)",
-            en: "Enter a valid height (50–250 cm)"
+            ru: "Укажите корректный рост (100–250 см)",
+            en: "Enter a valid height (100–250 cm)"
         }
     },
     weight: {
@@ -57,8 +57,8 @@ export const validationErrors = {
             en: "Enter your weight"
         },
         invalid: {
-            ru: "Укажите корректный вес (20–300 кг)",
-            en: "Enter a valid weight (20–300 kg)"
+            ru: "Укажите корректный вес (30–300 кг)",
+            en: "Enter a valid weight (30–300 kg)"
         }
     },
     birthDate: {

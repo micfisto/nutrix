@@ -85,7 +85,8 @@ export default function UserProfilePage({lang, setCurrentRoute, isLoggedIn, onNa
     const handleSaveProfile = async (updatedProfile) => {
         setServerError(null);
         const requestDto = updatedProfile?.requestDto;
-        const nextData = {...userData, ...updatedProfile};
+        const {requestDto: _requestDto, ...profileFields} = updatedProfile ?? {};
+        const nextData = {...userData, ...profileFields};
 
         try {
             const profilePayload = {};

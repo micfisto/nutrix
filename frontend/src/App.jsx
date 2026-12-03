@@ -29,7 +29,7 @@ export default function App() {
     }, [lang]);
 
     useEffect(() => {
-        window.nutrixAnalytics?.trackEvent('page_view', {route: currentRoute});
+        window.nutrixAnalytics?.trackPageView(currentRoute);
     }, [currentRoute]);
 
     const [shouldScrollToCalc, setShouldScrollToCalc] = useState(false);
